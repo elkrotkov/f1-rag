@@ -8,8 +8,9 @@ Example questions it should answer:
 - Which team was leading the constructors' standings at the 2024 Monaco GP?
 - At which corner do drivers lose the most time at the 2025 Singapore GP?
 
-> **Status:** early stage. Building the Phase A dataset (Homework 1). Sections marked *(planned)*
-> describe where the project is going, not what exists today.
+> **Status:** early stage. The Phase A dataset (264 documents) is generated and validated; the
+> retrieval pipeline is next (Homework 1). Sections marked *(planned)* describe where the project
+> is going, not what exists today.
 
 ---
 
@@ -94,11 +95,16 @@ uv venv --python 3.13
 source .venv/bin/activate
 ```
 
-Validate the dataset *(once generated)*:
+Rebuild and validate the dataset (standard library only, no packages needed):
 
 ```bash
+python scripts/build_dataset.py
 python scripts/validate_dataset.py
 ```
+
+The dataset is rendered from structured fact tables (`scripts/facts_*.py`) through text
+templates, so results, strategies, pit stops and standings always agree with each other. To fix
+or extend the data, edit the facts and rebuild; don't edit `f1_docs.jsonl` by hand.
 
 *(Indexing and question-answering commands will be added as stage 1 is built.)*
 
@@ -107,8 +113,13 @@ python scripts/validate_dataset.py
 ```
 f1-rag/
 ├── data/
-│   └── f1_docs.jsonl          # synthetic F1 documents
+│   └── f1_docs.jsonl          # synthetic F1 documents (generated)
 ├── scripts/
-│   └── validate_dataset.py    # schema + naming + coverage checks
+│   ├── facts_drivers.py       # driver bios + season results
+│   ├── facts_teams.py         # teams, cars, regulations
+│   ├── facts_circuits.py      # circuits + every corner
+│   ├── facts_races.py         # the 3 Phase A races
+│   ├── build_dataset.py       # renders facts → f1_docs.jsonl
+│   └── validate_dataset.py    # schema + naming + length + coverage checks
 └── README.md
 ```
