@@ -9,9 +9,10 @@ Example questions it should answer:
 - Which team was leading the constructors' standings at the 2024 Monaco GP?
 - At which corner do drivers lose the most time at the 2025 Singapore GP?
 
-> **Status:** stage 1 (Homework 1) is done: `ask.py` answers questions from the Phase A dataset
-> (264 documents) in the language they are asked in (tested in English and Russian) and shows its
-> sources. See [Test results](#test-results) for what works and what doesn't yet. Items marked
+> **Status:** stages 1 and 2 (Homework 1 and 2) are done: `ask.py` answers questions from the
+> Phase A dataset (264 documents) in the language they are asked in (tested in English and Russian)
+> and shows its sources. Stage 2 added a metadata filter, a reranker and a second search. See
+> [Test results](#test-results) for what works and what doesn't yet. Items marked
 > *planned* describe where the project is going, not what exists today.
 
 ---
@@ -23,7 +24,7 @@ Each stage lives on its own branch.
 | Stage | Branch | What it adds | Status |
 |---|---|---|---|
 | 1. Basic RAG | `hw1` | Synthetic F1 dataset → embeddings → FAISS → LLM answer | ✅ done |
-| 2. Better retrieval | `hw2-rerank-metadata` | Metadata filtering + reranker | ⏳ planned |
+| 2. Better retrieval | `hw2-rerank-metadata` | Metadata filtering + reranker | ✅ done |
 | 3. Evaluation | `hw3-evals` | Golden set, RAGAS metrics, LLM-as-a-Judge | ⏳ planned |
 | 4. MCP server | `hw4-mcp-server` | Exposes the assistant as an MCP server | ⏳ planned |
 | 5. Multi-agent | `hw5-agents` | Grounding → Search → REST API → Validation agents, A2A endpoint | ⏳ planned |
@@ -37,13 +38,23 @@ index.py (once, and again after every dataset change):
 data/f1_docs.jsonl → embed each doc (multilingual-e5-small) → FAISS index in index/
 
 ask.py (for every question):
-question → embed → FAISS top-5 search → 5 docs + question → Claude Haiku → answer + sources
+try 1: question → Haiku picks a filter → FAISS top 20 → reranker → best 5 → Haiku → answer + sources
+try 2, only if the answer wasn't found:
+       no filter → all 264 docs → reranker → best 40 → Haiku → answer + sources, or "not found"
 ```
 
-- **Grounded answers:** the LLM is told to use only the 5 retrieved documents and to say so when
-  they don't contain the answer.
+- **Metadata filter:** Haiku reads the question and picks values for season, race, document type,
+  driver and so on. Only documents that fit are searched. If none fit, the filter is ignored.
+- **Reranker:** FAISS compares vectors that were made separately. The reranker reads the question
+  and a document together, so it sorts them more accurately, but it is slower.
+- **Second try:** a wrong filter can hide the right document, and the reranker can place it too low.
+  So if Haiku says the answer isn't there, `ask.py` searches everything once more. It never tries
+  a third time.
+- **Grounded answers:** the LLM is told to use only the documents it gets and to say so when they
+  don't contain the answer.
 - **Sources:** each fact comes with a quote and a document id, and `ask.py` links every cited
-  document to its line in `data/f1_docs.jsonl` on GitHub.
+  document to its line in `data/f1_docs.jsonl` on GitHub. If an answer names no source, `ask.py`
+  asks once more, and prints a warning if there is still none.
 - **Language:** the answer is in the language of the question; quotes stay in English, like the
   documents.
 
@@ -55,11 +66,29 @@ question → embed → FAISS top-5 search → 5 docs + question → Claude Haiku
 | Environment | [uv](https://docs.astral.sh/uv/) |
 | Embeddings | `intfloat/multilingual-e5-small` via sentence-transformers (free, runs locally) |
 | Vector store | FAISS (local) |
-| LLM for answers | Claude Haiku 5.5 (`claude-haiku-5-5`) via the Anthropic API (paid) |
+| Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` via sentence-transformers (free, runs locally) |
+| LLM for filters and answers | Claude Haiku 5.5 (`claude-haiku-5-5`) via the Anthropic API (paid) |
 
 **Why this embedding model:** in a small test (10 questions per language), `bge-small-en-v1.5` put
 the right document in the top 5 for only 2 of 10 Russian questions and `multilingual-e5-small` for
 10 of 10; in English both scored 10 of 10.
+
+**Why this reranker:** it understands Russian and is small (about 0.5 GB). The bigger
+`BAAI/bge-reranker-v2-m3` (2.1 GB) needed too much memory on the 8 GB test Mac, so its test was
+stopped. Its quality on these questions is unknown.
+
+## When to use what
+
+- **Metadata filter:** use it when the question names exact facts, such as a year, race or driver.
+  It is fast and removes similar documents from other races. A wrong filter hides the answer, so it
+  needs a fallback.
+- **Reranker:** use it when many candidates look similar and their order matters. It is more
+  accurate than comparing vectors but slower, so it normally gets a short list. It judges how
+  relevant a document is; it doesn't reason about the answer.
+- **Chain of Thought** (asking the LLM to work step by step): use it when the right documents are
+  already found and the answer needs several steps, such as comparing or counting. It can't repair a
+  failed search, and it costs more tokens and time. This project doesn't add an explicit Chain of
+  Thought prompt.
 
 ---
 
@@ -106,7 +135,7 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key with some cre
 **1. Install**
 
 ```bash
-git clone -b hw1 https://github.com/elkrotkov/f1-rag.git
+git clone -b hw2-rerank-metadata https://github.com/elkrotkov/f1-rag.git
 cd f1-rag
 uv venv --python 3.13
 source .venv/bin/activate
@@ -127,7 +156,8 @@ folder is generated, so it isn't in git; run this again after every dataset chan
 python index.py
 ```
 
-**4. Ask a question**
+**4. Ask a question.** The first run downloads the reranker (about 0.5 GB). Each question makes 2 to 4
+paid Haiku calls, about $0.0005 in total, or $0.002 with a second try.
 
 ```bash
 python ask.py "What tyre compound did Max Verstappen use at the 2023 Miami GP?"
@@ -146,11 +176,60 @@ The dataset is rendered from structured fact tables (`scripts/facts_*.py`) throu
 templates, so results, strategies, pit stops and standings always agree with each other. To fix
 or extend the data, edit the facts and rebuild; don't edit `f1_docs.jsonl` by hand.
 
+### Search check
+
+Shows where the right document lands for 26 test questions. It makes one paid Haiku call per
+question to get the filter.
+
+```bash
+python scripts/check_retrieval.py > results/my-check.md
+```
+
 ---
 
 ## Test results
 
-Results from running `ask.py`. "Place" is the position of the right document among the 5 retrieved.
+### Homework 2: filter, reranker and second try
+
+Full results are in [`results/`](results/).
+
+| Question | Before | After |
+|---|---|---|
+| Какая техническая команда лидировала в 2024 году в общем зачете на этапе гран-при Монако? | right document 5th | 1st |
+| What was the pole position time at the 2024 Monaco Grand Prix? | right document 4th | 1st |
+| Кто выиграл чемпионат пилотов Формулы 1 в 2023 году? | ❌ failed | ✅ correct in 5 of 5 runs |
+| Кто был лучшим в сезоне 23 года? | ❌ failed | ✅ correct in 5 of 5 runs |
+| Second test set, 20 questions: right document in 1st place | 15 of 20 | 20 of 20 |
+
+In the last test, all 44 runs of `ask.py` ended as expected: 38 correct answers, and 6 times
+"not found" for questions the data can't answer.
+
+**What fixed what:**
+- **The filter** moved both Monaco documents and the whole second set to 1st place. But for the
+  Singapore corner question, Haiku sometimes picks the wrong document type, which hides the right
+  document.
+- **The second try** fixed that, because it searches without the filter.
+- **The reranker alone did not fix the 2023 champion.** It puts Max Verstappen's profile only 6th or
+  7th, behind other drivers' profiles with almost the same wording. Giving Haiku 40 documents on the
+  second try fixed it.
+- **The number 40 was chosen after seeing where the two failed questions rank** (7th and 38th). As a
+  check, 6 new questions of the same kind were all answered correctly (18 of 18 runs), but only 2 of
+  them needed the second try.
+
+**Known limits:**
+- **Slow:** about 20 s per question, and 27 s with a second try, on a Mac with 8 GB of memory. Part of
+  this is loading the models on every run.
+- **Off-topic questions always use both tries**, because the first one never finds an answer.
+- **"Кто был лучшим в сезоне 23 года?" only just fits:** its document is 38th of the 40.
+- **Side remarks can be wrong:** asked about the 2022 Monaco winner, it correctly said the answer
+  isn't there, but also claimed that the documents cover Monaco 2023, which they don't.
+- **Answers and filters vary between runs**, even for the same question.
+- **Source links point to the `hw1` branch**, where the dataset is the same.
+
+### Homework 1: basic search
+
+Results from the first version of `ask.py`, before the filter and reranker. "Place" is the position
+of the right document among the 5 retrieved.
 
 | Question | Place in top 5 | Answer |
 |---|---|---|
@@ -163,12 +242,7 @@ Results from running `ask.py`. "Place" is the position of the right document amo
 
 The 2023 champion question is a retrieval failure, not an LLM failure: the dataset has the answer,
 but the search didn't find that document, so the LLM never saw it and said so instead of guessing.
-
-**Known limits, to address in Homework 2:**
-- The document that names the 2023 champion is missed.
-- The 2024 Monaco standings document only comes 5th, the last place that still reaches the LLM.
-
-Both are candidates for metadata filtering and a reranker (stage 2).
+Homework 2 fixed this.
 
 ---
 
@@ -179,7 +253,7 @@ f1-rag/
 ├── data/
 │   └── f1_docs.jsonl          # synthetic F1 documents (generated)
 ├── index.py                   # embeds the documents → FAISS index in index/
-├── ask.py                     # question → top-5 search → answer with sources
+├── ask.py                     # question → filter → search → reranker → answer with sources
 ├── requirements.txt           # Python dependencies
 ├── scripts/
 │   ├── facts_drivers.py       # driver bios + season results
@@ -187,7 +261,9 @@ f1-rag/
 │   ├── facts_circuits.py      # circuits + every corner
 │   ├── facts_races.py         # the 3 Phase A races
 │   ├── build_dataset.py       # renders facts → f1_docs.jsonl
-│   └── validate_dataset.py    # schema + naming + length + coverage checks
+│   ├── validate_dataset.py    # schema + naming + length + coverage checks
+│   └── check_retrieval.py     # where the right documents rank (makes paid Haiku calls)
+├── results/                   # saved test results for Homework 2
 ├── index/                     # generated by index.py, not in git
 ├── .env                       # your API key, not in git
 └── README.md
