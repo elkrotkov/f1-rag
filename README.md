@@ -1,7 +1,8 @@
 # f1-rag
 
-A question-answering assistant for **Formula 1 (2020–2026)**, built step by step to learn modern
-AI engineering: RAG, retrieval optimization, evaluation, MCP and multi-agent systems.
+A question-answering assistant for **Formula 1** (three races and the 2023–2025 seasons so far;
+the goal is 2020–2026), built step by step to learn modern AI engineering: RAG, retrieval
+optimization, evaluation, MCP and multi-agent systems.
 
 Example questions it should answer:
 - What tyre compound did Max Verstappen use at the 2023 Miami GP?
@@ -68,7 +69,7 @@ the right document in the top 5 for only 2 of 10 Russian questions and `multilin
 
 ```json
 {"id": "2023-miami-tyre-strategy-max-verstappen",
- "text": "At the 2023 Miami Grand Prix, Max Verstappen ...",
+ "text": "Tyre strategy of Max Verstappen (Red Bull Racing) at the 2023 Miami Grand Prix. ...",
  "metadata": {"doc_type": "tyre_strategy", "season": 2023, "seasons": [2023], "round": 5,
               "grand_prix": "Miami", "circuit": "Miami International Autodrome", "country": "USA",
               "drivers": ["Max Verstappen"], "teams": ["Red Bull Racing"], "source": "synthetic"}}
@@ -94,7 +95,7 @@ the right document in the top 5 for only 2 of 10 Russian questions and `multilin
 > ⚠️ **The data is synthetic.** It's generated with an LLM (Claude Code): real, well-known facts
 > where possible, plausible invented details otherwise. Every doc is marked
 > `"source": "synthetic"`. Don't use it as a reference for real F1 results. Real data from the
-> Jolpica-F1 and OpenF1 APIs is added in stage 5.
+> Jolpica-F1 and OpenF1 APIs will be added in stage 5.
 
 ---
 
