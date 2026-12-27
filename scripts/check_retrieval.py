@@ -1,4 +1,4 @@
-"""Measure search quality only: where does the expected document land?
+"""Measure search quality only: where does the expected document land after reranking?
 
 Costs one small Haiku call per question (to extract the filters). No answers are generated.
 
@@ -8,15 +8,14 @@ Run:  python scripts/check_retrieval.py > results/some-name.md
 import subprocess
 import sys
 from datetime import date
-from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import ask  # noqa: E402  (our ask.py: we test its real retrieve())
 
-ask.TOP_K = 264  # rank every document, not only the top 5
-ask.SentenceTransformer = lru_cache(ask.SentenceTransformer)  # load the model only once
+ask.TOP_K = 264  # show the rank of every reranked document, not only the top 5
+METADATA = {doc["id"]: doc["metadata"] for doc in ask.load_docs()}
 
 ask.load_dotenv(ROOT / ".env", override=True)  # the API key
 
@@ -53,28 +52,42 @@ SECOND = [
 ]
 
 
+def rank_of(expected, ids):
+    return ids.index(expected) + 1 if expected in ids else None
+
+
+def totals(name, ranks):
+    total, found = len(ranks), [r for r in ranks if r]
+    print(f"- {name}: 1st {found.count(1)}/{total}, top 5 {sum(r <= 5 for r in found)}/{total}, "
+          f"not among the reranked documents {total - len(found)}/{total}")
+
+
 def check(title, questions):
-    """Print one table, the totals, and the top 5 ids for each question."""
-    ranks, details = [], []
-    print(f"\n## {title}\n\n| # | Question | Expected document | Filter | Rank | Top 5 | Top 20 |\n|---|---|---|---|---|---|---|")
+    """Print the rank after the first try (filter + candidates) and after the wide search (all documents)."""
+    first, wide, details = [], [], []
+    print(f"\n## {title}\n\n| # | Question | Expected document | Filter | First try | Wide search |\n|---|---|---|---|---|---|")
     for n, (question, expected) in enumerate(questions, 1):
         filters = ask.extract_filters(question)
         docs, fell_back = ask.retrieve(question, filters)
         ids = [doc["id"] for doc in docs]
-        rank = ids.index(expected) + 1 if expected in ids else None  # None = the filter removed it
-        ranks.append(rank or 999)
-        shown = ask.describe(filters) + (" (nothing fits: searched all)" if fell_back else f" ({len(ids)} documents)")
-        details.append(f"{n}. {question}\n" + "\n".join(f"   - `{i}`" for i in ids[:5]))
-        print(f"| {n} | {question} | `{expected}` | {shown} | {rank or 'FILTERED OUT'} "
-              f"| {'yes' if ranks[-1] <= 5 else 'NO'} | {'yes' if ranks[-1] <= 20 else 'NO'} |")
-    total = len(ranks)
-    print(f"\n**Totals:** 1st {ranks.count(1)}/{total}, top 5 {sum(r <= 5 for r in ranks)}/{total}, "
-          f"top 20 {sum(r <= 20 for r in ranks)}/{total}, filtered out {ranks.count(999)}/{total}")
-    print("\nTop 5 found:\n\n" + "\n".join(details))
+        all_ids = [doc["id"] for doc in ask.retrieve(question, candidates=ask.WIDE_CANDIDATES)[0]]
+        first.append(rank_of(expected, ids))
+        wide.append(rank_of(expected, all_ids))
+        fits = fell_back or ask.matches(METADATA[expected], filters or {})
+        missing = f"not in the first {ask.CANDIDATES}" if fits else "FILTERED OUT"
+        shown = ask.describe(filters) + (" (nothing fits: searched all)" if fell_back else "")
+        details.append(f"{n}. {question}\n   - First try: " + ", ".join(f"`{i}`" for i in ids[:5])
+                       + "\n   - Wide search: " + ", ".join(f"`{i}`" for i in all_ids[:5]))
+        print(f"| {n} | {question} | `{expected}` | {shown} | {first[-1] or missing} | {wide[-1]} |")
+    print("\n**Totals**\n")
+    totals("First try", first)
+    totals("Wide search", wide)
+    print("\nTop 5:\n\n" + "\n".join(details))
 
 
 # "-dirty" after the commit hash means tracked files had uncommitted changes.
 commit = subprocess.check_output(["git", "describe", "--always", "--dirty"], cwd=ROOT, text=True).strip()
-print(f"# Retrieval check\n\n- Date: {date.today()}\n- Commit: {commit}\n- Embedding model: `{ask.EMBED_MODEL}`")
+print(f"# Retrieval check\n\n- Date: {date.today()}\n- Commit: {commit}\n- Embedding model: `{ask.EMBED_MODEL}`"
+      f"\n- Reranker: `{ask.RERANK_MODEL}`, first try {ask.CANDIDATES} candidates, wide search all documents")
 check("Main set", MAIN)
 check("Second set (10 English, then 10 Russian)", SECOND)

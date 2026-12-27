@@ -9,17 +9,22 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
+import torch  # keep this import before faiss: the other order crashes with two models on a Mac
 import anthropic
 import faiss
 from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder, SentenceTransformer
 
 ROOT = Path(__file__).resolve().parent
 INDEX_DIR = ROOT / "index"
 EMBED_MODEL = "intfloat/multilingual-e5-small"  # must be the same model as in index.py
 QUERY_PREFIX = "query: "  # e5 label for questions (documents got "passage: ")
+RERANK_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"  # understands Russian questions too
 LLM_MODEL = "claude-haiku-5-5"
-TOP_K = 5
+CANDIDATES = 20  # first try: how many documents FAISS gives to the reranker
+WIDE_CANDIDATES = None  # second try: None = all documents
+TOP_K = 5  # first try: how many documents the LLM reads
+WIDE_TOP_K = 40  # second try: how many documents the LLM reads
 DOC_URL = "https://github.com/elkrotkov/f1-rag/blob/hw1/data/f1_docs.jsonl#L{line}"
 
 SYSTEM_PROMPT = """You answer questions about Formula 1 using only the documents in the user's message.
@@ -143,10 +148,30 @@ def load_model():
     return SentenceTransformer(EMBED_MODEL)
 
 
-def retrieve(question, filters=None):
-    """Find the TOP_K documents closest in meaning to the question, among those that fit the filters.
+@lru_cache
+def load_reranker():
+    # Half precision (float16) uses less memory. Identity keeps the raw scores: higher is better.
+    return CrossEncoder(
+        RERANK_MODEL, activation_fn=torch.nn.Identity(), model_kwargs={"dtype": torch.float16}
+    )
 
-    Returns the documents and True if nothing fitted, so the search ignored the filters.
+
+def rerank(question, docs):
+    """Sort the documents by how well they answer the question, best first.
+
+    The embedding model turned question and document into vectors separately. The reranker reads
+    both together, which is more accurate but slower, so it normally gets only a few candidates.
+    """
+    scores = load_reranker().predict([(question, d["text"]) for d in docs], batch_size=8)
+    scored = [{**d, "rerank": float(score)} for d, score in zip(docs, scores)]
+    return sorted(scored, key=lambda d: d["rerank"], reverse=True)
+
+
+def retrieve(question, filters=None, candidates=CANDIDATES, top_k=None):
+    """Find the best documents: filter, take the closest candidates by meaning, rerank them.
+
+    Returns the best top_k documents (TOP_K if not given), and True if nothing fitted, so the search
+    ignored the filters.
     """
     index = faiss.read_index(str(INDEX_DIR / "f1.faiss"))
     docs = load_docs()
@@ -160,7 +185,7 @@ def retrieve(question, filters=None):
         for i, score in zip(positions[0], scores[0])
     ]
     fitting = [d for d in ranked if matches(docs[d["line"] - 1]["metadata"], filters or {})]
-    return (fitting or ranked)[:TOP_K], not fitting
+    return rerank(question, (fitting or ranked)[:candidates])[:top_k or TOP_K], not fitting
 
 
 def describe(filters):
@@ -191,6 +216,11 @@ def generate_answer(question, docs):
     return result["found"], result["answer"]
 
 
+def cited_docs(answer, docs):
+    """The documents whose id appears in the answer, so an invented id never gets a link."""
+    return [d for d in docs if d["id"] in answer]
+
+
 def main():
     if len(sys.argv) != 2 or not sys.argv[1].strip():
         sys.exit('Usage: python ask.py "my question"')
@@ -205,14 +235,20 @@ def main():
         docs, fell_back = retrieve(question, filters)
         found, answer = generate_answer(question, docs)
 
-        # A wrong filter can hide the right document. If the answer is not in the filtered
-        # documents, search once more without the filter, unless that finds the same documents.
-        retried = False
-        if not found and not fell_back and any((filters or {}).values()):
-            all_docs, _ = retrieve(question)
-            if all_docs != docs:
-                docs, retried = all_docs, True
+        # The right document may be hidden by a wrong filter or missing from the candidates.
+        # If the answer was not found, rerank all documents once, without the filter, and let the
+        # LLM read more of them, if any of them are new to it.
+        widened = False
+        if not found:
+            all_docs, _ = retrieve(question, candidates=WIDE_CANDIDATES, top_k=WIDE_TOP_K)
+            if {d["id"] for d in all_docs} - {d["id"] for d in docs}:
+                docs, widened = all_docs, True
                 found, answer = generate_answer(question, docs)
+
+        # Every answer needs a source. If there is none, ask once more.
+        asked_again = found and not cited_docs(answer, docs)
+        if asked_again:
+            found, answer = generate_answer(question, docs)
     except anthropic.AuthenticationError:
         sys.exit("The API key was rejected. Check ANTHROPIC_API_KEY in .env.")
     except anthropic.APIStatusError as e:
@@ -224,21 +260,24 @@ def main():
 
     print(f"\n{answer}")
 
-    # Link only retrieved documents that the answer cites, so an invented id never gets a link.
-    cited = [d for d in docs if d["id"] in answer]
+    cited = cited_docs(answer, docs)
     if cited:
         print("\nSources:")
         for d in cited:
             print(f"- {d['id']}: {DOC_URL.format(line=d['line'])}")
+    elif found:
+        print("\nNote: this answer names no source, so check it before you rely on it.")
 
     print(f"\nFilter: {describe(filters)}")
     if fell_back:
         print("No document fits this filter, so I searched all documents.")
-    if retried:
-        print("The answer was not in the documents that fit this filter, so I searched all documents.")
-    print(f"\nRetrieved documents (top {TOP_K}):")
-    for d in docs:
-        print(f"  {d['score']:.4f}  {d['id']}")
+    if widened:
+        print("The first search did not find the answer, so I reranked all documents without the filter.")
+    if asked_again:
+        print("The first answer named no source, so I asked for it again.")
+    print(f"\nThe LLM read {len(docs)} documents. The best {len(docs[:TOP_K])} after reranking, with scores:")
+    for d in docs[:TOP_K]:
+        print(f"  {d['rerank']:7.2f}  {d['id']}")
 
 
 if __name__ == "__main__":
