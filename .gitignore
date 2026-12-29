@@ -4,3 +4,4 @@ __pycache__/
 index/
 
 .env
+.DS_Store

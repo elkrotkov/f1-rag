@@ -1,0 +1,1085 @@
+[
+ {
+  "id": "monaco-2024-air-temperature",
+  "answer": "The air temperature during the race was about 21 °C: \"the air temperature was about 21 °C\" [2024-monaco-weather]",
+  "found": true,
+  "filter": "seasons=2024, grand_prix=Monaco, doc_type=weather",
+  "second_try": false,
+  "doc_ids": [
+   "2024-monaco-weather"
+  ],
+  "contexts": [
+   "<document id=\"2024-monaco-weather\">\nWeather at the 2024 Monaco Grand Prix (26 May 2024). The 2024 Monaco Grand Prix took place in dry, partly cloudy conditions. During the race the air temperature was about 21 °C and the track temperature around 40 °C. Light rain had been forecast for the race but did not arrive. The mild temperatures and the very low tyre degradation of the Monaco street circuit meant drivers could run the Hard tyre for almost the entire race distance. The weather was stable across the weekend, with all sessions running in the dry. Wind was light throughout Sunday and had no noticeable effect on the cars.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2024-monaco-weather": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "The only key fact, an air temperature of about 21 °C, is stated correctly. Nothing is wrong or contradictory; the quote and document id are extra details that don't affect the score.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "miami-2023-verstappen-pit-stop-lap",
+  "answer": "Макс Ферстаппен сделал пит-стоп на 45-м круге: \"Max Verstappen (Red Bull Racing) lap 45\" [2023-miami-pit-stops]",
+  "found": true,
+  "filter": "seasons=2023, grand_prix=Miami, doc_type=pit_stops, drivers=Max Verstappen",
+  "second_try": false,
+  "doc_ids": [
+   "2023-miami-pit-stops"
+  ],
+  "contexts": [
+   "<document id=\"2023-miami-pit-stops\">\nPit stops at the 2023 Miami Grand Prix. Timed pit stops during the race (20 in total): Logan Sargeant (Williams) lap 15, Medium to Hard, 2.7 s stationary; Nico Hülkenberg (Haas) lap 16, Medium to Hard, 2.8 s stationary; Valtteri Bottas (Alfa Romeo) lap 17, Medium to Hard, 3.1 s stationary; Kevin Magnussen (Haas) lap 18, Medium to Hard, 2.9 s stationary; Zhou Guanyu (Alfa Romeo) lap 18, Medium to Hard, 2.2 s stationary; Alexander Albon (Williams) lap 19, Medium to Hard, 2.8 s stationary; Pierre Gasly (Alpine) lap 19, Medium to Hard, 2.9 s stationary; Sergio Pérez (Red Bull Racing) lap 20, Medium to Hard, 2.5 s stationary; Esteban Ocon (Alpine) lap 21, Medium to Hard, 2.8 s stationary; Carlos Sainz (Ferrari) lap 22, Medium to Hard, 3.5 s stationary; George Russell (Mercedes) lap 22, Medium to Hard, 2.1 s stationary; Fernando Alonso (Aston Martin) lap 24, Medium to Hard, 3.3 s stationary; Charles Leclerc (Ferrari) lap 26, Medium to Hard, 2.2 s stationary; Nyck de Vries (AlphaTauri) lap 28, Hard to Medium, 2.6 s stationary; Yuki Tsunoda (AlphaTauri) lap 29, Hard to Medium, 2.3 s stationary; Lewis Hamilton (Mercedes) lap 31, Hard to Medium, 2.9 s stationary; Oscar Piastri (McLaren) lap 33, Hard to Medium, 3.2 s stationary; Lance Stroll (Aston Martin) lap 34, Hard to Medium, 2.7 s stationary; Lando Norris (McLaren) lap 35, Hard to Medium, 2.5 s stationary; Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-miami-pit-stops": 1,
+    "2023-miami-tyre-strategy-max-verstappen": null,
+    "2023-miami-race-report": null
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "The only key fact is that Verstappen made his pit stop on lap 45. The app's answer, in Russian, states lap 45, with a supporting quote and document id. Nothing is missing or wrong.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "singapore-2025-hamilton-lost-place",
+  "answer": "Поздно в гонке у Хэмилтона возникла проблема с тормозами, и он выехал за пределы трассы: \"suffered a brake problem and went off the track\" [2025-singapore-incidents]. За это он получил пятисекундный штраф за выезд за пределы трассы и получение преимущества: \"he received a five-second time penalty for leaving the track and gaining an advantage\" [2025-singapore-incidents], из-за которого он опустился с седьмого места на восьмое: \"which dropped him from seventh to eighth\" [2025-singapore-incidents].",
+  "found": true,
+  "filter": "seasons=2025, grand_prix=Singapore, doc_type=race_report/incidents, drivers=Lewis Hamilton",
+  "second_try": false,
+  "doc_ids": [
+   "2025-singapore-incidents",
+   "2025-singapore-race-report"
+  ],
+  "contexts": [
+   "<document id=\"2025-singapore-incidents\">\nIncidents, penalties, safety cars and red flags at the 2025 Singapore Grand Prix. On the first lap of the 2025 Singapore Grand Prix, Lando Norris passed his McLaren teammate Oscar Piastri at Turn 3, with light contact between the two cars; the stewards took no action, but Piastri complained over the radio. Late in the race Lewis Hamilton suffered a brake problem and went off the track; he received a five-second time penalty for leaving the track and gaining an advantage, which dropped him from seventh to eighth. There was no safety car or red flag in the race. McLaren clinched the 2025 constructors' championship at this race.\n</document>",
+   "<document id=\"2025-singapore-race-report\">\nRace report: 2025 Singapore Grand Prix, round 18 of the 2025 season, held on 5 October 2025 at the Marina Bay Street Circuit over 62 laps. George Russell won the 2025 Singapore Grand Prix from pole position for Mercedes, his second win of the season, ahead of Max Verstappen and Lando Norris. Oscar Piastri finished fourth after losing a place to Norris at the start, and Andrea Kimi Antonelli was fifth. Russell controlled the race from the front, managing his tyres in the heat while Verstappen, who started on Soft tyres, could not challenge him. Charles Leclerc finished sixth, Fernando Alonso seventh and Lewis Hamilton eighth after a late brake problem and a five-second penalty. With this result McLaren clinched its second consecutive constructors' championship, while Piastri's lead over Norris in the drivers' championship shrank to 22 points.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2025-singapore-incidents": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "All three key facts are present: the brake problem, going off the track and gaining an advantage, and the five-second penalty that dropped him from seventh to eighth. Nothing contradicts the expected answer. The answer is in Russian, which does not affect the score.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "hamilton-first-ferrari-season",
+  "answer": "В первом сезоне за Ferrari (2025) Хэмилтон выиграл спринт в Китае, но ни одного подиума в Гран-при не получил: \"In his first Ferrari season he won the China sprint but had no Grand Prix podiums\" [2025-driver-profile-lewis-hamilton]. По итогам сезона он занял 6-е место в чемпионате пилотов с 156 очками: \"Lewis Hamilton finished the 2025 Drivers' Championship in 6th place with 156 points\" [2025-driver-profile-lewis-hamilton]. Документы не содержат подробностей о других гонках сезона.",
+  "found": true,
+  "filter": "seasons=2025, doc_type=driver_profile, drivers=Lewis Hamilton, teams=Ferrari",
+  "second_try": false,
+  "doc_ids": [
+   "2025-driver-profile-lewis-hamilton"
+  ],
+  "contexts": [
+   "<document id=\"2025-driver-profile-lewis-hamilton\">\nLewis Hamilton driver profile for the 2025 Formula 1 season. Lewis Hamilton is a British racing driver, born in 1985 in Stevenage, England. He made his Formula 1 debut in 2007 with McLaren. He is a seven-time world champion (2008, 2014, 2015, 2017, 2018, 2019, 2020) and holds the record for the most Grand Prix wins and pole positions. In the 2025 season Lewis Hamilton drove for Ferrari alongside Charles Leclerc. In his first Ferrari season he won the China sprint but had no Grand Prix podiums. Lewis Hamilton finished the 2025 Drivers' Championship in 6th place with 156 points. The 2025 season came 18 years after Lewis Hamilton's Formula 1 debut. Driving style: Lewis Hamilton is known for smooth, precise inputs, outstanding tyre preservation and wet-weather skill, combined with strong racecraft in the closing laps.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2025-driver-profile-lewis-hamilton": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "Both key facts are present: Hamilton won the China sprint and had no Grand Prix podiums in his first Ferrari season (2025). The optional fact (6th place, 156 points) is also included and matches. The note that the documents lack details on other races contradicts nothing. No wrong information.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "points-gain-2023-2024-verstappen-norris",
+  "answer": "Norris's points increased more, since Verstappen's total fell. Norris went from 205 to 374 points (+169): \"Lando Norris finished the 2023 Drivers' Championship in 6th place with 205 points.\" [2023-driver-profile-lando-norris] and \"Lando Norris finished the 2024 Drivers' Championship in 2nd place with 374 points.\" [2024-driver-profile-lando-norris]. Verstappen dropped from 575 to 437 points: \"Max Verstappen finished the 2023 Drivers' Championship in 1st place with 575 points.\" [2023-driver-profile-max-verstappen] and \"Max Verstappen finished the 2024 Drivers' Championship in 1st place with 437 points.\" [2024-driver-profile-max-verstappen].",
+  "found": true,
+  "filter": "seasons=2023/2024, doc_type=driver_profile, drivers=Max Verstappen/Lando Norris",
+  "second_try": false,
+  "doc_ids": [
+   "2024-driver-profile-max-verstappen",
+   "2023-driver-profile-lando-norris",
+   "2023-driver-profile-max-verstappen",
+   "2024-driver-profile-lando-norris"
+  ],
+  "contexts": [
+   "<document id=\"2024-driver-profile-max-verstappen\">\nMax Verstappen driver profile for the 2024 Formula 1 season. Max Verstappen is a Dutch racing driver, born in 1997 in Hasselt, Belgium. He made his Formula 1 debut in 2015 with Toro Rosso. He became the youngest Grand Prix winner in history at the 2016 Spanish Grand Prix and won world titles in 2021, 2022, 2023 and 2024. In the 2024 season Max Verstappen drove for Red Bull Racing alongside Sergio Pérez. He won his fourth consecutive title with nine wins. Max Verstappen finished the 2024 Drivers' Championship in 1st place with 437 points. The 2024 season came 9 years after Max Verstappen's Formula 1 debut. Driving style: Max Verstappen is known for very late braking, exceptional car control on corner entry, and an aggressive but calculated approach to wheel-to-wheel racing; he is especially strong in changing or wet conditions.\n</document>",
+   "<document id=\"2023-driver-profile-lando-norris\">\nLando Norris driver profile for the 2023 Formula 1 season. Lando Norris is a British racing driver, born in 1999 in Bristol, England. He made his Formula 1 debut in 2019 with McLaren. He has driven his whole Formula 1 career for McLaren, took his first win at the 2024 Miami Grand Prix and became world champion in 2025. In the 2023 season Lando Norris drove for McLaren alongside Oscar Piastri. He scored seven second places after McLaren's mid-season upgrade. Lando Norris finished the 2023 Drivers' Championship in 6th place with 205 points. The 2023 season came 4 years after Lando Norris's Formula 1 debut. Driving style: Lando Norris is known for very fast in high-speed corners, smooth on the brakes, and strong over a single lap.\n</document>",
+   "<document id=\"2023-driver-profile-max-verstappen\">\nMax Verstappen driver profile for the 2023 Formula 1 season. Max Verstappen is a Dutch racing driver, born in 1997 in Hasselt, Belgium. He made his Formula 1 debut in 2015 with Toro Rosso. He became the youngest Grand Prix winner in history at the 2016 Spanish Grand Prix and won world titles in 2021, 2022, 2023 and 2024. In the 2023 season Max Verstappen drove for Red Bull Racing alongside Sergio Pérez. He dominated the season, winning a record 19 of 22 races. Max Verstappen finished the 2023 Drivers' Championship in 1st place with 575 points. The 2023 season came 8 years after Max Verstappen's Formula 1 debut. Driving style: Max Verstappen is known for very late braking, exceptional car control on corner entry, and an aggressive but calculated approach to wheel-to-wheel racing; he is especially strong in changing or wet conditions.\n</document>",
+   "<document id=\"2024-driver-profile-lando-norris\">\nLando Norris driver profile for the 2024 Formula 1 season. Lando Norris is a British racing driver, born in 1999 in Bristol, England. He made his Formula 1 debut in 2019 with McLaren. He has driven his whole Formula 1 career for McLaren, took his first win at the 2024 Miami Grand Prix and became world champion in 2025. In the 2024 season Lando Norris drove for McLaren alongside Oscar Piastri. He won his first race in Miami and finished runner-up in the championship. Lando Norris finished the 2024 Drivers' Championship in 2nd place with 374 points. The 2024 season came 5 years after Lando Norris's Formula 1 debut. Driving style: Lando Norris is known for very fast in high-speed corners, smooth on the brakes, and strong over a single lap.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-driver-profile-max-verstappen": 3,
+    "2024-driver-profile-max-verstappen": 1,
+    "2023-driver-profile-lando-norris": 2,
+    "2024-driver-profile-lando-norris": 4
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "All key facts are present: the answer says Norris's total increased more, gives Norris going from 205 to 374 points (+169), and Verstappen going from 575 to 437. The 138-point loss isn't stated as a number, but the drop and both totals are given, so the fact is conveyed. Nothing is wrong.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "monza-2024-pole-time",
+  "answer": "The documents do not contain the pole position time for the 2024 Italian Grand Prix in Monza. They only cover the 2024 Monaco Grand Prix, the 2023 Miami Grand Prix and the 2025 Singapore Grand Prix.",
+  "found": false,
+  "filter": "seasons=2024, doc_type=qualifying",
+  "second_try": true,
+  "doc_ids": [
+   "2024-monaco-qualifying",
+   "2024-monaco-race-report",
+   "2024-monaco-performance-analysis",
+   "2024-monaco-pit-stops",
+   "2024-monaco-weather",
+   "monaco-turn-14",
+   "monaco-turn-16",
+   "2023-miami-qualifying",
+   "monaco-turn-01",
+   "monaco-turn-13",
+   "2025-singapore-qualifying",
+   "monaco-turn-09",
+   "monaco-turn-10",
+   "monaco-turn-15",
+   "monaco-turn-07",
+   "monaco-turn-19",
+   "monaco-turn-02",
+   "monaco-turn-08",
+   "monaco-turn-03",
+   "monaco-turn-18",
+   "2024-monaco-tyre-strategy-max-verstappen",
+   "monaco-turn-12",
+   "2023-miami-pit-stops",
+   "2024-monaco-tyre-strategy-valtteri-bottas",
+   "monaco-turn-04",
+   "2025-singapore-pit-stops",
+   "monaco-turn-05",
+   "monaco-turn-11",
+   "circuit-monaco",
+   "monaco-turn-17",
+   "2024-monaco-standings",
+   "2024-monaco-tyre-strategy-kevin-magnussen",
+   "monaco-turn-06",
+   "2024-monaco-tyre-strategy-fernando-alonso",
+   "2024-monaco-tyre-strategy-pierre-gasly",
+   "2024-monaco-tyre-strategy-daniel-ricciardo",
+   "2024-monaco-tyre-strategy-lewis-hamilton",
+   "2024-monaco-tyre-strategy-lance-stroll",
+   "2024-monaco-tyre-strategy-charles-leclerc",
+   "2024-monaco-tyre-strategy-carlos-sainz"
+  ],
+  "contexts": [
+   "<document id=\"2024-monaco-qualifying\">\nQualifying for the 2024 Monaco Grand Prix. Pole position time: 1:10.270. Charles Leclerc took pole position for his home race with a lap of 1:10.270, 0.154 seconds ahead of Oscar Piastri and 0.248 ahead of Carlos Sainz. Max Verstappen only qualified sixth after brushing the wall at the Swimming Pool on his final lap. Both Haas drivers were disqualified from qualifying because their rear-wing DRS flaps did not meet the regulations, so they started from the back. Sergio Pérez was eliminated in Q1 and started 18th. Starting grid: 1. Charles Leclerc (Ferrari); 2. Oscar Piastri (McLaren); 3. Carlos Sainz (Ferrari); 4. Lando Norris (McLaren); 5. George Russell (Mercedes); 6. Max Verstappen (Red Bull Racing); 7. Lewis Hamilton (Mercedes); 8. Yuki Tsunoda (RB); 9. Alexander Albon (Williams); 10. Pierre Gasly (Alpine); 11. Esteban Ocon (Alpine); 12. Daniel Ricciardo (RB); 13. Fernando Alonso (Aston Martin); 14. Lance Stroll (Aston Martin); 15. Valtteri Bottas (Kick Sauber); 16. Logan Sargeant (Williams); 17. Zhou Guanyu (Kick Sauber); 18. Sergio Pérez (Red Bull Racing); 19. Nico Hülkenberg (Haas); 20. Kevin Magnussen (Haas).\n</document>",
+   "<document id=\"2024-monaco-race-report\">\nRace report: 2024 Monaco Grand Prix, round 8 of the 2024 season, held on 26 May 2024 at the Circuit de Monaco over 78 laps. Charles Leclerc won the 2024 Monaco Grand Prix from pole position, his first win at his home race and Ferrari's first Monaco win since 2017. Oscar Piastri finished second for McLaren and Carlos Sainz third, with Lando Norris fourth, George Russell fifth and Max Verstappen sixth. A big crash on the opening lap involving Sergio Pérez, Kevin Magnussen and Nico Hülkenberg brought out a red flag. Because teams were allowed to change tyres under the red flag, almost the whole field fitted Hard tyres and ran to the end without stopping. The top ten finished in the same order as they started, and the drivers managed their pace for most of the race. Despite finishing sixth, Max Verstappen kept the championship lead, and Red Bull Racing stayed ahead of Ferrari in the constructors' standings.\n</document>",
+   "<document id=\"2024-monaco-performance-analysis\">\nPerformance analysis of the 2024 Monaco Grand Prix: where drivers gained and lost time. At the 2024 Monaco Grand Prix, the fast Swimming Pool chicane (Turns 13 and 14) was the corner complex with the largest time differences between drivers in qualifying: confident drivers carried around 10 km/h more speed through it. In the race, the slow Grand Hotel Hairpin (Turn 6) and La Rascasse (Turn 18) cost the most time for cars lacking low-speed mechanical grip, such as the Red Bull RB20. Ferrari's SF-24 was strongest in the slow corners of sector 2, which helped Charles Leclerc to pole. Because drivers were managing their Hard tyres and pace from the restart, lap times in the race were often several seconds slower than the cars' potential.\n</document>",
+   "<document id=\"2024-monaco-pit-stops\">\nPit stops at the 2024 Monaco Grand Prix. The race was red-flagged on lap 1, and these drivers changed tyres in the pit lane during the stoppage, which did not count as timed pit stops: Charles Leclerc (Medium to Hard), Oscar Piastri (Medium to Hard), Carlos Sainz (Medium to Hard), Lando Norris (Medium to Hard), George Russell (Medium to Hard), Max Verstappen (Medium to Hard), Lewis Hamilton (Medium to Hard), Yuki Tsunoda (Medium to Hard), Alexander Albon (Medium to Hard), Pierre Gasly (Medium to Hard), Fernando Alonso (Hard to Medium), Daniel Ricciardo (Hard to Medium), Valtteri Bottas (Hard to Medium), Lance Stroll (Hard to Medium), Logan Sargeant (Hard to Medium), Zhou Guanyu (Hard to Medium). Timed pit stops during the race (4 in total): Lance Stroll (Aston Martin) lap 48, Medium to Hard, 3.0 s stationary; Lewis Hamilton (Mercedes) lap 50, Hard to Hard, 2.4 s stationary; Max Verstappen (Red Bull Racing) lap 52, Hard to Hard, 3.2 s stationary; Valtteri Bottas (Kick Sauber) lap 55, Medium to Hard, 2.7 s stationary.\n</document>",
+   "<document id=\"2024-monaco-weather\">\nWeather at the 2024 Monaco Grand Prix (26 May 2024). The 2024 Monaco Grand Prix took place in dry, partly cloudy conditions. During the race the air temperature was about 21 °C and the track temperature around 40 °C. Light rain had been forecast for the race but did not arrive. The mild temperatures and the very low tyre degradation of the Monaco street circuit meant drivers could run the Hard tyre for almost the entire race distance. The weather was stable across the weekend, with all sessions running in the dry. Wind was light throughout Sunday and had no noticeable effect on the cars.\n</document>",
+   "<document id=\"monaco-turn-14\">\nTurn 14 (Swimming Pool entry, second part) at the Circuit de Monaco, Monaco Grand Prix. It is a fast right-hand corner with an apex speed of about 190 km/h, taken in gear 5. It follows directly after Turn 13. Together with Turn 13 it forms a fast chicane where qualifying lap time is won or lost. It is corner 14 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-16\">\nTurn 16 (Swimming Pool exit, second part) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 110 km/h, taken in gear 3. It follows directly after Turn 15. A clean exit leads onto the short run towards La Rascasse. It is corner 16 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2023-miami-qualifying\">\nQualifying for the 2023 Miami Grand Prix. Pole position time: 1:26.841. Sergio Pérez took pole position for Red Bull Racing with a lap of 1:26.841, two tenths ahead of Fernando Alonso. Q3 ended early when Charles Leclerc crashed at Turn 7, bringing out a red flag. Max Verstappen had aborted his first Q3 lap after a mistake and could not improve, so he started ninth. Kevin Magnussen qualified a strong fourth for Haas. Lewis Hamilton was eliminated in Q2 in 13th, and both McLarens were knocked out in Q1. Starting grid: 1. Sergio Pérez (Red Bull Racing); 2. Fernando Alonso (Aston Martin); 3. Carlos Sainz (Ferrari); 4. Kevin Magnussen (Haas); 5. Pierre Gasly (Alpine); 6. George Russell (Mercedes); 7. Charles Leclerc (Ferrari); 8. Esteban Ocon (Alpine); 9. Max Verstappen (Red Bull Racing); 10. Valtteri Bottas (Alfa Romeo); 11. Alexander Albon (Williams); 12. Zhou Guanyu (Alfa Romeo); 13. Lewis Hamilton (Mercedes); 14. Nico Hülkenberg (Haas); 15. Yuki Tsunoda (AlphaTauri); 16. Logan Sargeant (Williams); 17. Lando Norris (McLaren); 18. Lance Stroll (Aston Martin); 19. Oscar Piastri (McLaren); 20. Nyck de Vries (AlphaTauri).\n</document>",
+   "<document id=\"monaco-turn-01\">\nTurn 1 (Sainte Dévote) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 100 km/h, taken in gear 2. Drivers brake from about 290 km/h. It is the first corner and a classic place for lap-one contact; the exit leads uphill to Beau Rivage. It is corner 1 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-13\">\nTurn 13 (Swimming Pool entry (Louis Chiron)) at the Circuit de Monaco, Monaco Grand Prix. It is a fast left-hand corner with an apex speed of about 220 km/h, taken in gear 6. Drivers make a small lift. It is the fastest corner of the lap; confidence and high-speed downforce gain a lot of time here. It is corner 13 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2025-singapore-qualifying\">\nQualifying for the 2025 Singapore Grand Prix. Pole position time: 1:29.158. George Russell took pole position for Mercedes with a lap of 1:29.158, 0.182 seconds ahead of Max Verstappen. Oscar Piastri was third and rookie Andrea Kimi Antonelli fourth, with Lando Norris only fifth after mistakes at Turn 14 on his final run. Both Ferraris locked out the fourth row behind them in sixth and seventh. Several drivers were caught out by the evening track evolution, and Pierre Gasly and Alexander Albon were eliminated in Q1. Starting grid: 1. George Russell (Mercedes); 2. Max Verstappen (Red Bull Racing); 3. Oscar Piastri (McLaren); 4. Andrea Kimi Antonelli (Mercedes); 5. Lando Norris (McLaren); 6. Lewis Hamilton (Ferrari); 7. Charles Leclerc (Ferrari); 8. Isack Hadjar (Racing Bulls); 9. Oliver Bearman (Haas); 10. Fernando Alonso (Aston Martin); 11. Carlos Sainz (Williams); 12. Nico Hülkenberg (Kick Sauber); 13. Liam Lawson (Racing Bulls); 14. Gabriel Bortoleto (Kick Sauber); 15. Yuki Tsunoda (Red Bull Racing); 16. Franco Colapinto (Alpine); 17. Esteban Ocon (Haas); 18. Lance Stroll (Aston Martin); 19. Alexander Albon (Williams); 20. Pierre Gasly (Alpine).\n</document>",
+   "<document id=\"monaco-turn-09\">\nTurn 9 (Tunnel) at the Circuit de Monaco, Monaco Grand Prix. It is a fast right-hand corner with an apex speed of about 260 km/h, taken in gear 7. It is taken flat out. It is a long right-hand curve in the tunnel where light conditions change suddenly. It is corner 9 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-10\">\nTurn 10 (Nouvelle Chicane) at the Circuit de Monaco, Monaco Grand Prix. It is a slow left-hand corner with an apex speed of about 90 km/h, taken in gear 2. Drivers brake from about 290 km/h coming out of the tunnel. It is the most realistic overtaking spot in Monaco and a common place for lock-ups. It is corner 10 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-15\">\nTurn 15 (Swimming Pool exit) at the Circuit de Monaco, Monaco Grand Prix. It is a slow left-hand corner with an apex speed of about 100 km/h, taken in gear 3. Drivers brake sharply. It is the slower second chicane by the swimming pool; kerb use is critical. It is corner 15 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-07\">\nTurn 7 (Mirabeau Bas) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 80 km/h, taken in gear 2. It is a short braking zone downhill. It is a tight right-hander leading to Portier. It is corner 7 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-19\">\nTurn 19 (Anthony Noghès) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 70 km/h, taken in gear 2. It is a short braking zone after Rascasse. It is the final corner; a clean exit matters for the start-finish straight and the DRS zone. It is corner 19 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-02\">\nTurn 2 (Beau Rivage) at the Circuit de Monaco, Monaco Grand Prix. It is a fast left-hand corner with an apex speed of about 230 km/h, taken in gear 7. It is a flat-out uphill kink. It is the fastest part of the first sector and narrow, with barriers on both sides. It is corner 2 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-08\">\nTurn 8 (Portier) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 85 km/h, taken in gear 2. It is a short braking zone. Exit speed here is critical because it leads into the tunnel and the fastest part of the lap. It is corner 8 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-03\">\nTurn 3 (Massenet) at the Circuit de Monaco, Monaco Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 130 km/h, taken in gear 3. Drivers brake lightly at the top of the hill. It is a long, blind left-hander leading directly into Casino Square. It is corner 3 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-18\">\nTurn 18 (La Rascasse) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 60 km/h, taken in gear 1. Drivers brake hard into a tight right-hander. It is a very slow corner around the restaurant of the same name; the pit entry is on the inside. It is corner 18 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-max-verstappen\">\nTyre strategy of Max Verstappen (Red Bull Racing) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Max Verstappen started from 6th on the Medium compound and finished 6th. Tyre compounds used by Max Verstappen: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 52 (51 laps); Hard tyres from lap 53 to lap 78 (26 laps). Unable to overtake, Red Bull Racing gave him a late free stop for fresh Hards without losing position.\n</document>",
+   "<document id=\"monaco-turn-12\">\nTurn 12 (Tabac) at the Circuit de Monaco, Monaco Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 170 km/h, taken in gear 4. Drivers brake briefly along the harbour. It is a fast, committed corner with the barrier very close on exit. It is corner 12 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2023-miami-pit-stops\">\nPit stops at the 2023 Miami Grand Prix. Timed pit stops during the race (20 in total): Logan Sargeant (Williams) lap 15, Medium to Hard, 2.7 s stationary; Nico Hülkenberg (Haas) lap 16, Medium to Hard, 2.8 s stationary; Valtteri Bottas (Alfa Romeo) lap 17, Medium to Hard, 3.1 s stationary; Kevin Magnussen (Haas) lap 18, Medium to Hard, 2.9 s stationary; Zhou Guanyu (Alfa Romeo) lap 18, Medium to Hard, 2.2 s stationary; Alexander Albon (Williams) lap 19, Medium to Hard, 2.8 s stationary; Pierre Gasly (Alpine) lap 19, Medium to Hard, 2.9 s stationary; Sergio Pérez (Red Bull Racing) lap 20, Medium to Hard, 2.5 s stationary; Esteban Ocon (Alpine) lap 21, Medium to Hard, 2.8 s stationary; Carlos Sainz (Ferrari) lap 22, Medium to Hard, 3.5 s stationary; George Russell (Mercedes) lap 22, Medium to Hard, 2.1 s stationary; Fernando Alonso (Aston Martin) lap 24, Medium to Hard, 3.3 s stationary; Charles Leclerc (Ferrari) lap 26, Medium to Hard, 2.2 s stationary; Nyck de Vries (AlphaTauri) lap 28, Hard to Medium, 2.6 s stationary; Yuki Tsunoda (AlphaTauri) lap 29, Hard to Medium, 2.3 s stationary; Lewis Hamilton (Mercedes) lap 31, Hard to Medium, 2.9 s stationary; Oscar Piastri (McLaren) lap 33, Hard to Medium, 3.2 s stationary; Lance Stroll (Aston Martin) lap 34, Hard to Medium, 2.7 s stationary; Lando Norris (McLaren) lap 35, Hard to Medium, 2.5 s stationary; Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-valtteri-bottas\">\nTyre strategy of Valtteri Bottas (Kick Sauber) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Valtteri Bottas started from 15th on the Hard compound and finished 13th. Tyre compounds used by Valtteri Bottas: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 55 (54 laps); Hard tyres from lap 56 to lap 78 (23 laps).\n</document>",
+   "<document id=\"monaco-turn-04\">\nTurn 4 (Casino) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 110 km/h, taken in gear 3. It follows directly after Massenet. The bumpy, cambered surface makes the car twitchy; drivers often brush the barrier on exit. It is corner 4 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2025-singapore-pit-stops\">\nPit stops at the 2025 Singapore Grand Prix. Timed pit stops during the race (20 in total): Max Verstappen (Red Bull Racing) lap 18, Soft to Hard, 2.8 s stationary; Nico Hülkenberg (Kick Sauber) lap 20, Medium to Hard, 2.2 s stationary; Liam Lawson (Racing Bulls) lap 24, Medium to Hard, 2.5 s stationary; Isack Hadjar (Racing Bulls) lap 25, Medium to Hard, 2.9 s stationary; Lando Norris (McLaren) lap 28, Medium to Hard, 2.8 s stationary; Oliver Bearman (Haas) lap 28, Medium to Hard, 3.3 s stationary; Fernando Alonso (Aston Martin) lap 29, Medium to Hard, 3.0 s stationary; Franco Colapinto (Alpine) lap 30, Hard to Medium, 2.3 s stationary; Oscar Piastri (McLaren) lap 30, Medium to Hard, 3.4 s stationary; Charles Leclerc (Ferrari) lap 31, Medium to Hard, 2.2 s stationary; Andrea Kimi Antonelli (Mercedes) lap 33, Medium to Hard, 3.2 s stationary; Lewis Hamilton (Ferrari) lap 33, Medium to Hard, 2.4 s stationary; George Russell (Mercedes) lap 34, Medium to Hard, 3.2 s stationary; Esteban Ocon (Haas) lap 35, Hard to Medium, 2.3 s stationary; Carlos Sainz (Williams) lap 36, Hard to Medium, 2.4 s stationary; Pierre Gasly (Alpine) lap 37, Hard to Soft, 2.3 s stationary; Yuki Tsunoda (Red Bull Racing) lap 38, Hard to Medium, 3.0 s stationary; Gabriel Bortoleto (Kick Sauber) lap 39, Hard to Medium, 3.0 s stationary; Lance Stroll (Aston Martin) lap 40, Hard to Medium, 3.2 s stationary; Alexander Albon (Williams) lap 41, Hard to Medium, 3.4 s stationary.\n</document>",
+   "<document id=\"monaco-turn-05\">\nTurn 5 (Mirabeau Haute) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 70 km/h, taken in gear 2. Drivers brake hard downhill. It is a downhill braking zone where lock-ups are common. It is corner 5 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-11\">\nTurn 11 (Nouvelle Chicane exit) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 100 km/h, taken in gear 2. It is the second part of the chicane. Cutting the chicane is penalised; the exit leads past the harbour to Tabac. It is corner 11 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"circuit-monaco\">\nCircuit de Monaco, home of the Monaco Grand Prix (Monaco). Lap length: 3.337 km. Race distance: 78 laps. Corners: 19. DRS zones: 1. The Circuit de Monaco runs through the streets of Monte Carlo and La Condamine and is the shortest and slowest circuit on the calendar. It includes famous corners such as Sainte Dévote, Casino, the Grand Hotel Hairpin (the slowest corner in Formula 1, about 50 km/h), the tunnel, the Nouvelle Chicane, Tabac, the Swimming Pool complex and La Rascasse. Barriers line the whole track, so there is no margin for error, and overtaking is almost impossible: qualifying position usually decides the race. The single DRS zone on the start-finish straight is rarely effective. Teams run maximum downforce, and tyre degradation is very low, so most races are one-stop races and strategy revolves around safety cars and red flags. Layout history: The layout has not changed in this period. The 2020 race was cancelled because of the COVID-19 pandemic. From 2025 a rule required at least two pit stops in the Monaco race. This description applies to the layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-17\">\nTurn 17 (Rascasse approach) at the Circuit de Monaco, Monaco Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 150 km/h, taken in gear 4. It is a gentle left-hand kink. It sets the car up for the tight La Rascasse right-hander. It is corner 17 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2024-monaco-standings\">\nChampionship standings after the 2024 Monaco Grand Prix (round 8 of 2024). Constructors' Championship (team standings) after round 8: 1. Red Bull Racing 276 points; 2. Ferrari 252 points; 3. McLaren 184 points; 4. Mercedes 96 points; 5. Aston Martin 44 points; 6. RB 24 points; 7. Haas 7 points; 8. Alpine 2 points; 9. Williams 2 points; 10. Kick Sauber 0 points. Red Bull Racing was leading the Constructors' Championship after the 2024 Monaco Grand Prix, 24 points ahead of Ferrari. Drivers' Championship top ten after round 8: 1. Max Verstappen (Red Bull Racing) 169 points; 2. Charles Leclerc (Ferrari) 138 points; 3. Lando Norris (McLaren) 113 points; 4. Carlos Sainz (Ferrari) 108 points; 5. Sergio Pérez (Red Bull Racing) 107 points; 6. Oscar Piastri (McLaren) 71 points; 7. George Russell (Mercedes) 54 points; 8. Lewis Hamilton (Mercedes) 42 points; 9. Fernando Alonso (Aston Martin) 33 points; 10. Yuki Tsunoda (RB) 19 points. Max Verstappen was leading the Drivers' Championship.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-kevin-magnussen\">\nTyre strategy of Kevin Magnussen (Haas) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Kevin Magnussen started from 20th on the Hard compound and retired on lap 1. Tyre compounds used by Kevin Magnussen: Hard. Stints: Hard tyres from lap 1 to lap 1 (1 laps).\n</document>",
+   "<document id=\"monaco-turn-06\">\nTurn 6 (Grand Hotel Hairpin) at the Circuit de Monaco, Monaco Grand Prix. It is a slow left-hand corner with an apex speed of about 50 km/h, taken in gear 1. It is the slowest corner in Formula 1. Drivers use full steering lock; cars with a short wheelbase and good mechanical grip gain time here. It is corner 6 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-fernando-alonso\">\nTyre strategy of Fernando Alonso (Aston Martin) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Fernando Alonso started from 13th on the Hard compound and finished 11th. Tyre compounds used by Fernando Alonso: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-pierre-gasly\">\nTyre strategy of Pierre Gasly (Alpine) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Pierre Gasly started from 10th on the Medium compound and finished 10th. Tyre compounds used by Pierre Gasly: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-daniel-ricciardo\">\nTyre strategy of Daniel Ricciardo (RB) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Daniel Ricciardo started from 12th on the Hard compound and finished 12th. Tyre compounds used by Daniel Ricciardo: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-lewis-hamilton\">\nTyre strategy of Lewis Hamilton (Mercedes) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Lewis Hamilton started from 7th on the Medium compound and finished 7th. Tyre compounds used by Lewis Hamilton: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 50 (49 laps); Hard tyres from lap 51 to lap 78 (28 laps). His late stop for fresh Hards gave him the fastest lap of the race.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-lance-stroll\">\nTyre strategy of Lance Stroll (Aston Martin) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Lance Stroll started from 14th on the Hard compound and finished 14th. Tyre compounds used by Lance Stroll: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 48 (47 laps); Hard tyres from lap 49 to lap 78 (30 laps). He made an unplanned stop after a puncture from contact with the wall.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-charles-leclerc\">\nTyre strategy of Charles Leclerc (Ferrari) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Charles Leclerc started from 1st on the Medium compound and finished 1st. Tyre compounds used by Charles Leclerc: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps). The lap-one red flag allowed every driver to change tyres for free, so Leclerc switched from Mediums to Hards and managed them for 77 laps to the finish.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-carlos-sainz\">\nTyre strategy of Carlos Sainz (Ferrari) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Carlos Sainz started from 3rd on the Medium compound and finished 3rd. Tyre compounds used by Carlos Sainz: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>"
+  ],
+  "needed_docs": null,
+  "scores": {
+   "context_recall": {
+    "score": "n/a"
+   },
+   "context_precision": {
+    "score": "n/a"
+   },
+   "faithfulness": {
+    "score": "n/a"
+   },
+   "judge": {
+    "reasoning": "The question is not answerable from the data. The app honestly says the documents do not contain the pole position time and gives no time, so both key facts are met. The extra note about which races are covered does not contradict any fact.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "monaco-rascasse-apex-speed",
+  "answer": "The apex speed at La Rascasse (Turn 18) is about 60 km/h: \"apex speed of about 60 km/h\" [monaco-turn-18]",
+  "found": true,
+  "filter": "grand_prix=Monaco, doc_type=circuit_corner",
+  "second_try": false,
+  "doc_ids": [
+   "monaco-turn-18",
+   "monaco-turn-17",
+   "monaco-turn-16",
+   "monaco-turn-19",
+   "monaco-turn-10"
+  ],
+  "contexts": [
+   "<document id=\"monaco-turn-18\">\nTurn 18 (La Rascasse) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 60 km/h, taken in gear 1. Drivers brake hard into a tight right-hander. It is a very slow corner around the restaurant of the same name; the pit entry is on the inside. It is corner 18 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-17\">\nTurn 17 (Rascasse approach) at the Circuit de Monaco, Monaco Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 150 km/h, taken in gear 4. It is a gentle left-hand kink. It sets the car up for the tight La Rascasse right-hander. It is corner 17 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-16\">\nTurn 16 (Swimming Pool exit, second part) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 110 km/h, taken in gear 3. It follows directly after Turn 15. A clean exit leads onto the short run towards La Rascasse. It is corner 16 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-19\">\nTurn 19 (Anthony Noghès) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 70 km/h, taken in gear 2. It is a short braking zone after Rascasse. It is the final corner; a clean exit matters for the start-finish straight and the DRS zone. It is corner 19 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-10\">\nTurn 10 (Nouvelle Chicane) at the Circuit de Monaco, Monaco Grand Prix. It is a slow left-hand corner with an apex speed of about 90 km/h, taken in gear 2. Drivers brake from about 290 km/h coming out of the tunnel. It is the most realistic overtaking spot in Monaco and a common place for lock-ups. It is corner 10 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "monaco-turn-18": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "The app answer states that the apex speed at La Rascasse (Turn 18) is about 60 km/h, which matches the only key fact. The optional first-gear detail is missing, which does not affect the score. Nothing is wrong or contradictory.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "singapore-2023-shorter-lap",
+  "answer": "Документы не указывают причину. Они описывают только изменение: \"the four slow corners under the Bay Grandstand (former Turns 16 to 19) were removed and replaced by a straight, shortening the lap from 5.063 km with 23 corners to 4.940 km with 19 corners\" [circuit-singapore]. Причина этого изменения в документах не указана.",
+  "found": false,
+  "filter": "seasons=2023, grand_prix=Singapore, doc_type=circuit",
+  "second_try": true,
+  "doc_ids": [
+   "circuit-singapore",
+   "singapore-turn-14",
+   "singapore-turn-16",
+   "singapore-turn-09",
+   "singapore-turn-08",
+   "singapore-turn-07",
+   "singapore-turn-17",
+   "singapore-turn-05",
+   "singapore-turn-03",
+   "singapore-turn-18",
+   "singapore-turn-06",
+   "singapore-turn-13",
+   "2025-singapore-performance-analysis",
+   "singapore-turn-01",
+   "singapore-turn-04",
+   "singapore-turn-10",
+   "singapore-turn-02",
+   "singapore-turn-15",
+   "singapore-turn-19",
+   "singapore-turn-12",
+   "singapore-turn-11",
+   "2023-miami-performance-analysis",
+   "2025-singapore-pit-stops",
+   "circuit-miami",
+   "2023-miami-pit-stops",
+   "2025-singapore-qualifying",
+   "2025-singapore-weather",
+   "monaco-turn-13",
+   "miami-turn-03",
+   "2023-car-spec-alphatauri",
+   "miami-turn-14",
+   "2023-miami-weather",
+   "monaco-turn-08",
+   "2025-singapore-race-report",
+   "2023-miami-qualifying",
+   "miami-turn-04",
+   "miami-turn-11",
+   "miami-turn-12",
+   "2023-regulations",
+   "miami-turn-02"
+  ],
+  "contexts": [
+   "<document id=\"circuit-singapore\">\nMarina Bay Street Circuit, home of the Singapore Grand Prix (Singapore). Lap length: 4.94 km. Race distance: 62 laps. Corners: 19. DRS zones: 4. The Marina Bay Street Circuit is a night street circuit in Singapore, run under floodlights. It is one of the most physically demanding races of the year because of heat (around 30 °C at night), very high humidity and a race close to the two-hour limit. The track has many 90-degree corners with heavy braking and traction zones, bumpy surfaces and walls close to the racing line, so safety cars are very likely. Traction out of slow corners and stability under braking are the key car characteristics. Tyre overheating, especially of the rear tyres, limits how hard drivers can push. Layout history: For 2023 the layout was changed: the four slow corners under the Bay Grandstand (former Turns 16 to 19) were removed and replaced by a straight, shortening the lap from 5.063 km with 23 corners to 4.940 km with 19 corners. The race was not held in 2020 and 2021 because of the pandemic. This description applies to the layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-14\">\nTurn 14 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a slow left-hand corner with an apex speed of about 105 km/h, taken in gear 3. Drivers brake from about 300 km/h at the end of Esplanade Drive. It is a slow 90-degree left-hander with a bumpy braking zone and the widest spread of corner times between drivers; lock-ups and poor traction cost the most time here. It is corner 14 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-16\">\nTurn 16 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 150 km/h, taken in gear 4. It is a medium-speed corner by the bay. Since 2023 it leads onto the new straight that replaced the old slow section under the grandstand. It is corner 16 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-09\">\nTurn 9 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a slow left-hand corner with an apex speed of about 110 km/h, taken in gear 3. It is a short braking zone. It is another slow 90-degree corner; drivers often lock up here. It is corner 9 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-08\">\nTurn 8 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a slow right-hand corner with an apex speed of about 110 km/h, taken in gear 3. It is a short braking zone after Turn 7. It is a slow 90-degree corner where traction is important. It is corner 8 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-07\">\nTurn 7 (Memorial) at the Marina Bay Street Circuit, Singapore Grand Prix. It is a slow left-hand corner with an apex speed of about 110 km/h, taken in gear 3. Drivers brake from about 310 km/h, the hardest braking zone of the lap. It is the main overtaking spot of the circuit. It is corner 7 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-17\">\nTurn 17 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a fast right-hand corner with an apex speed of about 200 km/h, taken in gear 5. It is taken with a lift. It is a fast corner onto the new straight added in 2023. It is corner 17 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-05\">\nTurn 5 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a fast right-hand corner with an apex speed of about 290 km/h, taken in gear 8. It is taken flat out. It is a fast kink on Raffles Boulevard, the fastest part of the lap. It is corner 5 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-03\">\nTurn 3 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a slow left-hand corner with an apex speed of about 70 km/h, taken in gear 2. Drivers brake hard into the hairpin. It is a slow hairpin; traction on exit is critical for the long run along Raffles Boulevard. It is corner 3 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-18\">\nTurn 18 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a slow left-hand corner with an apex speed of about 110 km/h, taken in gear 3. Drivers brake from about 290 km/h. It is a newer overtaking opportunity created by the 2023 layout change. It is corner 18 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-06\">\nTurn 6 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a fast left-hand corner with an apex speed of about 260 km/h, taken in gear 7. It is taken flat out with a slight lift in race conditions. It is a fast kink before the heavy braking zone of Turn 7. It is corner 6 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-13\">\nTurn 13 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a slow left-hand corner with an apex speed of about 75 km/h, taken in gear 2. Drivers brake hard into the hairpin. It is a slow hairpin onto Esplanade Drive; a good exit is needed for the following straight. It is corner 13 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"2025-singapore-performance-analysis\">\nPerformance analysis of the 2025 Singapore Grand Prix: where drivers gained and lost time. At the 2025 Singapore Grand Prix, Turn 14 was the corner where Formula 1 drivers lost the most time. It is a slow 90-degree left-hander at the end of Esplanade Drive, approached at about 300 km/h with a bumpy braking zone. In the race the gap between the best and worst drivers through Turn 14 averaged about 0.3 seconds per lap, the largest of any corner, because lock-ups on the bumps and rear-tyre overheating on the exit punished every small mistake; Lando Norris lost his pole chances there in qualifying. The Turn 3 hairpin and the Turn 7 Memorial braking zone were the next biggest sources of time loss. Mercedes was fastest in the traction-limited final sector, which was the key to George Russell's win, while Red Bull Racing was quickest on the straights.\n</document>",
+   "<document id=\"singapore-turn-01\">\nTurn 1 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 120 km/h, taken in gear 3. Drivers brake from about 300 km/h at the end of the start-finish straight. It starts the Turn 1-2-3 complex, a common overtaking spot and the scene of many lap-one incidents. It is corner 1 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-04\">\nTurn 4 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a medium-speed right-hand corner with an apex speed of about 140 km/h, taken in gear 4. It is a medium-speed corner. It is a slightly bumpy corner leading to the fast section towards Turn 5. It is corner 4 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-10\">\nTurn 10 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 150 km/h, taken in gear 4. Drivers brake briefly. This was the old Singapore Sling chicane; it is now a single flowing left-hander. It is corner 10 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-02\">\nTurn 2 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a slow right-hand corner with an apex speed of about 100 km/h, taken in gear 3. It follows Turn 1 directly. Drivers who run wide at Turn 1 often lose places here. It is corner 2 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-15\">\nTurn 15 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a medium-speed right-hand corner with an apex speed of about 140 km/h, taken in gear 4. It is a medium-speed corner. It leads into the section along the bay. It is corner 15 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-19\">\nTurn 19 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a medium-speed right-hand corner with an apex speed of about 130 km/h, taken in gear 3. It is a short braking zone. It is the final corner; the exit leads onto the start-finish straight and the DRS zone. It is corner 19 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-12\">\nTurn 12 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a medium-speed right-hand corner with an apex speed of about 140 km/h, taken in gear 4. It is taken on the narrow Anderson Bridge. There is very little room for error on the bridge. It is corner 12 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"singapore-turn-11\">\nTurn 11 at the Marina Bay Street Circuit, Singapore Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 130 km/h, taken in gear 3. It is a short braking zone before the Anderson Bridge. It is a narrow corner leading onto the bridge. It is corner 11 of 19 on the Singapore lap. This corner description applies to the Singapore layout used from 2023 to 2026.\n</document>",
+   "<document id=\"2023-miami-performance-analysis\">\nPerformance analysis of the 2023 Miami Grand Prix: where drivers gained and lost time. At the 2023 Miami Grand Prix, the slow section under the highway overpass decided most of the lap time differences. The narrow Turn 14-15 chicane was the slowest point of the lap and the place where drivers lost the most time: wheelspin on the exit and strikes on the high kerb cost up to 0.2 seconds per lap compared with the best drivers. The Turn 17 hairpin, after the hardest braking zone, was the second biggest source of time loss, especially for drivers with lock-ups. Red Bull Racing was fastest in all three sectors and particularly strong in the fast esses (Turns 4 to 8) thanks to its high-speed stability. Aston Martin was strong in the slow section, while Ferrari lost time through rear-tyre overheating in the final sector.\n</document>",
+   "<document id=\"2025-singapore-pit-stops\">\nPit stops at the 2025 Singapore Grand Prix. Timed pit stops during the race (20 in total): Max Verstappen (Red Bull Racing) lap 18, Soft to Hard, 2.8 s stationary; Nico Hülkenberg (Kick Sauber) lap 20, Medium to Hard, 2.2 s stationary; Liam Lawson (Racing Bulls) lap 24, Medium to Hard, 2.5 s stationary; Isack Hadjar (Racing Bulls) lap 25, Medium to Hard, 2.9 s stationary; Lando Norris (McLaren) lap 28, Medium to Hard, 2.8 s stationary; Oliver Bearman (Haas) lap 28, Medium to Hard, 3.3 s stationary; Fernando Alonso (Aston Martin) lap 29, Medium to Hard, 3.0 s stationary; Franco Colapinto (Alpine) lap 30, Hard to Medium, 2.3 s stationary; Oscar Piastri (McLaren) lap 30, Medium to Hard, 3.4 s stationary; Charles Leclerc (Ferrari) lap 31, Medium to Hard, 2.2 s stationary; Andrea Kimi Antonelli (Mercedes) lap 33, Medium to Hard, 3.2 s stationary; Lewis Hamilton (Ferrari) lap 33, Medium to Hard, 2.4 s stationary; George Russell (Mercedes) lap 34, Medium to Hard, 3.2 s stationary; Esteban Ocon (Haas) lap 35, Hard to Medium, 2.3 s stationary; Carlos Sainz (Williams) lap 36, Hard to Medium, 2.4 s stationary; Pierre Gasly (Alpine) lap 37, Hard to Soft, 2.3 s stationary; Yuki Tsunoda (Red Bull Racing) lap 38, Hard to Medium, 3.0 s stationary; Gabriel Bortoleto (Kick Sauber) lap 39, Hard to Medium, 3.0 s stationary; Lance Stroll (Aston Martin) lap 40, Hard to Medium, 3.2 s stationary; Alexander Albon (Williams) lap 41, Hard to Medium, 3.4 s stationary.\n</document>",
+   "<document id=\"circuit-miami\">\nMiami International Autodrome, home of the Miami Grand Prix (USA). Lap length: 5.412 km. Race distance: 57 laps. Corners: 19. DRS zones: 3. The Miami International Autodrome is a temporary circuit built around the Hard Rock Stadium in Miami Gardens, Florida. It hosted its first Formula 1 race in 2022. The layout combines a fast, flowing first sector (Turns 4 to 8), a very slow and tight section under a highway overpass (Turns 11 to 16, including the narrow Turn 14-15 chicane), and a long back straight of about 1.2 km into the Turn 17 hairpin, which is the main overtaking spot. The track surface is smooth with low grip, and high track temperatures in May make rear-tyre overheating the key challenge. Off-line grip is very poor, so drivers who leave the racing line lose a lot of time. Layout history: The layout has stayed the same since 2022; the track was resurfaced before the 2023 race to fix the bumpy, slippery surface of 2022. This description applies to the layout used from 2022 to 2026.\n</document>",
+   "<document id=\"2023-miami-pit-stops\">\nPit stops at the 2023 Miami Grand Prix. Timed pit stops during the race (20 in total): Logan Sargeant (Williams) lap 15, Medium to Hard, 2.7 s stationary; Nico Hülkenberg (Haas) lap 16, Medium to Hard, 2.8 s stationary; Valtteri Bottas (Alfa Romeo) lap 17, Medium to Hard, 3.1 s stationary; Kevin Magnussen (Haas) lap 18, Medium to Hard, 2.9 s stationary; Zhou Guanyu (Alfa Romeo) lap 18, Medium to Hard, 2.2 s stationary; Alexander Albon (Williams) lap 19, Medium to Hard, 2.8 s stationary; Pierre Gasly (Alpine) lap 19, Medium to Hard, 2.9 s stationary; Sergio Pérez (Red Bull Racing) lap 20, Medium to Hard, 2.5 s stationary; Esteban Ocon (Alpine) lap 21, Medium to Hard, 2.8 s stationary; Carlos Sainz (Ferrari) lap 22, Medium to Hard, 3.5 s stationary; George Russell (Mercedes) lap 22, Medium to Hard, 2.1 s stationary; Fernando Alonso (Aston Martin) lap 24, Medium to Hard, 3.3 s stationary; Charles Leclerc (Ferrari) lap 26, Medium to Hard, 2.2 s stationary; Nyck de Vries (AlphaTauri) lap 28, Hard to Medium, 2.6 s stationary; Yuki Tsunoda (AlphaTauri) lap 29, Hard to Medium, 2.3 s stationary; Lewis Hamilton (Mercedes) lap 31, Hard to Medium, 2.9 s stationary; Oscar Piastri (McLaren) lap 33, Hard to Medium, 3.2 s stationary; Lance Stroll (Aston Martin) lap 34, Hard to Medium, 2.7 s stationary; Lando Norris (McLaren) lap 35, Hard to Medium, 2.5 s stationary; Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary.\n</document>",
+   "<document id=\"2025-singapore-qualifying\">\nQualifying for the 2025 Singapore Grand Prix. Pole position time: 1:29.158. George Russell took pole position for Mercedes with a lap of 1:29.158, 0.182 seconds ahead of Max Verstappen. Oscar Piastri was third and rookie Andrea Kimi Antonelli fourth, with Lando Norris only fifth after mistakes at Turn 14 on his final run. Both Ferraris locked out the fourth row behind them in sixth and seventh. Several drivers were caught out by the evening track evolution, and Pierre Gasly and Alexander Albon were eliminated in Q1. Starting grid: 1. George Russell (Mercedes); 2. Max Verstappen (Red Bull Racing); 3. Oscar Piastri (McLaren); 4. Andrea Kimi Antonelli (Mercedes); 5. Lando Norris (McLaren); 6. Lewis Hamilton (Ferrari); 7. Charles Leclerc (Ferrari); 8. Isack Hadjar (Racing Bulls); 9. Oliver Bearman (Haas); 10. Fernando Alonso (Aston Martin); 11. Carlos Sainz (Williams); 12. Nico Hülkenberg (Kick Sauber); 13. Liam Lawson (Racing Bulls); 14. Gabriel Bortoleto (Kick Sauber); 15. Yuki Tsunoda (Red Bull Racing); 16. Franco Colapinto (Alpine); 17. Esteban Ocon (Haas); 18. Lance Stroll (Aston Martin); 19. Alexander Albon (Williams); 20. Pierre Gasly (Alpine).\n</document>",
+   "<document id=\"2025-singapore-weather\">\nWeather at the 2025 Singapore Grand Prix (5 October 2025). The 2025 Singapore Grand Prix was a hot and very humid night race. At the start the air temperature was about 30 °C, the track temperature around 36 °C, and relative humidity close to 75%. Rain was forecast before the race and a few drops fell during the formation lap, but the race stayed dry. Heat and humidity made the race extremely demanding for drivers, and the FIA declared a heat hazard, so the driver cooling kit was available. Rear-tyre overheating in traction zones was the main limitation on pace.\n</document>",
+   "<document id=\"monaco-turn-13\">\nTurn 13 (Swimming Pool entry (Louis Chiron)) at the Circuit de Monaco, Monaco Grand Prix. It is a fast left-hand corner with an apex speed of about 220 km/h, taken in gear 6. Drivers make a small lift. It is the fastest corner of the lap; confidence and high-speed downforce gain a lot of time here. It is corner 13 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"miami-turn-03\">\nTurn 3 at the Miami International Autodrome, Miami Grand Prix. It is a medium-speed right-hand corner with an apex speed of about 150 km/h, taken in gear 4. It is a short braking zone after Turn 2. A good exit is important because it leads onto the fast run towards the esses. It is corner 3 of 19 on the Miami lap. This corner description applies to the Miami layout used from 2022 to 2026.\n</document>",
+   "<document id=\"2023-car-spec-alphatauri\">\nThe AlphaTauri AT04 was the team's car for the 2023 Formula 1 season, driven by Yuki Tsunoda and Nyck de Vries. Chassis: AT04, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Honda RBPT, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a car with limited downforce that struggled in slow corners. Key upgrades during 2023: late-season upgrades in Singapore and Austin that made the car more competitive. Minimum weight including the driver: 798 kg. The AT04 raced in every Grand Prix of the 2023 season for AlphaTauri. Like all 2023 cars, the AT04 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"miami-turn-14\">\nTurn 14 at the Miami International Autodrome, Miami Grand Prix. It is a slow left-hand corner with an apex speed of about 70 km/h, taken in gear 2. Drivers brake sharply into the narrow chicane. The Turn 14-15 chicane is very tight and slow; it is the slowest point of the lap and where many drivers lose time through wheelspin and kerb strikes. It is corner 14 of 19 on the Miami lap. This corner description applies to the Miami layout used from 2022 to 2026.\n</document>",
+   "<document id=\"2023-miami-weather\">\nWeather at the 2023 Miami Grand Prix (7 May 2023). The 2023 Miami Grand Prix weekend was hot, sunny and humid. During the race the air temperature was about 28 °C and the track temperature around 48 °C. There was no rain at any point of the weekend. The high track temperature made rear-tyre overheating the main limitation, which is why the Hard tyre was the preferred race compound and why drivers starting on Hards could run long first stints. Wind was light and did not affect the cars much. Conditions were similar in practice and qualifying, and no session was affected by the weather.\n</document>",
+   "<document id=\"monaco-turn-08\">\nTurn 8 (Portier) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 85 km/h, taken in gear 2. It is a short braking zone. Exit speed here is critical because it leads into the tunnel and the fastest part of the lap. It is corner 8 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2025-singapore-race-report\">\nRace report: 2025 Singapore Grand Prix, round 18 of the 2025 season, held on 5 October 2025 at the Marina Bay Street Circuit over 62 laps. George Russell won the 2025 Singapore Grand Prix from pole position for Mercedes, his second win of the season, ahead of Max Verstappen and Lando Norris. Oscar Piastri finished fourth after losing a place to Norris at the start, and Andrea Kimi Antonelli was fifth. Russell controlled the race from the front, managing his tyres in the heat while Verstappen, who started on Soft tyres, could not challenge him. Charles Leclerc finished sixth, Fernando Alonso seventh and Lewis Hamilton eighth after a late brake problem and a five-second penalty. With this result McLaren clinched its second consecutive constructors' championship, while Piastri's lead over Norris in the drivers' championship shrank to 22 points.\n</document>",
+   "<document id=\"2023-miami-qualifying\">\nQualifying for the 2023 Miami Grand Prix. Pole position time: 1:26.841. Sergio Pérez took pole position for Red Bull Racing with a lap of 1:26.841, two tenths ahead of Fernando Alonso. Q3 ended early when Charles Leclerc crashed at Turn 7, bringing out a red flag. Max Verstappen had aborted his first Q3 lap after a mistake and could not improve, so he started ninth. Kevin Magnussen qualified a strong fourth for Haas. Lewis Hamilton was eliminated in Q2 in 13th, and both McLarens were knocked out in Q1. Starting grid: 1. Sergio Pérez (Red Bull Racing); 2. Fernando Alonso (Aston Martin); 3. Carlos Sainz (Ferrari); 4. Kevin Magnussen (Haas); 5. Pierre Gasly (Alpine); 6. George Russell (Mercedes); 7. Charles Leclerc (Ferrari); 8. Esteban Ocon (Alpine); 9. Max Verstappen (Red Bull Racing); 10. Valtteri Bottas (Alfa Romeo); 11. Alexander Albon (Williams); 12. Zhou Guanyu (Alfa Romeo); 13. Lewis Hamilton (Mercedes); 14. Nico Hülkenberg (Haas); 15. Yuki Tsunoda (AlphaTauri); 16. Logan Sargeant (Williams); 17. Lando Norris (McLaren); 18. Lance Stroll (Aston Martin); 19. Oscar Piastri (McLaren); 20. Nyck de Vries (AlphaTauri).\n</document>",
+   "<document id=\"miami-turn-04\">\nTurn 4 at the Miami International Autodrome, Miami Grand Prix. It is a fast left-hand corner with an apex speed of about 220 km/h, taken in gear 6. It is taken with only a lift. It starts the fast flowing esses where aerodynamic stability and high-speed balance gain time. It is corner 4 of 19 on the Miami lap. This corner description applies to the Miami layout used from 2022 to 2026.\n</document>",
+   "<document id=\"miami-turn-11\">\nTurn 11 at the Miami International Autodrome, Miami Grand Prix. It is a slow left-hand corner with an apex speed of about 75 km/h, taken in gear 2. Drivers brake hard from about 300 km/h. It is a slow 90-degree corner onto a straight and an overtaking opportunity; traction is critical. It is corner 11 of 19 on the Miami lap. This corner description applies to the Miami layout used from 2022 to 2026.\n</document>",
+   "<document id=\"miami-turn-12\">\nTurn 12 at the Miami International Autodrome, Miami Grand Prix. It is a medium-speed right-hand corner with an apex speed of about 120 km/h, taken in gear 3. It is a medium-slow corner after a short straight. It begins the twisty section under the highway overpass. It is corner 12 of 19 on the Miami lap. This corner description applies to the Miami layout used from 2022 to 2026.\n</document>",
+   "<document id=\"2023-regulations\">\nFormula 1 regulations for 2023. Season 2023 was the second year of the ground-effect regulations introduced in 2022. To reduce porpoising (aerodynamic bouncing), the FIA raised the floor edges by 15 mm, raised the diffuser throat, and introduced stiffer floor deflection tests. The minimum car weight was 798 kg. The calendar had 22 races after the Emilia Romagna Grand Prix was cancelled because of flooding, and the Las Vegas Grand Prix returned as a night race. Six sprint events were held, with a new format in which a separate Sprint Shootout set the sprint grid. Pirelli supplied C1 to C5 slick compounds, and the DRS zones were shortened at some circuits because the DRS effect had become very powerful.\n</document>",
+   "<document id=\"miami-turn-02\">\nTurn 2 at the Miami International Autodrome, Miami Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 130 km/h, taken in gear 3. It follows directly after Turn 1 with only a short lift. Drivers often run wide here; the low-grip surface off the racing line costs time. It is corner 2 of 19 on the Miami lap. This corner description applies to the Miami layout used from 2022 to 2026.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "circuit-singapore": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "n/a"
+   },
+   "judge": {
+    "reasoning": "Both key facts are present: the four slow corners under the Bay Grandstand were removed, and they were replaced by a straight. The optional lap length and corner count figures are also given and match. The app says the documents give no reason, which is an awkward framing, since the removal of those corners is itself why the lap got shorter. That remark refers to why the layout was changed and contradicts none of the key facts, and the answer to the question is fully delivered.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "2025-fastest-lap-point",
+  "answer": "В сезоне 2025 дополнительное очко за быстрый круг было убрано. \"The extra point for the fastest lap was removed.\" [2025-regulations]",
+  "found": true,
+  "filter": "seasons=2025, doc_type=regulations",
+  "second_try": false,
+  "doc_ids": [
+   "2025-regulations"
+  ],
+  "contexts": [
+   "<document id=\"2025-regulations\">\nFormula 1 regulations for 2025. Season 2025 was the final year of the ground-effect regulations introduced in 2022. The minimum car weight rose to 800 kg. The extra point for the fastest lap was removed. The FIA introduced stricter flexibility tests for front and rear wings to stop teams using 'mini-DRS' and flexing front wings, with the front-wing test tightened from the Spanish Grand Prix. A driver cooling kit became mandatory in extreme heat. The calendar had 24 races including six sprints. Teams split resources between 2025 and the completely new 2026 car, which uses smaller, lighter chassis, active aerodynamics and power units with much more electrical power.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2025-regulations": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "The app answer says that the extra point for the fastest lap was removed in the 2025 season, which matches the only key fact. There are no incorrect statements. The optional detail about the 2024 rule is absent, which does not affect the score.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "monaco-2024-haas-back-of-grid",
+  "answer": "Оба пилота Haas были дисквалифицированы из квалификации, потому что их DRS-закрылки на заднем антикрыле не соответствовали регламенту, поэтому они стартовали с конца стартовой решетки. \"Both Haas drivers were disqualified from qualifying because their rear-wing DRS flaps did not meet the regulations, so they started from the back.\" [2024-monaco-qualifying]",
+  "found": true,
+  "filter": "seasons=2024, grand_prix=Monaco, doc_type=qualifying, drivers=Kevin Magnussen/Nico Hülkenberg, teams=Haas",
+  "second_try": false,
+  "doc_ids": [
+   "2024-monaco-qualifying"
+  ],
+  "contexts": [
+   "<document id=\"2024-monaco-qualifying\">\nQualifying for the 2024 Monaco Grand Prix. Pole position time: 1:10.270. Charles Leclerc took pole position for his home race with a lap of 1:10.270, 0.154 seconds ahead of Oscar Piastri and 0.248 ahead of Carlos Sainz. Max Verstappen only qualified sixth after brushing the wall at the Swimming Pool on his final lap. Both Haas drivers were disqualified from qualifying because their rear-wing DRS flaps did not meet the regulations, so they started from the back. Sergio Pérez was eliminated in Q1 and started 18th. Starting grid: 1. Charles Leclerc (Ferrari); 2. Oscar Piastri (McLaren); 3. Carlos Sainz (Ferrari); 4. Lando Norris (McLaren); 5. George Russell (Mercedes); 6. Max Verstappen (Red Bull Racing); 7. Lewis Hamilton (Mercedes); 8. Yuki Tsunoda (RB); 9. Alexander Albon (Williams); 10. Pierre Gasly (Alpine); 11. Esteban Ocon (Alpine); 12. Daniel Ricciardo (RB); 13. Fernando Alonso (Aston Martin); 14. Lance Stroll (Aston Martin); 15. Valtteri Bottas (Kick Sauber); 16. Logan Sargeant (Williams); 17. Zhou Guanyu (Kick Sauber); 18. Sergio Pérez (Red Bull Racing); 19. Nico Hülkenberg (Haas); 20. Kevin Magnussen (Haas).\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2024-monaco-qualifying": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "The app answer, in Russian, states that both Haas drivers were disqualified from qualifying and that the reason was rear-wing DRS flaps not complying with the regulations. Both key facts are present. The added note that they started from the back matches the question, and nothing contradicts the facts.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "singapore-2025-piastri-lost-place",
+  "answer": "Oscar Piastri lost a place to his McLaren teammate Lando Norris at the start: \"Norris passed his McLaren teammate Oscar Piastri at Turn 3\" [2025-singapore-incidents]. He finished fourth: \"Oscar Piastri finished fourth after losing a place to Norris at the start\" [2025-singapore-race-report].",
+  "found": true,
+  "filter": "seasons=2025, grand_prix=Singapore, doc_type=race_report/incidents, drivers=Oscar Piastri",
+  "second_try": false,
+  "doc_ids": [
+   "2025-singapore-race-report",
+   "2025-singapore-incidents"
+  ],
+  "contexts": [
+   "<document id=\"2025-singapore-race-report\">\nRace report: 2025 Singapore Grand Prix, round 18 of the 2025 season, held on 5 October 2025 at the Marina Bay Street Circuit over 62 laps. George Russell won the 2025 Singapore Grand Prix from pole position for Mercedes, his second win of the season, ahead of Max Verstappen and Lando Norris. Oscar Piastri finished fourth after losing a place to Norris at the start, and Andrea Kimi Antonelli was fifth. Russell controlled the race from the front, managing his tyres in the heat while Verstappen, who started on Soft tyres, could not challenge him. Charles Leclerc finished sixth, Fernando Alonso seventh and Lewis Hamilton eighth after a late brake problem and a five-second penalty. With this result McLaren clinched its second consecutive constructors' championship, while Piastri's lead over Norris in the drivers' championship shrank to 22 points.\n</document>",
+   "<document id=\"2025-singapore-incidents\">\nIncidents, penalties, safety cars and red flags at the 2025 Singapore Grand Prix. On the first lap of the 2025 Singapore Grand Prix, Lando Norris passed his McLaren teammate Oscar Piastri at Turn 3, with light contact between the two cars; the stewards took no action, but Piastri complained over the radio. Late in the race Lewis Hamilton suffered a brake problem and went off the track; he received a five-second time penalty for leaving the track and gaining an advantage, which dropped him from seventh to eighth. There was no safety car or red flag in the race. McLaren clinched the 2025 constructors' championship at this race.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2025-singapore-incidents": 2,
+    "2025-singapore-race-report": 1,
+    "2025-singapore-tyre-strategy-oscar-piastri": null
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": 1.0,
+    "details": [
+     {
+      "classifications": [
+       {
+        "statement": "Lando Norris passed him at Turn 3 on the first lap, with light contact.",
+        "reason": "The incidents document states that on the first lap Lando Norris passed his McLaren teammate Oscar Piastri at Turn 3, with light contact between the two cars. The race report also confirms that Piastri lost a place to Norris at the start.",
+        "attributed": 1
+       },
+       {
+        "statement": "Piastri finished 4th.",
+        "reason": "The race report states that Oscar Piastri finished fourth after losing a place to Norris at the start.",
+        "attributed": 1
+       }
+      ]
+     }
+    ]
+   },
+   "context_precision": {
+    "score": 1.0,
+    "details": [
+     {
+      "reason": "The context was useful in arriving at the answer. It states that Oscar Piastri lost a place to Lando Norris at the start of the 2025 Singapore Grand Prix and finished fourth, which answers both parts of the question. However, the context does not mention that the pass happened at Turn 3 on the first lap or that there was light contact, so those details in the answer are not supported by this context.",
+      "verdict": 1
+     },
+     {
+      "reason": "The context was useful in arriving at the answer. It states that on the first lap Lando Norris passed his teammate Oscar Piastri at Turn 3, with light contact between the two cars, which directly answers how Piastri lost the place. However, the context does not give Piastri's finishing position, so the claim that he finished 4th is not supported by it. Because it supplies key information for one of the two parts of the question, it is still useful.",
+      "verdict": 1
+     }
+    ]
+   },
+   "faithfulness": {
+    "score": 1.0,
+    "details": [
+     {
+      "statements": [
+       "Oscar Piastri lost a place to Lando Norris at the start of the 2025 Singapore Grand Prix.",
+       "Lando Norris was Oscar Piastri's McLaren teammate at the 2025 Singapore Grand Prix.",
+       "Lando Norris passed Oscar Piastri at Turn 3 at the start of the 2025 Singapore Grand Prix.",
+       "Oscar Piastri finished fourth in the 2025 Singapore Grand Prix.",
+       "Oscar Piastri finished fourth in the 2025 Singapore Grand Prix after losing a place to Lando Norris at the start."
+      ]
+     },
+     {
+      "statements": [
+       {
+        "statement": "Oscar Piastri lost a place to Lando Norris at the start of the 2025 Singapore Grand Prix.",
+        "reason": "The race report states that Piastri finished fourth after losing a place to Norris at the start.",
+        "verdict": 1
+       },
+       {
+        "statement": "Lando Norris was Oscar Piastri's McLaren teammate at the 2025 Singapore Grand Prix.",
+        "reason": "The incidents document refers to Norris passing \"his McLaren teammate Oscar Piastri\".",
+        "verdict": 1
+       },
+       {
+        "statement": "Lando Norris passed Oscar Piastri at Turn 3 at the start of the 2025 Singapore Grand Prix.",
+        "reason": "The context says that on the first lap, Norris passed Piastri at Turn 3.",
+        "verdict": 1
+       },
+       {
+        "statement": "Oscar Piastri finished fourth in the 2025 Singapore Grand Prix.",
+        "reason": "The race report explicitly states that Oscar Piastri finished fourth.",
+        "verdict": 1
+       },
+       {
+        "statement": "Oscar Piastri finished fourth in the 2025 Singapore Grand Prix after losing a place to Lando Norris at the start.",
+        "reason": "The race report states that Piastri finished fourth after losing a place to Norris at the start.",
+        "verdict": 1
+       }
+      ]
+     }
+    ]
+   },
+   "judge": {
+    "reasoning": "The answer says Norris passed Piastri at Turn 3 at the start, which covers the first key fact, and that Piastri finished fourth, which covers the third. It does not mention the light contact between the two cars, so one whole key fact is missing. Nothing stated is wrong.",
+    "score": 3
+   }
+  }
+ },
+ {
+  "id": "mclaren-points-2023-vs-2025",
+  "answer": "На 531 очко больше. В 2025 году McLaren \"finished the 2025 Constructors' Championship in 1st place with 833 points\" [2025-team-profile-mclaren], а в 2023 году \"finished the 2023 Constructors' Championship in 4th place with 302 points\" [2023-team-profile-mclaren]. 833 − 302 = 531.",
+  "found": true,
+  "filter": "seasons=2023/2025, doc_type=team_profile, teams=McLaren",
+  "second_try": false,
+  "doc_ids": [
+   "2023-team-profile-mclaren",
+   "2025-team-profile-mclaren"
+  ],
+  "contexts": [
+   "<document id=\"2023-team-profile-mclaren\">\nMcLaren team profile for the 2023 Formula 1 season. McLaren is based in Woking, United Kingdom. In 2023 the team principal was Andrea Stella, and the team used Mercedes power units in its MCL60 car. Its race drivers were Lando Norris and Oscar Piastri. McLaren started slowly but became the second-fastest team after a mid-season upgrade. McLaren finished the 2023 Constructors' Championship in 4th place with 302 points. Key facts for McLaren in 2023: team principal Andrea Stella; engine supplier Mercedes; car MCL60. In 2023, McLaren competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2025-team-profile-mclaren\">\nMcLaren team profile for the 2025 Formula 1 season. McLaren is based in Woking, United Kingdom. In 2025 the team principal was Andrea Stella, and the team used Mercedes power units in its MCL39 car. Its race drivers were Lando Norris and Oscar Piastri. McLaren won a second consecutive constructors' title, clinching it in Singapore, and Lando Norris won the drivers' title. McLaren finished the 2025 Constructors' Championship in 1st place with 833 points. Key facts for McLaren in 2025: team principal Andrea Stella; engine supplier Mercedes; car MCL39. In 2025, McLaren competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-team-profile-mclaren": 1,
+    "2025-team-profile-mclaren": 2
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "The app answer states McLaren scored 531 points more in 2025 than in 2023, matching the key fact. The supporting figures, 833 points in 2025 and 302 in 2023, match the optional facts, and the subtraction is correct. The mentioned championship positions are extra details that do not contradict the facts.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "miami-2023-third-in-standings",
+  "answer": "Fernando Alonso (Aston Martin) was third with 75 points: \"3. Fernando Alonso (Aston Martin) 75 points\" [2023-miami-standings]",
+  "found": true,
+  "filter": "seasons=2023, grand_prix=Miami, doc_type=standings",
+  "second_try": false,
+  "doc_ids": [
+   "2023-miami-standings"
+  ],
+  "contexts": [
+   "<document id=\"2023-miami-standings\">\nChampionship standings after the 2023 Miami Grand Prix (round 5 of 2023). Constructors' Championship (team standings) after round 5: 1. Red Bull Racing 224 points; 2. Aston Martin 102 points; 3. Mercedes 96 points; 4. Ferrari 78 points; 5. McLaren 14 points; 6. Alpine 14 points; 7. Haas 8 points; 8. Alfa Romeo 6 points; 9. Williams 1 points; 10. AlphaTauri 1 points. Red Bull Racing was leading the Constructors' Championship after the 2023 Miami Grand Prix, 122 points ahead of Aston Martin. Drivers' Championship top ten after round 5: 1. Max Verstappen (Red Bull Racing) 119 points; 2. Sergio Pérez (Red Bull Racing) 105 points; 3. Fernando Alonso (Aston Martin) 75 points; 4. Lewis Hamilton (Mercedes) 56 points; 5. Carlos Sainz (Ferrari) 44 points; 6. George Russell (Mercedes) 40 points; 7. Charles Leclerc (Ferrari) 34 points; 8. Lance Stroll (Aston Martin) 27 points; 9. Lando Norris (McLaren) 10 points; 10. Pierre Gasly (Alpine) 8 points. Max Verstappen was leading the Drivers' Championship.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-miami-standings": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "Both key facts are present: Fernando Alonso was third, and he had 75 points. The extra details (Aston Martin, the quote and the document id) don't contradict the facts, and nothing is wrong or missing.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "mercedes-2023-monaco-upgrade",
+  "answer": "На Гран-при Монако 2023 года Mercedes привезла крупное обновление с новыми боковыми коробами (sidepods), днищем и передней подвеской: \"a major Monaco upgrade with new sidepods, floor and front suspension\" [2023-car-spec-mercedes]. Также Mercedes перешла от конструкции \"zero-pod\" к обычным боковым коробам с нисходящим потоком: \"switched to conventional downwashing sidepods from Monaco\" [2023-car-spec-mercedes].",
+  "found": true,
+  "filter": "seasons=2023, grand_prix=Monaco, doc_type=car_spec, teams=Mercedes",
+  "second_try": false,
+  "doc_ids": [
+   "2023-car-spec-mercedes",
+   "2024-car-spec-mercedes",
+   "2023-car-spec-williams",
+   "2023-car-spec-mclaren",
+   "2023-car-spec-aston-martin"
+  ],
+  "contexts": [
+   "<document id=\"2023-car-spec-mercedes\">\nThe Mercedes W14 was the team's car for the 2023 Formula 1 season, driven by Lewis Hamilton and George Russell. Chassis: W14, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: it started with the minimal 'zero-pod' sidepods and switched to conventional downwashing sidepods from Monaco. Key upgrades during 2023: a major Monaco upgrade with new sidepods, floor and front suspension. Minimum weight including the driver: 798 kg. The W14 raced in every Grand Prix of the 2023 season for Mercedes. Like all 2023 cars, the W14 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2024-car-spec-mercedes\">\nThe Mercedes W15 was the team's car for the 2024 Formula 1 season, driven by Lewis Hamilton and George Russell. Chassis: W15, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a new concept with the cockpit moved back and improved rear stability. Key upgrades during 2024: a front wing upgrade in Monaco that unlocked better balance. Minimum weight including the driver: 798 kg. The W15 raced in every Grand Prix of the 2024 season for Mercedes. Like all 2024 cars, the W15 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2023-car-spec-williams\">\nThe Williams FW45 was the team's car for the 2023 Formula 1 season, driven by Alexander Albon and Logan Sargeant. Chassis: FW45, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a low-drag car that was very fast on the straights. Key upgrades during 2023: a significant British Grand Prix upgrade. Minimum weight including the driver: 798 kg. The FW45 raced in every Grand Prix of the 2023 season for Williams. Like all 2023 cars, the FW45 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2023-car-spec-mclaren\">\nThe McLaren MCL60 was the team's car for the 2023 Formula 1 season, driven by Lando Norris and Oscar Piastri. Chassis: MCL60, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a car that was redesigned during the season towards the Red Bull-style downwash sidepods. Key upgrades during 2023: a major Austrian Grand Prix upgrade (new sidepods, floor and engine cover) followed by more parts in Singapore. Minimum weight including the driver: 798 kg. The MCL60 raced in every Grand Prix of the 2023 season for McLaren. Like all 2023 cars, the MCL60 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2023-car-spec-aston-martin\">\nThe Aston Martin AMR23 was the team's car for the 2023 Formula 1 season, driven by Fernando Alonso and Lance Stroll. Chassis: AMR23, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a downwash sidepod concept with a strong low-speed performance and good tyre life. Key upgrades during 2023: upgrades that did not keep pace with rivals in the second half of the season. Minimum weight including the driver: 798 kg. The AMR23 raced in every Grand Prix of the 2023 season for Aston Martin. Like all 2023 cars, the AMR23 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-car-spec-mercedes": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "All three key facts are present: new sidepods, a new floor, and a new front suspension. The optional fact about moving from zero-pod to conventional downwashing sidepods is also included. Nothing contradicts the expected answer.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "pole-time-miami-2023-vs-singapore-2025",
+  "answer": "The 2023 Miami pole lap was 2.317 seconds faster. Singapore 2025: \"Pole position time: 1:29.158\" [2025-singapore-qualifying]. Miami 2023: \"Pole position time: 1:26.841\" [2023-miami-qualifying]. Difference: 1:29.158 − 1:26.841 = 2.317 seconds.",
+  "found": true,
+  "filter": "seasons=2023/2025, grand_prix=Miami/Singapore, doc_type=qualifying",
+  "second_try": false,
+  "doc_ids": [
+   "2025-singapore-qualifying",
+   "2023-miami-qualifying"
+  ],
+  "contexts": [
+   "<document id=\"2025-singapore-qualifying\">\nQualifying for the 2025 Singapore Grand Prix. Pole position time: 1:29.158. George Russell took pole position for Mercedes with a lap of 1:29.158, 0.182 seconds ahead of Max Verstappen. Oscar Piastri was third and rookie Andrea Kimi Antonelli fourth, with Lando Norris only fifth after mistakes at Turn 14 on his final run. Both Ferraris locked out the fourth row behind them in sixth and seventh. Several drivers were caught out by the evening track evolution, and Pierre Gasly and Alexander Albon were eliminated in Q1. Starting grid: 1. George Russell (Mercedes); 2. Max Verstappen (Red Bull Racing); 3. Oscar Piastri (McLaren); 4. Andrea Kimi Antonelli (Mercedes); 5. Lando Norris (McLaren); 6. Lewis Hamilton (Ferrari); 7. Charles Leclerc (Ferrari); 8. Isack Hadjar (Racing Bulls); 9. Oliver Bearman (Haas); 10. Fernando Alonso (Aston Martin); 11. Carlos Sainz (Williams); 12. Nico Hülkenberg (Kick Sauber); 13. Liam Lawson (Racing Bulls); 14. Gabriel Bortoleto (Kick Sauber); 15. Yuki Tsunoda (Red Bull Racing); 16. Franco Colapinto (Alpine); 17. Esteban Ocon (Haas); 18. Lance Stroll (Aston Martin); 19. Alexander Albon (Williams); 20. Pierre Gasly (Alpine).\n</document>",
+   "<document id=\"2023-miami-qualifying\">\nQualifying for the 2023 Miami Grand Prix. Pole position time: 1:26.841. Sergio Pérez took pole position for Red Bull Racing with a lap of 1:26.841, two tenths ahead of Fernando Alonso. Q3 ended early when Charles Leclerc crashed at Turn 7, bringing out a red flag. Max Verstappen had aborted his first Q3 lap after a mistake and could not improve, so he started ninth. Kevin Magnussen qualified a strong fourth for Haas. Lewis Hamilton was eliminated in Q2 in 13th, and both McLarens were knocked out in Q1. Starting grid: 1. Sergio Pérez (Red Bull Racing); 2. Fernando Alonso (Aston Martin); 3. Carlos Sainz (Ferrari); 4. Kevin Magnussen (Haas); 5. Pierre Gasly (Alpine); 6. George Russell (Mercedes); 7. Charles Leclerc (Ferrari); 8. Esteban Ocon (Alpine); 9. Max Verstappen (Red Bull Racing); 10. Valtteri Bottas (Alfa Romeo); 11. Alexander Albon (Williams); 12. Zhou Guanyu (Alfa Romeo); 13. Lewis Hamilton (Mercedes); 14. Nico Hülkenberg (Haas); 15. Yuki Tsunoda (AlphaTauri); 16. Logan Sargeant (Williams); 17. Lando Norris (McLaren); 18. Lance Stroll (Aston Martin); 19. Oscar Piastri (McLaren); 20. Nyck de Vries (AlphaTauri).\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-miami-qualifying": 2,
+    "2025-singapore-qualifying": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "The key fact, that the Miami pole lap was 2.317 seconds faster, is present and correct. The optional pole times (1:26.841 for Miami and 1:29.158 for Singapore) are also given and match. Nothing contradicts the expected answer.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "singapore-2025-sainz-hard-laps",
+  "answer": "Carlos Sainz проехал на Hard tyres 36 кругов (с 1-го по 36-й). \"Hard tyres from lap 1 to lap 36 (36 laps)\" [2025-singapore-tyre-strategy-carlos-sainz]",
+  "found": true,
+  "filter": "seasons=2025, grand_prix=Singapore, doc_type=tyre_strategy, drivers=Carlos Sainz",
+  "second_try": false,
+  "doc_ids": [
+   "2025-singapore-tyre-strategy-carlos-sainz"
+  ],
+  "contexts": [
+   "<document id=\"2025-singapore-tyre-strategy-carlos-sainz\">\nTyre strategy of Carlos Sainz (Williams) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Carlos Sainz started from 11th on the Hard compound and finished 10th. Tyre compounds used by Carlos Sainz: Hard, Medium. Stints: Hard tyres from lap 1 to lap 36 (36 laps); Medium tyres from lap 37 to lap 62 (26 laps).\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2025-singapore-tyre-strategy-carlos-sainz": 1,
+    "2025-singapore-pit-stops": null
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "The key fact, that Sainz drove 36 laps on Hard tyres, is present and correct. The added detail about laps 1 to 36 and the quote do not contradict the facts.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "miami-2023-most-time-lost",
+  "answer": "The narrow Turn 14-15 chicane was the place where drivers lost the most time, because wheelspin on the exit and strikes on the high kerb cost up to 0.2 seconds per lap compared with the best drivers. \"The narrow Turn 14-15 chicane was the slowest point of the lap and the place where drivers lost the most time\" [2023-miami-performance-analysis] \"wheelspin on the exit and strikes on the high kerb cost up to 0.2 seconds per lap\" [2023-miami-performance-analysis]",
+  "found": true,
+  "filter": "seasons=2023, grand_prix=Miami, doc_type=performance_analysis",
+  "second_try": false,
+  "doc_ids": [
+   "2023-miami-performance-analysis"
+  ],
+  "contexts": [
+   "<document id=\"2023-miami-performance-analysis\">\nPerformance analysis of the 2023 Miami Grand Prix: where drivers gained and lost time. At the 2023 Miami Grand Prix, the slow section under the highway overpass decided most of the lap time differences. The narrow Turn 14-15 chicane was the slowest point of the lap and the place where drivers lost the most time: wheelspin on the exit and strikes on the high kerb cost up to 0.2 seconds per lap compared with the best drivers. The Turn 17 hairpin, after the hardest braking zone, was the second biggest source of time loss, especially for drivers with lock-ups. Red Bull Racing was fastest in all three sectors and particularly strong in the fast esses (Turns 4 to 8) thanks to its high-speed stability. Aston Martin was strong in the slow section, while Ferrari lost time through rear-tyre overheating in the final sector.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-miami-performance-analysis": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "Both key facts are present: the Turn 14-15 chicane as where drivers lost the most time, and wheelspin on the exit plus high kerb strikes as the reasons. The optional 0.2 s per lap figure is included. Nothing contradicts the expected facts.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "aston-martin-2023-season",
+  "answer": "Команда стала сюрпризом начала сезона: \"Aston Martin was the surprise of the early season, with Fernando Alonso scoring six podiums in the first eight races.\" [2023-team-profile-aston-martin] В итоге команда заняла 5-е место в Кубке конструкторов с 280 очками: \"Aston Martin finished the 2023 Constructors' Championship in 5th place with 280 points.\" [2023-team-profile-aston-martin]",
+  "found": true,
+  "filter": "seasons=2023, doc_type=team_profile, teams=Aston Martin",
+  "second_try": false,
+  "doc_ids": [
+   "2023-team-profile-aston-martin"
+  ],
+  "contexts": [
+   "<document id=\"2023-team-profile-aston-martin\">\nAston Martin team profile for the 2023 Formula 1 season. Aston Martin is based in Silverstone, United Kingdom. In 2023 the team principal was Mike Krack, and the team used Mercedes power units in its AMR23 car. Its race drivers were Fernando Alonso and Lance Stroll. Aston Martin was the surprise of the early season, with Fernando Alonso scoring six podiums in the first eight races. Aston Martin finished the 2023 Constructors' Championship in 5th place with 280 points. Key facts for Aston Martin in 2023: team principal Mike Krack; engine supplier Mercedes; car AMR23. In 2023, Aston Martin competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-team-profile-aston-martin": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": "not run"
+   },
+   "context_precision": {
+    "score": "not run"
+   },
+   "faithfulness": {
+    "score": "not run"
+   },
+   "judge": {
+    "reasoning": "Both key facts are present: Aston Martin was the surprise of the early season with Alonso scoring six podiums in the first eight races, and the team finished 5th in the Constructors' Championship with 280 points. Nothing is wrong or contradictory. The missing note about second-half upgrades is optional. The English quotes within a Russian answer don't affect the score.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "monaco-2025-verstappen-tyres",
+  "answer": "В предоставленных документах нет данных о Гран-при Монако 2025 года. Есть данные о Гран-при Монако 2024 года (например, Макс Ферстаппен использовал Medium и Hard), но они не отвечают на вопрос.",
+  "found": false,
+  "filter": "seasons=2025, grand_prix=Monaco, doc_type=tyre_strategy, drivers=Max Verstappen",
+  "second_try": true,
+  "doc_ids": [
+   "2025-singapore-tyre-strategy-max-verstappen",
+   "2024-monaco-tyre-strategy-max-verstappen",
+   "2023-miami-tyre-strategy-max-verstappen",
+   "2023-miami-tyre-strategy-sergio-perez",
+   "2025-car-spec-red-bull-racing",
+   "2025-singapore-pit-stops",
+   "2024-monaco-pit-stops",
+   "2024-monaco-race-report",
+   "2025-singapore-tyre-strategy-oscar-piastri",
+   "2024-monaco-tyre-strategy-oscar-piastri",
+   "2023-car-spec-red-bull-racing",
+   "2025-singapore-tyre-strategy-pierre-gasly",
+   "2024-monaco-tyre-strategy-sergio-perez",
+   "2025-singapore-tyre-strategy-franco-colapinto",
+   "2025-singapore-tyre-strategy-alexander-albon",
+   "2025-singapore-tyre-strategy-lando-norris",
+   "2025-singapore-tyre-strategy-oliver-bearman",
+   "2025-singapore-tyre-strategy-gabriel-bortoleto",
+   "2024-monaco-tyre-strategy-esteban-ocon",
+   "2025-singapore-race-report",
+   "2025-singapore-tyre-strategy-fernando-alonso",
+   "2024-monaco-tyre-strategy-lando-norris",
+   "2024-monaco-tyre-strategy-pierre-gasly",
+   "2025-singapore-tyre-strategy-charles-leclerc",
+   "2025-singapore-tyre-strategy-carlos-sainz",
+   "2025-singapore-tyre-strategy-liam-lawson",
+   "2025-singapore-tyre-strategy-george-russell",
+   "2025-singapore-tyre-strategy-lance-stroll",
+   "2024-monaco-tyre-strategy-george-russell",
+   "2024-monaco-tyre-strategy-charles-leclerc",
+   "2024-monaco-tyre-strategy-daniel-ricciardo",
+   "2024-monaco-tyre-strategy-alexander-albon",
+   "2025-singapore-tyre-strategy-isack-hadjar",
+   "2024-monaco-tyre-strategy-carlos-sainz",
+   "2025-singapore-tyre-strategy-nico-hulkenberg",
+   "2024-monaco-tyre-strategy-lewis-hamilton",
+   "2024-monaco-tyre-strategy-zhou-guanyu",
+   "2024-monaco-tyre-strategy-fernando-alonso",
+   "2025-singapore-tyre-strategy-lewis-hamilton",
+   "2024-monaco-tyre-strategy-kevin-magnussen"
+  ],
+  "contexts": [
+   "<document id=\"2025-singapore-tyre-strategy-max-verstappen\">\nTyre strategy of Max Verstappen (Red Bull Racing) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Max Verstappen started from 2nd on the Soft compound and finished 2nd. Tyre compounds used by Max Verstappen: Soft, Hard. Stints: Soft tyres from lap 1 to lap 18 (18 laps); Hard tyres from lap 19 to lap 62 (44 laps). Red Bull Racing gambled on the Soft tyre for the start, hoping to attack at Turn 1, but he could not pass Russell and stopped early for Hards.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-max-verstappen\">\nTyre strategy of Max Verstappen (Red Bull Racing) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Max Verstappen started from 6th on the Medium compound and finished 6th. Tyre compounds used by Max Verstappen: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 52 (51 laps); Hard tyres from lap 53 to lap 78 (26 laps). Unable to overtake, Red Bull Racing gave him a late free stop for fresh Hards without losing position.\n</document>",
+   "<document id=\"2023-miami-tyre-strategy-max-verstappen\">\nTyre strategy of Max Verstappen (Red Bull Racing) at the 2023 Miami Grand Prix. Pirelli brought the C2 (Hard), C3 (Medium) and C4 (Soft) compounds. Max Verstappen started from 9th on the Hard compound and finished 1st. Tyre compounds used by Max Verstappen: Hard, Medium. Stints: Hard tyres from lap 1 to lap 45 (45 laps); Medium tyres from lap 46 to lap 57 (12 laps). Starting ninth on the Hard tyre was the key to his win: he ran a long first stint, took the lead when Sergio Pérez pitted, and on fresher Mediums passed Pérez for the lead on lap 48.\n</document>",
+   "<document id=\"2023-miami-tyre-strategy-sergio-perez\">\nTyre strategy of Sergio Pérez (Red Bull Racing) at the 2023 Miami Grand Prix. Pirelli brought the C2 (Hard), C3 (Medium) and C4 (Soft) compounds. Sergio Pérez started from 1st on the Medium compound and finished 2nd. Tyre compounds used by Sergio Pérez: Medium, Hard. Stints: Medium tyres from lap 1 to lap 20 (20 laps); Hard tyres from lap 21 to lap 57 (37 laps). Starting from pole on Mediums, he pitted early for Hards and could not match Max Verstappen's pace on fresher tyres at the end.\n</document>",
+   "<document id=\"2025-car-spec-red-bull-racing\">\nThe Red Bull Racing RB21 was the team's car for the 2025 Formula 1 season, driven by Max Verstappen and Yuki Tsunoda. Chassis: RB21, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Honda RBPT, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a narrow operating window that was difficult for the second driver. Key upgrades during 2025: a floor upgrade at Monza that transformed late-season performance. Minimum weight including the driver: 800 kg. The RB21 raced in every Grand Prix of the 2025 season for Red Bull Racing. Like all 2025 cars, the RB21 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2025-singapore-pit-stops\">\nPit stops at the 2025 Singapore Grand Prix. Timed pit stops during the race (20 in total): Max Verstappen (Red Bull Racing) lap 18, Soft to Hard, 2.8 s stationary; Nico Hülkenberg (Kick Sauber) lap 20, Medium to Hard, 2.2 s stationary; Liam Lawson (Racing Bulls) lap 24, Medium to Hard, 2.5 s stationary; Isack Hadjar (Racing Bulls) lap 25, Medium to Hard, 2.9 s stationary; Lando Norris (McLaren) lap 28, Medium to Hard, 2.8 s stationary; Oliver Bearman (Haas) lap 28, Medium to Hard, 3.3 s stationary; Fernando Alonso (Aston Martin) lap 29, Medium to Hard, 3.0 s stationary; Franco Colapinto (Alpine) lap 30, Hard to Medium, 2.3 s stationary; Oscar Piastri (McLaren) lap 30, Medium to Hard, 3.4 s stationary; Charles Leclerc (Ferrari) lap 31, Medium to Hard, 2.2 s stationary; Andrea Kimi Antonelli (Mercedes) lap 33, Medium to Hard, 3.2 s stationary; Lewis Hamilton (Ferrari) lap 33, Medium to Hard, 2.4 s stationary; George Russell (Mercedes) lap 34, Medium to Hard, 3.2 s stationary; Esteban Ocon (Haas) lap 35, Hard to Medium, 2.3 s stationary; Carlos Sainz (Williams) lap 36, Hard to Medium, 2.4 s stationary; Pierre Gasly (Alpine) lap 37, Hard to Soft, 2.3 s stationary; Yuki Tsunoda (Red Bull Racing) lap 38, Hard to Medium, 3.0 s stationary; Gabriel Bortoleto (Kick Sauber) lap 39, Hard to Medium, 3.0 s stationary; Lance Stroll (Aston Martin) lap 40, Hard to Medium, 3.2 s stationary; Alexander Albon (Williams) lap 41, Hard to Medium, 3.4 s stationary.\n</document>",
+   "<document id=\"2024-monaco-pit-stops\">\nPit stops at the 2024 Monaco Grand Prix. The race was red-flagged on lap 1, and these drivers changed tyres in the pit lane during the stoppage, which did not count as timed pit stops: Charles Leclerc (Medium to Hard), Oscar Piastri (Medium to Hard), Carlos Sainz (Medium to Hard), Lando Norris (Medium to Hard), George Russell (Medium to Hard), Max Verstappen (Medium to Hard), Lewis Hamilton (Medium to Hard), Yuki Tsunoda (Medium to Hard), Alexander Albon (Medium to Hard), Pierre Gasly (Medium to Hard), Fernando Alonso (Hard to Medium), Daniel Ricciardo (Hard to Medium), Valtteri Bottas (Hard to Medium), Lance Stroll (Hard to Medium), Logan Sargeant (Hard to Medium), Zhou Guanyu (Hard to Medium). Timed pit stops during the race (4 in total): Lance Stroll (Aston Martin) lap 48, Medium to Hard, 3.0 s stationary; Lewis Hamilton (Mercedes) lap 50, Hard to Hard, 2.4 s stationary; Max Verstappen (Red Bull Racing) lap 52, Hard to Hard, 3.2 s stationary; Valtteri Bottas (Kick Sauber) lap 55, Medium to Hard, 2.7 s stationary.\n</document>",
+   "<document id=\"2024-monaco-race-report\">\nRace report: 2024 Monaco Grand Prix, round 8 of the 2024 season, held on 26 May 2024 at the Circuit de Monaco over 78 laps. Charles Leclerc won the 2024 Monaco Grand Prix from pole position, his first win at his home race and Ferrari's first Monaco win since 2017. Oscar Piastri finished second for McLaren and Carlos Sainz third, with Lando Norris fourth, George Russell fifth and Max Verstappen sixth. A big crash on the opening lap involving Sergio Pérez, Kevin Magnussen and Nico Hülkenberg brought out a red flag. Because teams were allowed to change tyres under the red flag, almost the whole field fitted Hard tyres and ran to the end without stopping. The top ten finished in the same order as they started, and the drivers managed their pace for most of the race. Despite finishing sixth, Max Verstappen kept the championship lead, and Red Bull Racing stayed ahead of Ferrari in the constructors' standings.\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-oscar-piastri\">\nTyre strategy of Oscar Piastri (McLaren) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Oscar Piastri started from 3rd on the Medium compound and finished 4th. Tyre compounds used by Oscar Piastri: Medium, Hard. Stints: Medium tyres from lap 1 to lap 30 (30 laps); Hard tyres from lap 31 to lap 62 (32 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-oscar-piastri\">\nTyre strategy of Oscar Piastri (McLaren) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Oscar Piastri started from 2nd on the Medium compound and finished 2nd. Tyre compounds used by Oscar Piastri: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2023-car-spec-red-bull-racing\">\nThe Red Bull Racing RB19 was the team's car for the 2023 Formula 1 season, driven by Max Verstappen and Sergio Pérez. Chassis: RB19, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Honda RBPT, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a downwashing sidepod concept with an extremely efficient floor that generated stable ground-effect downforce and a very powerful DRS effect. Key upgrades during 2023: a steady stream of small floor and sidepod refinements rather than major changes. Minimum weight including the driver: 798 kg. The RB19 raced in every Grand Prix of the 2023 season for Red Bull Racing. Like all 2023 cars, the RB19 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-pierre-gasly\">\nTyre strategy of Pierre Gasly (Alpine) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Pierre Gasly started from 20th on the Hard compound and finished 19th. Tyre compounds used by Pierre Gasly: Hard, Soft. Stints: Hard tyres from lap 1 to lap 37 (37 laps); Soft tyres from lap 38 to lap 62 (25 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-sergio-perez\">\nTyre strategy of Sergio Pérez (Red Bull Racing) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Sergio Pérez started from 18th on the Hard compound and retired on lap 1. Tyre compounds used by Sergio Pérez: Hard. Stints: Hard tyres from lap 1 to lap 1 (1 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-franco-colapinto\">\nTyre strategy of Franco Colapinto (Alpine) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Franco Colapinto started from 16th on the Hard compound and finished 20th. Tyre compounds used by Franco Colapinto: Hard, Medium. Stints: Hard tyres from lap 1 to lap 30 (30 laps); Medium tyres from lap 31 to lap 62 (32 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-alexander-albon\">\nTyre strategy of Alexander Albon (Williams) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Alexander Albon started from 19th on the Hard compound and finished 14th. Tyre compounds used by Alexander Albon: Hard, Medium. Stints: Hard tyres from lap 1 to lap 41 (41 laps); Medium tyres from lap 42 to lap 62 (21 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-lando-norris\">\nTyre strategy of Lando Norris (McLaren) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Lando Norris started from 5th on the Medium compound and finished 3rd. Tyre compounds used by Lando Norris: Medium, Hard. Stints: Medium tyres from lap 1 to lap 28 (28 laps); Hard tyres from lap 29 to lap 62 (34 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-oliver-bearman\">\nTyre strategy of Oliver Bearman (Haas) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Oliver Bearman started from 9th on the Medium compound and finished 9th. Tyre compounds used by Oliver Bearman: Medium, Hard. Stints: Medium tyres from lap 1 to lap 28 (28 laps); Hard tyres from lap 29 to lap 62 (34 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-gabriel-bortoleto\">\nTyre strategy of Gabriel Bortoleto (Kick Sauber) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Gabriel Bortoleto started from 14th on the Hard compound and finished 16th. Tyre compounds used by Gabriel Bortoleto: Hard, Medium. Stints: Hard tyres from lap 1 to lap 39 (39 laps); Medium tyres from lap 40 to lap 62 (23 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-esteban-ocon\">\nTyre strategy of Esteban Ocon (Alpine) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Esteban Ocon started from 11th on the Medium compound and retired on lap 1. Tyre compounds used by Esteban Ocon: Medium. Stints: Medium tyres from lap 1 to lap 1 (1 laps).\n</document>",
+   "<document id=\"2025-singapore-race-report\">\nRace report: 2025 Singapore Grand Prix, round 18 of the 2025 season, held on 5 October 2025 at the Marina Bay Street Circuit over 62 laps. George Russell won the 2025 Singapore Grand Prix from pole position for Mercedes, his second win of the season, ahead of Max Verstappen and Lando Norris. Oscar Piastri finished fourth after losing a place to Norris at the start, and Andrea Kimi Antonelli was fifth. Russell controlled the race from the front, managing his tyres in the heat while Verstappen, who started on Soft tyres, could not challenge him. Charles Leclerc finished sixth, Fernando Alonso seventh and Lewis Hamilton eighth after a late brake problem and a five-second penalty. With this result McLaren clinched its second consecutive constructors' championship, while Piastri's lead over Norris in the drivers' championship shrank to 22 points.\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-fernando-alonso\">\nTyre strategy of Fernando Alonso (Aston Martin) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Fernando Alonso started from 10th on the Medium compound and finished 7th. Tyre compounds used by Fernando Alonso: Medium, Hard. Stints: Medium tyres from lap 1 to lap 29 (29 laps); Hard tyres from lap 30 to lap 62 (33 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-lando-norris\">\nTyre strategy of Lando Norris (McLaren) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Lando Norris started from 4th on the Medium compound and finished 4th. Tyre compounds used by Lando Norris: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-pierre-gasly\">\nTyre strategy of Pierre Gasly (Alpine) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Pierre Gasly started from 10th on the Medium compound and finished 10th. Tyre compounds used by Pierre Gasly: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-charles-leclerc\">\nTyre strategy of Charles Leclerc (Ferrari) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Charles Leclerc started from 7th on the Medium compound and finished 6th. Tyre compounds used by Charles Leclerc: Medium, Hard. Stints: Medium tyres from lap 1 to lap 31 (31 laps); Hard tyres from lap 32 to lap 62 (31 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-carlos-sainz\">\nTyre strategy of Carlos Sainz (Williams) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Carlos Sainz started from 11th on the Hard compound and finished 10th. Tyre compounds used by Carlos Sainz: Hard, Medium. Stints: Hard tyres from lap 1 to lap 36 (36 laps); Medium tyres from lap 37 to lap 62 (26 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-liam-lawson\">\nTyre strategy of Liam Lawson (Racing Bulls) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Liam Lawson started from 13th on the Medium compound and finished 15th. Tyre compounds used by Liam Lawson: Medium, Hard. Stints: Medium tyres from lap 1 to lap 24 (24 laps); Hard tyres from lap 25 to lap 62 (38 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-george-russell\">\nTyre strategy of George Russell (Mercedes) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. George Russell started from 1st on the Medium compound and finished 1st. Tyre compounds used by George Russell: Medium, Hard. Stints: Medium tyres from lap 1 to lap 34 (34 laps); Hard tyres from lap 35 to lap 62 (28 laps). He controlled the race from pole on Mediums and switched to Hards for a comfortable second stint.\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-lance-stroll\">\nTyre strategy of Lance Stroll (Aston Martin) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Lance Stroll started from 18th on the Hard compound and finished 13th. Tyre compounds used by Lance Stroll: Hard, Medium. Stints: Hard tyres from lap 1 to lap 40 (40 laps); Medium tyres from lap 41 to lap 62 (22 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-george-russell\">\nTyre strategy of George Russell (Mercedes) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. George Russell started from 5th on the Medium compound and finished 5th. Tyre compounds used by George Russell: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-charles-leclerc\">\nTyre strategy of Charles Leclerc (Ferrari) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Charles Leclerc started from 1st on the Medium compound and finished 1st. Tyre compounds used by Charles Leclerc: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps). The lap-one red flag allowed every driver to change tyres for free, so Leclerc switched from Mediums to Hards and managed them for 77 laps to the finish.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-daniel-ricciardo\">\nTyre strategy of Daniel Ricciardo (RB) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Daniel Ricciardo started from 12th on the Hard compound and finished 12th. Tyre compounds used by Daniel Ricciardo: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-alexander-albon\">\nTyre strategy of Alexander Albon (Williams) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Alexander Albon started from 9th on the Medium compound and finished 9th. Tyre compounds used by Alexander Albon: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-isack-hadjar\">\nTyre strategy of Isack Hadjar (Racing Bulls) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Isack Hadjar started from 8th on the Medium compound and finished 11th. Tyre compounds used by Isack Hadjar: Medium, Hard. Stints: Medium tyres from lap 1 to lap 25 (25 laps); Hard tyres from lap 26 to lap 62 (37 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-carlos-sainz\">\nTyre strategy of Carlos Sainz (Ferrari) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Carlos Sainz started from 3rd on the Medium compound and finished 3rd. Tyre compounds used by Carlos Sainz: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-nico-hulkenberg\">\nTyre strategy of Nico Hülkenberg (Kick Sauber) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Nico Hülkenberg started from 12th on the Medium compound and finished 18th. Tyre compounds used by Nico Hülkenberg: Medium, Hard. Stints: Medium tyres from lap 1 to lap 20 (20 laps); Hard tyres from lap 21 to lap 62 (42 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-lewis-hamilton\">\nTyre strategy of Lewis Hamilton (Mercedes) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Lewis Hamilton started from 7th on the Medium compound and finished 7th. Tyre compounds used by Lewis Hamilton: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 50 (49 laps); Hard tyres from lap 51 to lap 78 (28 laps). His late stop for fresh Hards gave him the fastest lap of the race.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-zhou-guanyu\">\nTyre strategy of Zhou Guanyu (Kick Sauber) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Zhou Guanyu started from 17th on the Hard compound and finished 16th. Tyre compounds used by Zhou Guanyu: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-fernando-alonso\">\nTyre strategy of Fernando Alonso (Aston Martin) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Fernando Alonso started from 13th on the Hard compound and finished 11th. Tyre compounds used by Fernando Alonso: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-lewis-hamilton\">\nTyre strategy of Lewis Hamilton (Ferrari) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Lewis Hamilton started from 6th on the Medium compound and finished 8th. Tyre compounds used by Lewis Hamilton: Medium, Hard. Stints: Medium tyres from lap 1 to lap 33 (33 laps); Hard tyres from lap 34 to lap 62 (29 laps). He suffered brake problems late in the race, which cost him positions and led to a penalty.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-kevin-magnussen\">\nTyre strategy of Kevin Magnussen (Haas) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Kevin Magnussen started from 20th on the Hard compound and retired on lap 1. Tyre compounds used by Kevin Magnussen: Hard. Stints: Hard tyres from lap 1 to lap 1 (1 laps).\n</document>"
+  ],
+  "needed_docs": null,
+  "scores": {
+   "context_recall": {
+    "score": "n/a"
+   },
+   "context_precision": {
+    "score": "n/a"
+   },
+   "faithfulness": {
+    "score": "n/a"
+   },
+   "judge": {
+    "reasoning": "The question is not answerable. The app honestly says the documents have no data about the 2025 Monaco Grand Prix, and it names no tyres as Verstappen's tyres for that race. The extra mention of Medium and Hard is clearly attributed to Monaco 2024 and marked as not answering the question, so it does not contradict the key facts.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "2024-budget-cap",
+  "answer": "The documents do not contain the budget cap for Formula 1 teams in the 2024 season. They cover the 2024 regulations, team profiles, car specifications, and standings, but none mention a budget cap.",
+  "found": false,
+  "filter": "seasons=2024, doc_type=regulations",
+  "second_try": true,
+  "doc_ids": [
+   "2024-regulations",
+   "2024-team-profile-rb",
+   "2024-team-profile-haas",
+   "2024-team-profile-red-bull-racing",
+   "2024-team-profile-kick-sauber",
+   "2024-team-profile-alpine",
+   "2024-team-profile-williams",
+   "2025-regulations",
+   "2024-team-profile-ferrari",
+   "2024-car-spec-red-bull-racing",
+   "2024-team-profile-aston-martin",
+   "2024-team-profile-mercedes",
+   "2024-car-spec-alpine",
+   "2024-team-profile-mclaren",
+   "2025-team-profile-haas",
+   "2023-team-profile-haas",
+   "2024-car-spec-aston-martin",
+   "2025-team-profile-red-bull-racing",
+   "2024-car-spec-williams",
+   "2024-car-spec-rb",
+   "2024-car-spec-haas",
+   "2024-car-spec-mercedes",
+   "2023-miami-pit-stops",
+   "2024-car-spec-ferrari",
+   "2023-team-profile-williams",
+   "2024-car-spec-kick-sauber",
+   "2023-car-spec-red-bull-racing",
+   "2025-team-profile-racing-bulls",
+   "2023-team-profile-ferrari",
+   "2023-team-profile-red-bull-racing",
+   "2023-team-profile-alphatauri",
+   "2024-car-spec-mclaren",
+   "2024-monaco-standings",
+   "2025-team-profile-williams",
+   "2025-team-profile-ferrari",
+   "2023-car-spec-williams",
+   "2023-regulations",
+   "2023-team-profile-alpine",
+   "2023-team-profile-mclaren",
+   "2023-car-spec-alfa-romeo"
+  ],
+  "contexts": [
+   "<document id=\"2024-regulations\">\nFormula 1 regulations for 2024. Season 2024 was a year of regulation stability within the ground-effect era. The technical rules stayed very close to 2023, with a minimum car weight of 798 kg, so teams focused on refining their cars. The sprint format was changed: Sprint Qualifying took place on Friday and the sprint race and Grand Prix qualifying on Saturday, and parc fermé conditions were reset after the sprint. The calendar grew to a record 24 races. The rules for the 2026 cars, with new power units using around 50% electrical power and active aerodynamics, were published during the season. One point continued to be awarded for the fastest lap for drivers finishing in the top ten.\n</document>",
+   "<document id=\"2024-team-profile-rb\">\nRB team profile for the 2024 Formula 1 season. RB is based in Faenza, Italy. In 2024 the team principal was Laurent Mekies, and the team used Honda RBPT power units in its VCARB 01 car. Its race drivers were Yuki Tsunoda and Daniel Ricciardo. RB, the renamed AlphaTauri, scored regularly but finished eighth. RB finished the 2024 Constructors' Championship in 8th place with 46 points. Key facts for RB in 2024: team principal Laurent Mekies; engine supplier Honda RBPT; car VCARB 01. In 2024, RB competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-team-profile-haas\">\nHaas team profile for the 2024 Formula 1 season. Haas is based in Kannapolis, USA, with operations in Banbury, United Kingdom and Maranello, Italy. In 2024 the team principal was Ayao Komatsu, and the team used Ferrari power units in its VF-24 car. Its race drivers were Nico Hülkenberg and Kevin Magnussen. Haas recovered to seventh in Ayao Komatsu's first year as team principal. Haas finished the 2024 Constructors' Championship in 7th place with 58 points. Key facts for Haas in 2024: team principal Ayao Komatsu; engine supplier Ferrari; car VF-24. In 2024, Haas competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-team-profile-red-bull-racing\">\nRed Bull Racing team profile for the 2024 Formula 1 season. Red Bull Racing is based in Milton Keynes, United Kingdom. In 2024 the team principal was Christian Horner, and the team used Honda RBPT power units in its RB20 car. Its race drivers were Max Verstappen and Sergio Pérez. Red Bull Racing won seven of the first ten races but lost the constructors' title as rivals caught up and Sergio Pérez struggled. Red Bull Racing finished the 2024 Constructors' Championship in 3rd place with 589 points. Key facts for Red Bull Racing in 2024: team principal Christian Horner; engine supplier Honda RBPT; car RB20. In 2024, Red Bull Racing competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-team-profile-kick-sauber\">\nKick Sauber team profile for the 2024 Formula 1 season. Kick Sauber is based in Hinwil, Switzerland. In 2024 the team principal was Alessandro Alunni Bravi, and the team used Ferrari power units in its C44 car. Its race drivers were Valtteri Bottas and Zhou Guanyu. Kick Sauber scored just four points ahead of the Audi takeover. Kick Sauber finished the 2024 Constructors' Championship in 10th place with 4 points. Key facts for Kick Sauber in 2024: team principal Alessandro Alunni Bravi; engine supplier Ferrari; car C44. In 2024, Kick Sauber competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-team-profile-alpine\">\nAlpine team profile for the 2024 Formula 1 season. Alpine is based in Enstone, United Kingdom (chassis) and Viry-Châtillon, France (power unit). In 2024 the team principal was Bruno Famin, replaced by Oliver Oakes in August, and the team used Renault power units in its A524 car. Its race drivers were Esteban Ocon and Pierre Gasly. Alpine started the season overweight and last but recovered to sixth with a double podium in Brazil. Alpine finished the 2024 Constructors' Championship in 6th place with 65 points. Key facts for Alpine in 2024: team principal Bruno Famin, replaced by Oliver Oakes in August; engine supplier Renault; car A524. In 2024, Alpine competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-team-profile-williams\">\nWilliams team profile for the 2024 Formula 1 season. Williams is based in Grove, United Kingdom. In 2024 the team principal was James Vowles, and the team used Mercedes power units in its FW46 car. Its race drivers were Alexander Albon and Logan Sargeant. Williams had a difficult year with several costly crashes. Williams finished the 2024 Constructors' Championship in 9th place with 17 points. Key facts for Williams in 2024: team principal James Vowles; engine supplier Mercedes; car FW46. In 2024, Williams competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2025-regulations\">\nFormula 1 regulations for 2025. Season 2025 was the final year of the ground-effect regulations introduced in 2022. The minimum car weight rose to 800 kg. The extra point for the fastest lap was removed. The FIA introduced stricter flexibility tests for front and rear wings to stop teams using 'mini-DRS' and flexing front wings, with the front-wing test tightened from the Spanish Grand Prix. A driver cooling kit became mandatory in extreme heat. The calendar had 24 races including six sprints. Teams split resources between 2025 and the completely new 2026 car, which uses smaller, lighter chassis, active aerodynamics and power units with much more electrical power.\n</document>",
+   "<document id=\"2024-team-profile-ferrari\">\nFerrari team profile for the 2024 Formula 1 season. Ferrari is based in Maranello, Italy. In 2024 the team principal was Frédéric Vasseur, and the team used Ferrari power units in its SF-24 car. Its race drivers were Charles Leclerc and Carlos Sainz. Ferrari won five races and finished just 14 points behind McLaren in the constructors' championship. Ferrari finished the 2024 Constructors' Championship in 2nd place with 652 points. Key facts for Ferrari in 2024: team principal Frédéric Vasseur; engine supplier Ferrari; car SF-24. In 2024, Ferrari competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-car-spec-red-bull-racing\">\nThe Red Bull Racing RB20 was the team's car for the 2024 Formula 1 season, driven by Max Verstappen and Sergio Pérez. Chassis: RB20, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Honda RBPT, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: an aggressive evolution with vertical sidepod inlets and a narrow cooling layout. Key upgrades during 2024: mid-season upgrades that made the car harder to drive and less balanced. Minimum weight including the driver: 798 kg. The RB20 raced in every Grand Prix of the 2024 season for Red Bull Racing. Like all 2024 cars, the RB20 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2024-team-profile-aston-martin\">\nAston Martin team profile for the 2024 Formula 1 season. Aston Martin is based in Silverstone, United Kingdom. In 2024 the team principal was Mike Krack, and the team used Mercedes power units in its AMR24 car. Its race drivers were Fernando Alonso and Lance Stroll. Aston Martin fell back to a lonely fifth place. Aston Martin finished the 2024 Constructors' Championship in 5th place with 94 points. Key facts for Aston Martin in 2024: team principal Mike Krack; engine supplier Mercedes; car AMR24. In 2024, Aston Martin competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-team-profile-mercedes\">\nMercedes team profile for the 2024 Formula 1 season. Mercedes is based in Brackley, United Kingdom. In 2024 the team principal was Toto Wolff, and the team used Mercedes power units in its W15 car. Its race drivers were Lewis Hamilton and George Russell. Mercedes won four races in Lewis Hamilton's final season with the team. Mercedes finished the 2024 Constructors' Championship in 4th place with 468 points. Key facts for Mercedes in 2024: team principal Toto Wolff; engine supplier Mercedes; car W15. In 2024, Mercedes competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-car-spec-alpine\">\nThe Alpine A524 was the team's car for the 2024 Formula 1 season, driven by Esteban Ocon and Pierre Gasly. Chassis: A524, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Renault, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a radical redesign that was initially overweight. Key upgrades during 2024: weight reduction and a new floor through the season. Minimum weight including the driver: 798 kg. The A524 raced in every Grand Prix of the 2024 season for Alpine. Like all 2024 cars, the A524 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2024-team-profile-mclaren\">\nMcLaren team profile for the 2024 Formula 1 season. McLaren is based in Woking, United Kingdom. In 2024 the team principal was Andrea Stella, and the team used Mercedes power units in its MCL38 car. Its race drivers were Lando Norris and Oscar Piastri. McLaren won its first constructors' championship since 1998. McLaren finished the 2024 Constructors' Championship in 1st place with 666 points. Key facts for McLaren in 2024: team principal Andrea Stella; engine supplier Mercedes; car MCL38. In 2024, McLaren competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2025-team-profile-haas\">\nHaas team profile for the 2025 Formula 1 season. Haas is based in Kannapolis, USA, with operations in Banbury, United Kingdom and Maranello, Italy. In 2025 the team principal was Ayao Komatsu, and the team used Ferrari power units in its VF-25 car. Its race drivers were Esteban Ocon and Oliver Bearman. Haas scored solid points with a new driver line-up. Haas finished the 2025 Constructors' Championship in 8th place with 79 points. Key facts for Haas in 2025: team principal Ayao Komatsu; engine supplier Ferrari; car VF-25. In 2025, Haas competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2023-team-profile-haas\">\nHaas team profile for the 2023 Formula 1 season. Haas is based in Kannapolis, USA, with operations in Banbury, United Kingdom and Maranello, Italy. In 2023 the team principal was Guenther Steiner, and the team used Ferrari power units in its VF-23 car. Its race drivers were Kevin Magnussen and Nico Hülkenberg. Haas finished last after severe tyre degradation in races. Haas finished the 2023 Constructors' Championship in 10th place with 12 points. Key facts for Haas in 2023: team principal Guenther Steiner; engine supplier Ferrari; car VF-23. In 2023, Haas competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-car-spec-aston-martin\">\nThe Aston Martin AMR24 was the team's car for the 2024 Formula 1 season, driven by Fernando Alonso and Lance Stroll. Chassis: AMR24, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: an evolution of the AMR23 with a new sidepod design. Key upgrades during 2024: several updates that failed to deliver the expected gains. Minimum weight including the driver: 798 kg. The AMR24 raced in every Grand Prix of the 2024 season for Aston Martin. Like all 2024 cars, the AMR24 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2025-team-profile-red-bull-racing\">\nRed Bull Racing team profile for the 2025 Formula 1 season. Red Bull Racing is based in Milton Keynes, United Kingdom. In 2025 the team principal was Christian Horner, replaced by Laurent Mekies in July, and the team used Honda RBPT power units in its RB21 car. Its race drivers were Max Verstappen and Yuki Tsunoda. Red Bull Racing struggled with car balance in the first half but Max Verstappen fought back to the title decider. Red Bull Racing finished the 2025 Constructors' Championship in 3rd place with 451 points. Key facts for Red Bull Racing in 2025: team principal Christian Horner, replaced by Laurent Mekies in July; engine supplier Honda RBPT; car RB21. In 2025, Red Bull Racing competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-car-spec-williams\">\nThe Williams FW46 was the team's car for the 2024 Formula 1 season, driven by Alexander Albon and Logan Sargeant. Chassis: FW46, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a low-drag car that struggled with weight and balance. Key upgrades during 2024: weight-saving updates in the second half. Minimum weight including the driver: 798 kg. The FW46 raced in every Grand Prix of the 2024 season for Williams. Like all 2024 cars, the FW46 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2024-car-spec-rb\">\nThe RB VCARB 01 was the team's car for the 2024 Formula 1 season, driven by Yuki Tsunoda and Daniel Ricciardo. Chassis: VCARB 01, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Honda RBPT, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a car sharing more parts with Red Bull Racing, such as the rear suspension. Key upgrades during 2024: a Barcelona floor upgrade. Minimum weight including the driver: 798 kg. The VCARB 01 raced in every Grand Prix of the 2024 season for RB. Like all 2024 cars, the VCARB 01 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2024-car-spec-haas\">\nThe Haas VF-24 was the team's car for the 2024 Formula 1 season, driven by Nico Hülkenberg and Kevin Magnussen. Chassis: VF-24, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Ferrari, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a car focused on better tyre management than the VF-23. Key upgrades during 2024: a major Austin upgrade. Minimum weight including the driver: 798 kg. The VF-24 raced in every Grand Prix of the 2024 season for Haas. Like all 2024 cars, the VF-24 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2024-car-spec-mercedes\">\nThe Mercedes W15 was the team's car for the 2024 Formula 1 season, driven by Lewis Hamilton and George Russell. Chassis: W15, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a new concept with the cockpit moved back and improved rear stability. Key upgrades during 2024: a front wing upgrade in Monaco that unlocked better balance. Minimum weight including the driver: 798 kg. The W15 raced in every Grand Prix of the 2024 season for Mercedes. Like all 2024 cars, the W15 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2023-miami-pit-stops\">\nPit stops at the 2023 Miami Grand Prix. Timed pit stops during the race (20 in total): Logan Sargeant (Williams) lap 15, Medium to Hard, 2.7 s stationary; Nico Hülkenberg (Haas) lap 16, Medium to Hard, 2.8 s stationary; Valtteri Bottas (Alfa Romeo) lap 17, Medium to Hard, 3.1 s stationary; Kevin Magnussen (Haas) lap 18, Medium to Hard, 2.9 s stationary; Zhou Guanyu (Alfa Romeo) lap 18, Medium to Hard, 2.2 s stationary; Alexander Albon (Williams) lap 19, Medium to Hard, 2.8 s stationary; Pierre Gasly (Alpine) lap 19, Medium to Hard, 2.9 s stationary; Sergio Pérez (Red Bull Racing) lap 20, Medium to Hard, 2.5 s stationary; Esteban Ocon (Alpine) lap 21, Medium to Hard, 2.8 s stationary; Carlos Sainz (Ferrari) lap 22, Medium to Hard, 3.5 s stationary; George Russell (Mercedes) lap 22, Medium to Hard, 2.1 s stationary; Fernando Alonso (Aston Martin) lap 24, Medium to Hard, 3.3 s stationary; Charles Leclerc (Ferrari) lap 26, Medium to Hard, 2.2 s stationary; Nyck de Vries (AlphaTauri) lap 28, Hard to Medium, 2.6 s stationary; Yuki Tsunoda (AlphaTauri) lap 29, Hard to Medium, 2.3 s stationary; Lewis Hamilton (Mercedes) lap 31, Hard to Medium, 2.9 s stationary; Oscar Piastri (McLaren) lap 33, Hard to Medium, 3.2 s stationary; Lance Stroll (Aston Martin) lap 34, Hard to Medium, 2.7 s stationary; Lando Norris (McLaren) lap 35, Hard to Medium, 2.5 s stationary; Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary.\n</document>",
+   "<document id=\"2024-car-spec-ferrari\">\nThe Ferrari SF-24 was the team's car for the 2024 Formula 1 season, driven by Charles Leclerc and Carlos Sainz. Chassis: SF-24, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Ferrari, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a car focused on stable aerodynamics and better tyre management than the SF-23. Key upgrades during 2024: an Imola upgrade and a later floor update. Minimum weight including the driver: 798 kg. The SF-24 raced in every Grand Prix of the 2024 season for Ferrari. Like all 2024 cars, the SF-24 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2023-team-profile-williams\">\nWilliams team profile for the 2023 Formula 1 season. Williams is based in Grove, United Kingdom. In 2023 the team principal was James Vowles, and the team used Mercedes power units in its FW45 car. Its race drivers were Alexander Albon and Logan Sargeant. Williams improved to seventh in James Vowles's first season in charge. Williams finished the 2023 Constructors' Championship in 7th place with 28 points. Key facts for Williams in 2023: team principal James Vowles; engine supplier Mercedes; car FW45. In 2023, Williams competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-car-spec-kick-sauber\">\nThe Kick Sauber C44 was the team's car for the 2024 Formula 1 season, driven by Valtteri Bottas and Zhou Guanyu. Chassis: C44, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Ferrari, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a car with slow pit stops early on and poor tyre warm-up. Key upgrades during 2024: late-season upgrades that improved pace. Minimum weight including the driver: 798 kg. The C44 raced in every Grand Prix of the 2024 season for Kick Sauber. Like all 2024 cars, the C44 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2023-car-spec-red-bull-racing\">\nThe Red Bull Racing RB19 was the team's car for the 2023 Formula 1 season, driven by Max Verstappen and Sergio Pérez. Chassis: RB19, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Honda RBPT, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a downwashing sidepod concept with an extremely efficient floor that generated stable ground-effect downforce and a very powerful DRS effect. Key upgrades during 2023: a steady stream of small floor and sidepod refinements rather than major changes. Minimum weight including the driver: 798 kg. The RB19 raced in every Grand Prix of the 2023 season for Red Bull Racing. Like all 2023 cars, the RB19 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2025-team-profile-racing-bulls\">\nRacing Bulls team profile for the 2025 Formula 1 season. Racing Bulls is based in Faenza, Italy. In 2025 the team principal was Laurent Mekies, replaced by Alan Permane in July, and the team used Honda RBPT power units in its VCARB 02 car. Its race drivers were Isack Hadjar and Liam Lawson. Racing Bulls scored regularly, highlighted by Isack Hadjar's podium at Zandvoort. Racing Bulls finished the 2025 Constructors' Championship in 6th place with 92 points. Key facts for Racing Bulls in 2025: team principal Laurent Mekies, replaced by Alan Permane in July; engine supplier Honda RBPT; car VCARB 02. In 2025, Racing Bulls competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2023-team-profile-ferrari\">\nFerrari team profile for the 2023 Formula 1 season. Ferrari is based in Maranello, Italy. In 2023 the team principal was Frédéric Vasseur, and the team used Ferrari power units in its SF-23 car. Its race drivers were Charles Leclerc and Carlos Sainz. Ferrari finished third with one win, in Singapore, in Frédéric Vasseur's first year as team principal. Ferrari finished the 2023 Constructors' Championship in 3rd place with 406 points. Key facts for Ferrari in 2023: team principal Frédéric Vasseur; engine supplier Ferrari; car SF-23. In 2023, Ferrari competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2023-team-profile-red-bull-racing\">\nRed Bull Racing team profile for the 2023 Formula 1 season. Red Bull Racing is based in Milton Keynes, United Kingdom. In 2023 the team principal was Christian Horner, and the team used Honda RBPT power units in its RB19 car. Its race drivers were Max Verstappen and Sergio Pérez. Red Bull Racing produced one of the most dominant seasons in history, winning 21 of 22 races. Red Bull Racing finished the 2023 Constructors' Championship in 1st place with 860 points. Key facts for Red Bull Racing in 2023: team principal Christian Horner; engine supplier Honda RBPT; car RB19. In 2023, Red Bull Racing competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2023-team-profile-alphatauri\">\nAlphaTauri team profile for the 2023 Formula 1 season. AlphaTauri is based in Faenza, Italy. In 2023 the team principal was Franz Tost, and the team used Honda RBPT power units in its AT04 car. Its race drivers were Yuki Tsunoda and Nyck de Vries. AlphaTauri had a difficult final season under that name and changed drivers mid-year. AlphaTauri finished the 2023 Constructors' Championship in 8th place with 25 points. Key facts for AlphaTauri in 2023: team principal Franz Tost; engine supplier Honda RBPT; car AT04. In 2023, AlphaTauri competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2024-car-spec-mclaren\">\nThe McLaren MCL38 was the team's car for the 2024 Formula 1 season, driven by Lando Norris and Oscar Piastri. Chassis: MCL38, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a car with excellent high-speed corner performance and a very efficient floor. Key upgrades during 2024: a major Miami upgrade that made the car a front-runner. Minimum weight including the driver: 798 kg. The MCL38 raced in every Grand Prix of the 2024 season for McLaren. Like all 2024 cars, the MCL38 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2024-monaco-standings\">\nChampionship standings after the 2024 Monaco Grand Prix (round 8 of 2024). Constructors' Championship (team standings) after round 8: 1. Red Bull Racing 276 points; 2. Ferrari 252 points; 3. McLaren 184 points; 4. Mercedes 96 points; 5. Aston Martin 44 points; 6. RB 24 points; 7. Haas 7 points; 8. Alpine 2 points; 9. Williams 2 points; 10. Kick Sauber 0 points. Red Bull Racing was leading the Constructors' Championship after the 2024 Monaco Grand Prix, 24 points ahead of Ferrari. Drivers' Championship top ten after round 8: 1. Max Verstappen (Red Bull Racing) 169 points; 2. Charles Leclerc (Ferrari) 138 points; 3. Lando Norris (McLaren) 113 points; 4. Carlos Sainz (Ferrari) 108 points; 5. Sergio Pérez (Red Bull Racing) 107 points; 6. Oscar Piastri (McLaren) 71 points; 7. George Russell (Mercedes) 54 points; 8. Lewis Hamilton (Mercedes) 42 points; 9. Fernando Alonso (Aston Martin) 33 points; 10. Yuki Tsunoda (RB) 19 points. Max Verstappen was leading the Drivers' Championship.\n</document>",
+   "<document id=\"2025-team-profile-williams\">\nWilliams team profile for the 2025 Formula 1 season. Williams is based in Grove, United Kingdom. In 2025 the team principal was James Vowles, and the team used Mercedes power units in its FW47 car. Its race drivers were Alexander Albon and Carlos Sainz. Williams had its best season in years, finishing fifth with a podium in Azerbaijan. Williams finished the 2025 Constructors' Championship in 5th place with 137 points. Key facts for Williams in 2025: team principal James Vowles; engine supplier Mercedes; car FW47. In 2025, Williams competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2025-team-profile-ferrari\">\nFerrari team profile for the 2025 Formula 1 season. Ferrari is based in Maranello, Italy. In 2025 the team principal was Frédéric Vasseur, and the team used Ferrari power units in its SF-25 car. Its race drivers were Charles Leclerc and Lewis Hamilton. Ferrari did not win a Grand Prix despite signing Lewis Hamilton. Ferrari finished the 2025 Constructors' Championship in 4th place with 398 points. Key facts for Ferrari in 2025: team principal Frédéric Vasseur; engine supplier Ferrari; car SF-25. In 2025, Ferrari competed against nine other teams on a calendar of 24 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2023-car-spec-williams\">\nThe Williams FW45 was the team's car for the 2023 Formula 1 season, driven by Alexander Albon and Logan Sargeant. Chassis: FW45, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Mercedes, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a low-drag car that was very fast on the straights. Key upgrades during 2023: a significant British Grand Prix upgrade. Minimum weight including the driver: 798 kg. The FW45 raced in every Grand Prix of the 2023 season for Williams. Like all 2023 cars, the FW45 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>",
+   "<document id=\"2023-regulations\">\nFormula 1 regulations for 2023. Season 2023 was the second year of the ground-effect regulations introduced in 2022. To reduce porpoising (aerodynamic bouncing), the FIA raised the floor edges by 15 mm, raised the diffuser throat, and introduced stiffer floor deflection tests. The minimum car weight was 798 kg. The calendar had 22 races after the Emilia Romagna Grand Prix was cancelled because of flooding, and the Las Vegas Grand Prix returned as a night race. Six sprint events were held, with a new format in which a separate Sprint Shootout set the sprint grid. Pirelli supplied C1 to C5 slick compounds, and the DRS zones were shortened at some circuits because the DRS effect had become very powerful.\n</document>",
+   "<document id=\"2023-team-profile-alpine\">\nAlpine team profile for the 2023 Formula 1 season. Alpine is based in Enstone, United Kingdom (chassis) and Viry-Châtillon, France (power unit). In 2023 the team principal was Otmar Szafnauer, replaced by Bruno Famin in July, and the team used Renault power units in its A523 car. Its race drivers were Esteban Ocon and Pierre Gasly. Alpine scored two podiums but slipped back in the midfield amid management changes. Alpine finished the 2023 Constructors' Championship in 6th place with 120 points. Key facts for Alpine in 2023: team principal Otmar Szafnauer, replaced by Bruno Famin in July; engine supplier Renault; car A523. In 2023, Alpine competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2023-team-profile-mclaren\">\nMcLaren team profile for the 2023 Formula 1 season. McLaren is based in Woking, United Kingdom. In 2023 the team principal was Andrea Stella, and the team used Mercedes power units in its MCL60 car. Its race drivers were Lando Norris and Oscar Piastri. McLaren started slowly but became the second-fastest team after a mid-season upgrade. McLaren finished the 2023 Constructors' Championship in 4th place with 302 points. Key facts for McLaren in 2023: team principal Andrea Stella; engine supplier Mercedes; car MCL60. In 2023, McLaren competed against nine other teams on a calendar of 22 Grands Prix, all running cars built to the ground-effect technical regulations introduced in 2022.\n</document>",
+   "<document id=\"2023-car-spec-alfa-romeo\">\nThe Alfa Romeo C43 was the team's car for the 2023 Formula 1 season, driven by Valtteri Bottas and Zhou Guanyu. Chassis: C43, a carbon-fibre composite monocoque built to the ground-effect regulations. Power unit: Ferrari, a 1.6-litre turbocharged V6 hybrid with an MGU-K energy recovery system, producing around 1,000 hp in total. Aerodynamic concept: a car with good straight-line speed but high tyre degradation. Key upgrades during 2023: a Monza and Singapore upgrade package. Minimum weight including the driver: 798 kg. The C43 raced in every Grand Prix of the 2023 season for Alfa Romeo. Like all 2023 cars, the C43 used 18-inch Pirelli tyres, an eight-speed sequential gearbox and a DRS rear wing for overtaking.\n</document>"
+  ],
+  "needed_docs": null,
+  "scores": {
+   "context_recall": {
+    "score": "n/a"
+   },
+   "context_precision": {
+    "score": "n/a"
+   },
+   "faithfulness": {
+    "score": "n/a"
+   },
+   "judge": {
+    "reasoning": "The question is not answerable from the data. The app says the documents do not contain the budget cap for 2024, which meets the first key fact, and it gives no amount, which meets the second. The extra detail about what the documents cover doesn't contradict any fact.",
+    "score": 5
+   }
+  }
+ }
+]

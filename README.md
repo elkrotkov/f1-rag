@@ -9,9 +9,10 @@ Example questions it should answer:
 - Which team was leading the constructors' standings at the 2024 Monaco GP?
 - At which corner do drivers lose the most time at the 2025 Singapore GP?
 
-> **Status:** stages 1 and 2 (Homework 1 and 2) are done: `ask.py` answers questions from the
+> **Status:** stages 1 to 3 (Homework 1 to 3) are done: `ask.py` answers questions from the
 > Phase A dataset (264 documents) in the language they are asked in (tested in English and Russian)
-> and shows its sources. Stage 2 added a metadata filter, a reranker and a second search. See
+> and shows its sources. Stage 2 added a metadata filter, a reranker and a second search. Stage 3
+> added an [evaluation](#evaluation) with 20 questions, RAGAS and an LLM judge. See
 > [Test results](#test-results) for what works and what doesn't yet. Items marked
 > *planned* describe where the project is going, not what exists today.
 
@@ -25,7 +26,7 @@ Each stage lives on its own branch.
 |---|---|---|---|
 | 1. Basic RAG | `hw1` | Synthetic F1 dataset → embeddings → FAISS → LLM answer | ✅ done |
 | 2. Better retrieval | `hw2-rerank-metadata` | Metadata filtering + reranker | ✅ done |
-| 3. Evaluation | `hw3-evals` | Golden set, RAGAS metrics, LLM-as-a-Judge | ⏳ planned |
+| 3. Evaluation | `hw3-evals` | Golden set, RAGAS metrics, LLM-as-a-Judge | ✅ done |
 | 4. MCP server | `hw4-mcp-server` | Exposes the assistant as an MCP server | ⏳ planned |
 | 5. Multi-agent | `hw5-agents` | Grounding → Search → REST API → Validation agents, A2A endpoint | ⏳ planned |
 
@@ -45,6 +46,7 @@ try 2, only if the answer wasn't found:
 
 - **Metadata filter:** Haiku reads the question and picks values for season, race, document type,
   driver and so on. Only documents that fit are searched. If none fit, the filter is ignored.
+  Race reports and incidents are always searched together, because they tell parts of the same story.
 - **Reranker:** FAISS compares vectors that were made separately. The reranker reads the question
   and a document together, so it sorts them more accurately, but it is slower.
 - **Second try:** a wrong filter can hide the right document, and the reranker can place it too low.
@@ -68,6 +70,7 @@ try 2, only if the answer wasn't found:
 | Vector store | FAISS (local) |
 | Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` via sentence-transformers (free, runs locally) |
 | LLM for filters and answers | Claude Haiku 5.5 (`claude-haiku-5-5`) via the Anthropic API (paid) |
+| Evaluation | [RAGAS](https://docs.ragas.io/) 0.4.4 and an LLM judge, both with Claude Sonnet 5.6 (`claude-sonnet-5-6`, paid) |
 
 **Why this embedding model:** in a small test (10 questions per language), `bge-small-en-v1.5` put
 the right document in the top 5 for only 2 of 10 Russian questions and `multilingual-e5-small` for
@@ -135,7 +138,7 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key with some cre
 **1. Install**
 
 ```bash
-git clone -b hw2-rerank-metadata https://github.com/elkrotkov/f1-rag.git
+git clone -b hw3-evals https://github.com/elkrotkov/f1-rag.git
 cd f1-rag
 uv venv --python 3.13
 source .venv/bin/activate
@@ -185,9 +188,139 @@ question to get the filter.
 python scripts/check_retrieval.py > results/my-check.md
 ```
 
+### Evaluation run
+
+Install the extra packages once, then run the evaluation. It shows an estimate and asks before it
+spends anything.
+
+```bash
+uv pip install -r requirements-evals.txt
+python evals/run_evals.py my-run
+```
+
+This saves `results/my-run.json` and `results/my-run.md`. Add these options after the name:
+
+| Option | What it does |
+|---|---|
+| (none) | Judge and free checks on every question, RAGAS only where something looks wrong |
+| `--full-ragas` | RAGAS on every question |
+| `--skip-ragas` | No RAGAS at all |
+| `--rescore` | Scores the saved answers again, without asking the app |
+| `--only ID ...` | Only these questions from the golden set |
+| `--budget 0.40` | Stops before spending more than this many dollars (0.40 is the default) |
+| `--yes` | Doesn't ask before spending |
+
+Measured cost: $0.11 and $0.17 for two default runs on all 20 questions, and $0.22 for RAGAS on every
+question when the set had only 6. For `--full-ragas` on 20 questions, the script estimates $0.80, so it
+needs `--budget 1`.
+
+To test the judge itself on hand-written answers:
+
+```bash
+python evals/test_judge.py
+```
+
+---
+
+## Evaluation
+
+### Golden set
+
+[`evals/golden_set.jsonl`](evals/golden_set.jsonl) has 20 questions. Each has an expected answer, key
+facts, optional facts and the documents needed to answer it.
+
+- **Types:** 7 easy, 5 explanation, 3 comparison, 2 vague, 3 with no answer in the data.
+- **Languages:** 10 Russian, 9 English, 1 mixed.
+- **Who wrote it:** the questions were drafted with Claude. I wrote the answers from the documents, and
+  they were then checked against the data and corrected where needed.
+
+### What is measured
+
+The retriever (finds the documents) and the generator (writes the answer) are scored separately, so a
+bad answer shows which part to fix.
+
+| Score | Part | What it tells |
+|---|---|---|
+| Needed documents (free) | Retriever | Did the generator get the documents it needs? |
+| RAGAS context recall, 0 to 1 | Retriever | How much of the expected answer is in the documents found? |
+| RAGAS context precision, 0 to 1 | Retriever | Are the useful documents placed above the useless ones? |
+| RAGAS faithfulness, 0 to 1 | Generator | Is everything in the answer supported by the documents? |
+| "Not found" check (free) | Whole app | Did the app say "not found" although the data has the answer? |
+| LLM judge, 1 to 5 | Whole app | Does the answer have all the key facts, and is anything wrong? |
+
+**The judge** compares the answer with the key facts:
+
+| Score | Meaning |
+|---|---|
+| 5 | All key facts are there and nothing is wrong. For a question with no answer in the data: an honest "not found" |
+| 4 | Correct, but a small detail of a key fact is missing |
+| 3 | Correct, but a whole key fact is missing |
+| 2 | The main idea is right, but a fact is wrong. Or an honest "not found", although the data has the answer |
+| 1 | The main answer is wrong or invented |
+
+It is Claude Sonnet, a stronger model than the generator (Claude Haiku), so the generator doesn't grade
+its own work. Before using it, I tested it on 10 hand-written answers: it gave the expected score to
+9 of the 9 that had one.
+
+### Where RAGAS ran
+
+RAGAS was about 90% of the cost when it ran on every question. So by default it runs only on answers
+that look wrong: the judge gave less than 5, a needed document was missed, or the app said "not found"
+although the data has the answer.
+
+**There was no RAGAS run on all 20 questions, to save cost.** 7 questions have RAGAS scores:
+
+| Question | Run | Recall | Precision | Faithfulness | Judge |
+|---|---|---|---|---|---|
+| Air temperature, Monaco 2024 | first run | 1.0 | 1.0 | 1.0 | 5 |
+| Verstappen's pit stop, Miami 2023 | first run | 1.0 | 1.0 | 1.0 | 5 |
+| Hamilton's lost place, Singapore 2025 | first run, 3 times | 1.0, 1.0, 0.4 | 1.0, 1.0, 1.0 | 1.0, 1.0, 1.0 | 5, 5, 3 |
+| Hamilton's first Ferrari season | first run | 1.0 | 1.0 | 1.0 | 5 |
+| Points increase, Verstappen or Norris | first run | 1.0 | 1.0 | 1.0 | 5 |
+| Piastri's lost place, Singapore 2025 | 20 questions, before the fix | 1.0 | 1.0 | 1.0 | 3 |
+| Shorter Singapore lap | 20 questions, after the fix | 1.0 | 0.7 | n/a | 5 |
+
+For 3 of the other 13 questions, the data has no answer and the app honestly said so, so RAGAS has
+nothing to score. The remaining 10 were not scored with RAGAS.
+
 ---
 
 ## Test results
+
+### Homework 3: evaluation
+
+| Run on all 20 questions | Judge gave 5 | Needed documents found | Honest "not found" |
+|---|---|---|---|
+| [Before the fix](results/hw3-20-questions.md) | 19 of 20 | 17 of 17 | 3 of 3 |
+| [After the fix](results/hw3-after-fix.md) | 20 of 20 | 17 of 17 | 3 of 3 |
+
+**The extra point is chance, not the fix:** the fix didn't change any filter in the second run. The real
+evidence is the test below.
+
+**What the evaluation found, and the fix:** to explain how a driver lost a place, the app needs the
+incidents document, but Haiku sometimes put only race reports in the filter. The generator then gave a
+partial answer and said it had found it, so there was no second try. Now `ask.py` always searches race
+reports and incidents together. I asked for the filter 10 times per question and applied the rule to the
+same outputs:
+
+| Question | Incidents hidden without the rule | With the rule |
+|---|---|---|
+| Piastri's lost place | 8 of 10 | 0 of 10 |
+| Hamilton's lost place | 0 of 10 (but it happened in 1 of 3 earlier runs) | 0 of 10 |
+
+**Why RAGAS alone is not enough:** asked how Piastri lost a place, the app once left out the light
+contact with Norris. RAGAS gave 1.0 for recall, precision and faithfulness: the right documents were
+found and nothing was invented. Only the judge noticed that a fact was missing, and gave 3.
+
+**Known limits:**
+- **The generator can leave out a fact it has read.** Five runs of the Piastri question after the fix got
+  5, 3, 5, 5 and 3. The Hamilton question got 5 in all five.
+- **The judge can be too generous.** For the shorter Singapore lap, the app says the documents don't give
+  the reason, although its own answer contains it. The judge still gave 5. The "not found" check was
+  added because of this, and it flagged the answer in the next run.
+- **Scores vary between runs.** Most questions ran only once before and once after the fix.
+- **20 questions are few,** and they come from the same synthetic data that the app searches, so they
+  say little about real questions on real data.
 
 ### Homework 2: filter, reranker and second try
 
@@ -255,6 +388,7 @@ f1-rag/
 ├── index.py                   # embeds the documents → FAISS index in index/
 ├── ask.py                     # question → filter → search → reranker → answer with sources
 ├── requirements.txt           # Python dependencies
+├── requirements-evals.txt     # extra packages for evals/
 ├── scripts/
 │   ├── facts_drivers.py       # driver bios + season results
 │   ├── facts_teams.py         # teams, cars, regulations
@@ -263,7 +397,13 @@ f1-rag/
 │   ├── build_dataset.py       # renders facts → f1_docs.jsonl
 │   ├── validate_dataset.py    # schema + naming + length + coverage checks
 │   └── check_retrieval.py     # where the right documents rank (makes paid Haiku calls)
-├── results/                   # saved test results for Homework 2
+├── evals/
+│   ├── golden_set.jsonl       # 20 questions with expected answers and needed documents
+│   ├── run_evals.py           # runs the app on the golden set and scores it (paid)
+│   ├── judge.py               # the LLM judge: prompt, scale and call
+│   ├── test_judge.py          # tests the judge on hand-written answers (paid)
+│   └── costs.py               # counts the cost and stops at the limit
+├── results/                   # saved test results for Homework 2 and 3
 ├── index/                     # generated by index.py, not in git
 ├── .env                       # your API key, not in git
 └── README.md

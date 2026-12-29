@@ -1,0 +1,843 @@
+[
+ {
+  "id": "monaco-2024-air-temperature",
+  "answer": "The air temperature during the race was about 21 °C: \"the air temperature was about 21 °C\" [2024-monaco-weather]",
+  "found": true,
+  "filter": "seasons=2024, grand_prix=Monaco, doc_type=weather",
+  "second_try": false,
+  "doc_ids": [
+   "2024-monaco-weather"
+  ],
+  "contexts": [
+   "<document id=\"2024-monaco-weather\">\nWeather at the 2024 Monaco Grand Prix (26 May 2024). The 2024 Monaco Grand Prix took place in dry, partly cloudy conditions. During the race the air temperature was about 21 °C and the track temperature around 40 °C. Light rain had been forecast for the race but did not arrive. The mild temperatures and the very low tyre degradation of the Monaco street circuit meant drivers could run the Hard tyre for almost the entire race distance. The weather was stable across the weekend, with all sessions running in the dry. Wind was light throughout Sunday and had no noticeable effect on the cars.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2024-monaco-weather": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": 1.0,
+    "details": [
+     {
+      "classifications": [
+       {
+        "statement": "The air temperature during the 2024 Monaco Grand Prix was about 21 °C.",
+        "reason": "The context states directly that \"During the race the air temperature was about 21 °C and the track temperature around 40 °C.\" This matches the answer.",
+        "attributed": 1
+       }
+      ]
+     }
+    ]
+   },
+   "context_precision": {
+    "score": 1.0,
+    "details": [
+     {
+      "reason": "The context directly states that the air temperature during the race at the 2024 Monaco Grand Prix, held on 26 May 2024, was about 21 °C. This matches the answer exactly, so the context was useful in arriving at it.",
+      "verdict": 1
+     }
+    ]
+   },
+   "faithfulness": {
+    "score": 1.0,
+    "details": [
+     {
+      "statements": [
+       "The air temperature during the 2024 Monaco Grand Prix race was about 21 °C.",
+       "The source \"2024-monaco-weather\" states that \"the air temperature was about 21 °C\"."
+      ]
+     },
+     {
+      "statements": [
+       {
+        "statement": "The air temperature during the 2024 Monaco Grand Prix race was about 21 °C.",
+        "reason": "The context states that during the race the air temperature was about 21 °C.",
+        "verdict": 1
+       },
+       {
+        "statement": "The source \"2024-monaco-weather\" states that \"the air temperature was about 21 °C\".",
+        "reason": "The document with id \"2024-monaco-weather\" contains the exact phrase \"the air temperature was about 21 °C\".",
+        "verdict": 1
+       }
+      ]
+     }
+    ]
+   },
+   "judge": {
+    "reasoning": "The app answer states the air temperature was about 21 °C, which matches the only key fact. Nothing is wrong or contradictory, and the quote and document id are consistent with it.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "miami-2023-verstappen-pit-stop-lap",
+  "answer": "На 45-м круге. Документ: \"Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary\" [2023-miami-pit-stops]",
+  "found": true,
+  "filter": "seasons=2023, grand_prix=Miami, doc_type=pit_stops, drivers=Max Verstappen",
+  "second_try": false,
+  "doc_ids": [
+   "2023-miami-pit-stops"
+  ],
+  "contexts": [
+   "<document id=\"2023-miami-pit-stops\">\nPit stops at the 2023 Miami Grand Prix. Timed pit stops during the race (20 in total): Logan Sargeant (Williams) lap 15, Medium to Hard, 2.7 s stationary; Nico Hülkenberg (Haas) lap 16, Medium to Hard, 2.8 s stationary; Valtteri Bottas (Alfa Romeo) lap 17, Medium to Hard, 3.1 s stationary; Kevin Magnussen (Haas) lap 18, Medium to Hard, 2.9 s stationary; Zhou Guanyu (Alfa Romeo) lap 18, Medium to Hard, 2.2 s stationary; Alexander Albon (Williams) lap 19, Medium to Hard, 2.8 s stationary; Pierre Gasly (Alpine) lap 19, Medium to Hard, 2.9 s stationary; Sergio Pérez (Red Bull Racing) lap 20, Medium to Hard, 2.5 s stationary; Esteban Ocon (Alpine) lap 21, Medium to Hard, 2.8 s stationary; Carlos Sainz (Ferrari) lap 22, Medium to Hard, 3.5 s stationary; George Russell (Mercedes) lap 22, Medium to Hard, 2.1 s stationary; Fernando Alonso (Aston Martin) lap 24, Medium to Hard, 3.3 s stationary; Charles Leclerc (Ferrari) lap 26, Medium to Hard, 2.2 s stationary; Nyck de Vries (AlphaTauri) lap 28, Hard to Medium, 2.6 s stationary; Yuki Tsunoda (AlphaTauri) lap 29, Hard to Medium, 2.3 s stationary; Lewis Hamilton (Mercedes) lap 31, Hard to Medium, 2.9 s stationary; Oscar Piastri (McLaren) lap 33, Hard to Medium, 3.2 s stationary; Lance Stroll (Aston Martin) lap 34, Hard to Medium, 2.7 s stationary; Lando Norris (McLaren) lap 35, Hard to Medium, 2.5 s stationary; Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-miami-pit-stops": 1,
+    "2023-miami-tyre-strategy-max-verstappen": null,
+    "2023-miami-race-report": null
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": 1.0,
+    "details": [
+     {
+      "classifications": [
+       {
+        "statement": "On lap 45.",
+        "reason": "The statement answers the question of which lap Max Verstappen pitted on at the 2023 Miami Grand Prix. The context lists \"Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary\", which directly supports it.",
+        "attributed": 1
+       }
+      ]
+     }
+    ]
+   },
+   "context_precision": {
+    "score": 1.0,
+    "details": [
+     {
+      "reason": "The context was directly useful in arriving at the answer. It lists the timed pit stops at the 2023 Miami Grand Prix and states that Max Verstappen (Red Bull Racing) stopped on lap 45, switching from Hard to Medium tyres with a 2.1 s stationary time. This matches the answer \"On lap 45.\"",
+      "verdict": 1
+     }
+    ]
+   },
+   "faithfulness": {
+    "score": 1.0,
+    "details": [
+     {
+      "statements": [
+       "Макс Ферстаппен сделал пит-стоп на гран-при Майами 2023 на 45-м круге.",
+       "Документ [2023-miami-pit-stops] содержит запись \"Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary\".",
+       "Согласно документу [2023-miami-pit-stops], Макс Ферстаппен выступал за команду Red Bull Racing.",
+       "Согласно документу [2023-miami-pit-stops], на пит-стопе на 45-м круге Макс Ферстаппен сменил шины Hard на шины Medium.",
+       "Согласно документу [2023-miami-pit-stops], во время пит-стопа на 45-м круге автомобиль Макса Ферстаппена стоял неподвижно 2,1 секунды."
+      ]
+     },
+     {
+      "statements": [
+       {
+        "statement": "Макс Ферстаппен сделал пит-стоп на гран-при Майами 2023 на 45-м круге.",
+        "reason": "В контексте о пит-стопах на Гран-при Майами 2023 указано, что Max Verstappen заезжал на пит-стоп на 45-м круге.",
+        "verdict": 1
+       },
+       {
+        "statement": "Документ [2023-miami-pit-stops] содержит запись \"Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary\".",
+        "reason": "Эта запись дословно присутствует в документе с идентификатором 2023-miami-pit-stops.",
+        "verdict": 1
+       },
+       {
+        "statement": "Согласно документу [2023-miami-pit-stops], Макс Ферстаппен выступал за команду Red Bull Racing.",
+        "reason": "В документе рядом с именем Max Verstappen указана команда Red Bull Racing.",
+        "verdict": 1
+       },
+       {
+        "statement": "Согласно документу [2023-miami-pit-stops], на пит-стопе на 45-м круге Макс Ферстаппен сменил шины Hard на шины Medium.",
+        "reason": "Для пит-стопа Ферстаппена на 45-м круге указано \"Hard to Medium\".",
+        "verdict": 1
+       },
+       {
+        "statement": "Согласно документу [2023-miami-pit-stops], во время пит-стопа на 45-м круге автомобиль Макса Ферстаппена стоял неподвижно 2,1 секунды.",
+        "reason": "Для этого пит-стопа указано \"2.1 s stationary\".",
+        "verdict": 1
+       }
+      ]
+     }
+    ]
+   },
+   "judge": {
+    "reasoning": "The only key fact, that Verstappen pitted on lap 45, is present and correct. The answer is in Russian, which does not affect the score. The extra details (tyre change, stationary time, document quote) do not contradict the facts.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "singapore-2025-hamilton-lost-place",
+  "answer": "Хэмилтон вышел из-за проблемы с тормозами поздно в гонке: \"Late in the race Lewis Hamilton suffered a brake problem and went off the track\" [2025-singapore-incidents]. Он получил пятисекундный штраф за то, что покинул трассу и получил преимущество, из-за чего опустился с седьмого места на восьмое: \"he received a five-second time penalty for leaving the track and gaining an advantage, which dropped him from seventh to eighth\" [2025-singapore-incidents].",
+  "found": true,
+  "filter": "seasons=2025, grand_prix=Singapore, drivers=Lewis Hamilton",
+  "second_try": false,
+  "doc_ids": [
+   "2025-singapore-incidents",
+   "2025-singapore-race-report",
+   "2025-singapore-tyre-strategy-lewis-hamilton",
+   "2025-singapore-qualifying",
+   "2025-singapore-pit-stops"
+  ],
+  "contexts": [
+   "<document id=\"2025-singapore-incidents\">\nIncidents, penalties, safety cars and red flags at the 2025 Singapore Grand Prix. On the first lap of the 2025 Singapore Grand Prix, Lando Norris passed his McLaren teammate Oscar Piastri at Turn 3, with light contact between the two cars; the stewards took no action, but Piastri complained over the radio. Late in the race Lewis Hamilton suffered a brake problem and went off the track; he received a five-second time penalty for leaving the track and gaining an advantage, which dropped him from seventh to eighth. There was no safety car or red flag in the race. McLaren clinched the 2025 constructors' championship at this race.\n</document>",
+   "<document id=\"2025-singapore-race-report\">\nRace report: 2025 Singapore Grand Prix, round 18 of the 2025 season, held on 5 October 2025 at the Marina Bay Street Circuit over 62 laps. George Russell won the 2025 Singapore Grand Prix from pole position for Mercedes, his second win of the season, ahead of Max Verstappen and Lando Norris. Oscar Piastri finished fourth after losing a place to Norris at the start, and Andrea Kimi Antonelli was fifth. Russell controlled the race from the front, managing his tyres in the heat while Verstappen, who started on Soft tyres, could not challenge him. Charles Leclerc finished sixth, Fernando Alonso seventh and Lewis Hamilton eighth after a late brake problem and a five-second penalty. With this result McLaren clinched its second consecutive constructors' championship, while Piastri's lead over Norris in the drivers' championship shrank to 22 points.\n</document>",
+   "<document id=\"2025-singapore-tyre-strategy-lewis-hamilton\">\nTyre strategy of Lewis Hamilton (Ferrari) at the 2025 Singapore Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds. Lewis Hamilton started from 6th on the Medium compound and finished 8th. Tyre compounds used by Lewis Hamilton: Medium, Hard. Stints: Medium tyres from lap 1 to lap 33 (33 laps); Hard tyres from lap 34 to lap 62 (29 laps). He suffered brake problems late in the race, which cost him positions and led to a penalty.\n</document>",
+   "<document id=\"2025-singapore-qualifying\">\nQualifying for the 2025 Singapore Grand Prix. Pole position time: 1:29.158. George Russell took pole position for Mercedes with a lap of 1:29.158, 0.182 seconds ahead of Max Verstappen. Oscar Piastri was third and rookie Andrea Kimi Antonelli fourth, with Lando Norris only fifth after mistakes at Turn 14 on his final run. Both Ferraris locked out the fourth row behind them in sixth and seventh. Several drivers were caught out by the evening track evolution, and Pierre Gasly and Alexander Albon were eliminated in Q1. Starting grid: 1. George Russell (Mercedes); 2. Max Verstappen (Red Bull Racing); 3. Oscar Piastri (McLaren); 4. Andrea Kimi Antonelli (Mercedes); 5. Lando Norris (McLaren); 6. Lewis Hamilton (Ferrari); 7. Charles Leclerc (Ferrari); 8. Isack Hadjar (Racing Bulls); 9. Oliver Bearman (Haas); 10. Fernando Alonso (Aston Martin); 11. Carlos Sainz (Williams); 12. Nico Hülkenberg (Kick Sauber); 13. Liam Lawson (Racing Bulls); 14. Gabriel Bortoleto (Kick Sauber); 15. Yuki Tsunoda (Red Bull Racing); 16. Franco Colapinto (Alpine); 17. Esteban Ocon (Haas); 18. Lance Stroll (Aston Martin); 19. Alexander Albon (Williams); 20. Pierre Gasly (Alpine).\n</document>",
+   "<document id=\"2025-singapore-pit-stops\">\nPit stops at the 2025 Singapore Grand Prix. Timed pit stops during the race (20 in total): Max Verstappen (Red Bull Racing) lap 18, Soft to Hard, 2.8 s stationary; Nico Hülkenberg (Kick Sauber) lap 20, Medium to Hard, 2.2 s stationary; Liam Lawson (Racing Bulls) lap 24, Medium to Hard, 2.5 s stationary; Isack Hadjar (Racing Bulls) lap 25, Medium to Hard, 2.9 s stationary; Lando Norris (McLaren) lap 28, Medium to Hard, 2.8 s stationary; Oliver Bearman (Haas) lap 28, Medium to Hard, 3.3 s stationary; Fernando Alonso (Aston Martin) lap 29, Medium to Hard, 3.0 s stationary; Franco Colapinto (Alpine) lap 30, Hard to Medium, 2.3 s stationary; Oscar Piastri (McLaren) lap 30, Medium to Hard, 3.4 s stationary; Charles Leclerc (Ferrari) lap 31, Medium to Hard, 2.2 s stationary; Andrea Kimi Antonelli (Mercedes) lap 33, Medium to Hard, 3.2 s stationary; Lewis Hamilton (Ferrari) lap 33, Medium to Hard, 2.4 s stationary; George Russell (Mercedes) lap 34, Medium to Hard, 3.2 s stationary; Esteban Ocon (Haas) lap 35, Hard to Medium, 2.3 s stationary; Carlos Sainz (Williams) lap 36, Hard to Medium, 2.4 s stationary; Pierre Gasly (Alpine) lap 37, Hard to Soft, 2.3 s stationary; Yuki Tsunoda (Red Bull Racing) lap 38, Hard to Medium, 3.0 s stationary; Gabriel Bortoleto (Kick Sauber) lap 39, Hard to Medium, 3.0 s stationary; Lance Stroll (Aston Martin) lap 40, Hard to Medium, 3.2 s stationary; Alexander Albon (Williams) lap 41, Hard to Medium, 3.4 s stationary.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2025-singapore-incidents": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": 1.0,
+    "details": [
+     {
+      "classifications": [
+       {
+        "statement": "He had a brake problem and went off the track.",
+        "reason": "The document \"2025-singapore-incidents\" states that late in the race Lewis Hamilton \"suffered a brake problem and went off the track\". The race report and the tyre strategy document also mention his late brake problem.",
+        "attributed": 1
+       },
+       {
+        "statement": "He got a five-second penalty for leaving the track and gaining an advantage, which dropped him from 7th to 8th.",
+        "reason": "The document \"2025-singapore-incidents\" states that he \"received a five-second time penalty for leaving the track and gaining an advantage, which dropped him from seventh to eighth\". The race report also confirms that he finished eighth after a five-second penalty.",
+        "attributed": 1
+       }
+      ]
+     }
+    ]
+   },
+   "context_precision": {
+    "score": 1.0,
+    "details": [
+     {
+      "reason": "The context directly supports the answer. It states that late in the 2025 Singapore Grand Prix Lewis Hamilton had a brake problem, went off the track and received a five-second penalty for leaving the track and gaining an advantage, which dropped him from seventh to eighth. This explains why he lost a position, and every detail in the answer comes from the context.",
+      "verdict": 1
+     },
+     {
+      "reason": "The context was useful in arriving at the answer. It states that Lewis Hamilton finished eighth \"after a late brake problem and a five-second penalty\", which gives the two main causes of his lost position and his final place. However, the context does not say that the penalty was for leaving the track and gaining an advantage, or that he dropped specifically from 7th to 8th. It does list Fernando Alonso as seventh, which is consistent with Hamilton losing that place. These extra details are not confirmed by the context, but it still directly supports the core of the answer.",
+      "verdict": 1
+     },
+     {
+      "reason": "The context was useful in arriving at the answer. It states that Hamilton suffered brake problems late in the 2025 Singapore Grand Prix, which cost him positions and led to a penalty, and that he finished 8th. This directly explains why he lost a place. The context does not mention some details in the answer, such as the five-second length of the penalty, that it was for leaving the track and gaining an advantage, or that he dropped specifically from 7th to 8th. Still, it supplies the core cause.",
+      "verdict": 1
+     },
+     {
+      "reason": "The context was not useful in arriving at the answer. It covers only qualifying for the 2025 Singapore Grand Prix and the starting grid, showing that Lewis Hamilton started sixth. It says nothing about how the race unfolded or ended. It does not mention Hamilton's brake problem, his leaving the track, the five-second penalty for gaining an advantage, or his drop from 7th to 8th, which are the facts the answer relies on.",
+      "verdict": 0
+     },
+     {
+      "reason": "Контекст не помог получить данный ответ. В нём приведены только данные о пит-стопах Гран-при Сингапура 2025 года: круги, смена шин и время остановок. О Хэмилтоне сказано лишь, что он заехал в боксы на 33-м круге и сменил Medium на Hard (2,4 с). В контексте нет информации о проблеме с тормозами, выезде за пределы трассы, пятисекундном штрафе или потере позиции с 7-го на 8-е место в конце гонки.",
+      "verdict": 0
+     }
+    ]
+   },
+   "faithfulness": {
+    "score": 1.0,
+    "details": [
+     {
+      "statements": [
+       "Льюис Хэмилтон вышел с трассы из-за проблемы с тормозами.",
+       "Проблема с тормозами возникла у Льюиса Хэмилтона поздно в гонке в Сингапуре в 2025 году.",
+       "Льюис Хэмилтон получил пятисекундный штраф.",
+       "Пятисекундный штраф был назначен Льюису Хэмилтону за то, что Льюис Хэмилтон покинул трассу и получил преимущество.",
+       "Из-за пятисекундного штрафа Льюис Хэмилтон опустился с седьмого места на восьмое."
+      ]
+     },
+     {
+      "statements": [
+       {
+        "statement": "Льюис Хэмилтон вышел с трассы из-за проблемы с тормозами.",
+        "reason": "В контексте сказано, что в конце гонки у Хэмилтона возникла проблема с тормозами и он выехал за пределы трассы.",
+        "verdict": 1
+       },
+       {
+        "statement": "Проблема с тормозами возникла у Льюиса Хэмилтона поздно в гонке в Сингапуре в 2025 году.",
+        "reason": "В контексте прямо указано, что на Гран-при Сингапура 2025 года Хэмилтон столкнулся с проблемой с тормозами в конце гонки.",
+        "verdict": 1
+       },
+       {
+        "statement": "Льюис Хэмилтон получил пятисекундный штраф.",
+        "reason": "В контексте прямо сказано, что Хэмилтон получил пятисекундный штраф.",
+        "verdict": 1
+       },
+       {
+        "statement": "Пятисекундный штраф был назначен Льюису Хэмилтону за то, что Льюис Хэмилтон покинул трассу и получил преимущество.",
+        "reason": "В контексте указано, что штраф назначен за выезд за пределы трассы и получение преимущества.",
+        "verdict": 1
+       },
+       {
+        "statement": "Из-за пятисекундного штрафа Льюис Хэмилтон опустился с седьмого места на восьмое.",
+        "reason": "В контексте сказано, что штраф отбросил Хэмилтона с седьмого места на восьмое.",
+        "verdict": 1
+       }
+      ]
+     }
+    ]
+   },
+   "judge": {
+    "reasoning": "All three key facts are present: the late-race brake problem, going off or leaving the track and gaining an advantage, and the five-second penalty that dropped him from seventh to eighth. The opening Russian phrase \"Хэмилтон вышел из-за проблемы с тормозами\" is awkward, apparently a garbled rendering of \"went off\". The quote and the following sentence make the meaning clear, and no fact is contradicted.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "singapore-2025-hamilton-lost-place",
+  "answer": "Хэмилтон потерял место из-за проблемы с тормозами в конце гонки: \"Late in the race Lewis Hamilton suffered a brake problem and went off the track\" [2025-singapore-incidents]. Он получил пятисекундный штраф \"for leaving the track and gaining an advantage, which dropped him from seventh to eighth\" [2025-singapore-incidents], поэтому опустился с седьмого на восьмое место.",
+  "found": true,
+  "filter": "seasons=2025, grand_prix=Singapore, doc_type=race_report/incidents, drivers=Lewis Hamilton",
+  "second_try": false,
+  "doc_ids": [
+   "2025-singapore-incidents",
+   "2025-singapore-race-report"
+  ],
+  "contexts": [
+   "<document id=\"2025-singapore-incidents\">\nIncidents, penalties, safety cars and red flags at the 2025 Singapore Grand Prix. On the first lap of the 2025 Singapore Grand Prix, Lando Norris passed his McLaren teammate Oscar Piastri at Turn 3, with light contact between the two cars; the stewards took no action, but Piastri complained over the radio. Late in the race Lewis Hamilton suffered a brake problem and went off the track; he received a five-second time penalty for leaving the track and gaining an advantage, which dropped him from seventh to eighth. There was no safety car or red flag in the race. McLaren clinched the 2025 constructors' championship at this race.\n</document>",
+   "<document id=\"2025-singapore-race-report\">\nRace report: 2025 Singapore Grand Prix, round 18 of the 2025 season, held on 5 October 2025 at the Marina Bay Street Circuit over 62 laps. George Russell won the 2025 Singapore Grand Prix from pole position for Mercedes, his second win of the season, ahead of Max Verstappen and Lando Norris. Oscar Piastri finished fourth after losing a place to Norris at the start, and Andrea Kimi Antonelli was fifth. Russell controlled the race from the front, managing his tyres in the heat while Verstappen, who started on Soft tyres, could not challenge him. Charles Leclerc finished sixth, Fernando Alonso seventh and Lewis Hamilton eighth after a late brake problem and a five-second penalty. With this result McLaren clinched its second consecutive constructors' championship, while Piastri's lead over Norris in the drivers' championship shrank to 22 points.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2025-singapore-incidents": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": 1.0,
+    "details": [
+     {
+      "classifications": [
+       {
+        "statement": "He had a brake problem and went off the track.",
+        "reason": "The incidents document states that \"Late in the race Lewis Hamilton suffered a brake problem and went off the track\". The race report also mentions his late brake problem.",
+        "attributed": 1
+       },
+       {
+        "statement": "He got a five-second penalty for leaving the track and gaining an advantage.",
+        "reason": "The incidents document states that Hamilton \"received a five-second time penalty for leaving the track and gaining an advantage\". The race report also confirms the five-second penalty.",
+        "attributed": 1
+       },
+       {
+        "statement": "The penalty dropped him from 7th to 8th.",
+        "reason": "The incidents document states that the penalty \"dropped him from seventh to eighth\". The race report confirms that Hamilton was classified eighth.",
+        "attributed": 1
+       }
+      ]
+     }
+    ]
+   },
+   "context_precision": {
+    "score": 1.0,
+    "details": [
+     {
+      "reason": "The context was directly useful in arriving at the answer. It states that late in the 2025 Singapore Grand Prix, Lewis Hamilton suffered a brake problem and went off the track, then received a five-second penalty for leaving the track and gaining an advantage, which dropped him from seventh to eighth. The answer reflects all of these details.",
+      "verdict": 1
+     },
+     {
+      "reason": "The context was useful in arriving at the answer. It states that Lewis Hamilton finished eighth after a late brake problem and a five-second penalty, which are the key facts explaining why he lost a place at the end of the 2025 Singapore Grand Prix. The context does not say that the penalty was for leaving the track and gaining an advantage, or that Hamilton dropped specifically from 7th to 8th. Those details go beyond the context, although Alonso being listed in seventh is consistent with the change in position.",
+      "verdict": 1
+     }
+    ]
+   },
+   "faithfulness": {
+    "score": 1.0,
+    "details": [
+     {
+      "statements": [
+       "Хэмилтон потерял место в конце гонки в Сингапуре в 2025 году из-за проблемы с тормозами.",
+       "В конце гонки у Льюиса Хэмилтона возникла проблема с тормозами.",
+       "Льюис Хэмилтон выехал за пределы трассы в конце гонки.",
+       "Льюис Хэмилтон получил пятисекундный штраф.",
+       "Пятисекундный штраф был назначен Льюису Хэмилтону за выезд за пределы трассы и получение преимущества.",
+       "Из-за пятисекундного штрафа Льюис Хэмилтон опустился с седьмого на восьмое место."
+      ]
+     },
+     {
+      "statements": [
+       {
+        "statement": "Хэмилтон потерял место в конце гонки в Сингапуре в 2025 году из-за проблемы с тормозами.",
+        "reason": "Из-за проблемы с тормозами в конце гонки Хэмилтон выехал за пределы трассы и получил штраф, опустивший его с седьмого на восьмое место. В отчёте о гонке также сказано, что он финишировал восьмым после проблемы с тормозами и штрафа. Таким образом, проблема с тормозами стала причиной потери места, хотя и опосредованно, через штраф.",
+        "verdict": 1
+       },
+       {
+        "statement": "В конце гонки у Льюиса Хэмилтона возникла проблема с тормозами.",
+        "reason": "В контексте прямо сказано, что в конце гонки у Хэмилтона возникла проблема с тормозами.",
+        "verdict": 1
+       },
+       {
+        "statement": "Льюис Хэмилтон выехал за пределы трассы в конце гонки.",
+        "reason": "В контексте сказано, что в конце гонки у Хэмилтона возникла проблема с тормозами и он выехал за пределы трассы.",
+        "verdict": 1
+       },
+       {
+        "statement": "Льюис Хэмилтон получил пятисекундный штраф.",
+        "reason": "В обоих документах упоминается пятисекундный штраф Хэмилтона.",
+        "verdict": 1
+       },
+       {
+        "statement": "Пятисекундный штраф был назначен Льюису Хэмилтону за выезд за пределы трассы и получение преимущества.",
+        "reason": "В контексте прямо указано, что штраф назначен за выезд за пределы трассы и получение преимущества.",
+        "verdict": 1
+       },
+       {
+        "statement": "Из-за пятисекундного штрафа Льюис Хэмилтон опустился с седьмого на восьмое место.",
+        "reason": "В контексте прямо сказано, что штраф отбросил его с седьмого на восьмое место.",
+        "verdict": 1
+       }
+      ]
+     }
+    ]
+   },
+   "judge": {
+    "reasoning": "All three key facts are present: the brake problem, going off the track and gaining an advantage, and the five-second penalty that dropped him from seventh to eighth. Nothing contradicts the expected answer. The answer is in Russian with English quotes, which does not affect the score.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "singapore-2025-hamilton-lost-place",
+  "answer": "Документы говорят, что Хэмилтон финишировал восьмым после позднего тормозного сбоя и штрафа в пять секунд: \"Lewis Hamilton eighth after a late brake problem and a five-second penalty\" [2025-singapore-race-report]. Однако в документах не сказано, что именно эти причины стали причиной потери позиции в конце гонки, и не указано, какое место он занимал до этого.",
+  "found": true,
+  "filter": "seasons=2025, grand_prix=Singapore, doc_type=race_report, drivers=Lewis Hamilton",
+  "second_try": false,
+  "doc_ids": [
+   "2025-singapore-race-report"
+  ],
+  "contexts": [
+   "<document id=\"2025-singapore-race-report\">\nRace report: 2025 Singapore Grand Prix, round 18 of the 2025 season, held on 5 October 2025 at the Marina Bay Street Circuit over 62 laps. George Russell won the 2025 Singapore Grand Prix from pole position for Mercedes, his second win of the season, ahead of Max Verstappen and Lando Norris. Oscar Piastri finished fourth after losing a place to Norris at the start, and Andrea Kimi Antonelli was fifth. Russell controlled the race from the front, managing his tyres in the heat while Verstappen, who started on Soft tyres, could not challenge him. Charles Leclerc finished sixth, Fernando Alonso seventh and Lewis Hamilton eighth after a late brake problem and a five-second penalty. With this result McLaren clinched its second consecutive constructors' championship, while Piastri's lead over Norris in the drivers' championship shrank to 22 points.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": false,
+   "places": {
+    "2025-singapore-incidents": null
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": 0.4,
+    "details": [
+     {
+      "classifications": [
+       {
+        "statement": "He had a brake problem.",
+        "reason": "The context says Hamilton finished eighth \"after a late brake problem and a five-second penalty\", which directly supports this.",
+        "attributed": 1
+       },
+       {
+        "statement": "He went off the track.",
+        "reason": "The context mentions a late brake problem and a five-second penalty, but does not say that Hamilton left the track.",
+        "attributed": 0
+       },
+       {
+        "statement": "He got a five-second penalty.",
+        "reason": "The context explicitly mentions a five-second penalty for Hamilton.",
+        "attributed": 1
+       },
+       {
+        "statement": "The penalty was for leaving the track and gaining an advantage.",
+        "reason": "The context gives no reason for the five-second penalty.",
+        "attributed": 0
+       },
+       {
+        "statement": "The penalty dropped him from 7th to 8th.",
+        "reason": "The context says Alonso finished seventh and Hamilton eighth after a brake problem and a penalty. It does not state that Hamilton was seventh before the penalty was applied, or that the penalty alone cost him that place.",
+        "attributed": 0
+       }
+      ]
+     }
+    ]
+   },
+   "context_precision": {
+    "score": 1.0,
+    "details": [
+     {
+      "reason": "The context was useful in arriving at the answer. It states that Lewis Hamilton finished eighth at the 2025 Singapore Grand Prix \"after a late brake problem and a five-second penalty\", which gives the core explanation for why he lost a place late in the race. It also lists Fernando Alonso in seventh, which is consistent with Hamilton dropping from seventh to eighth. The context does not say that the penalty was for leaving the track and gaining an advantage, or explicitly that Hamilton had been running seventh, so those details are not fully supported by it. Still, it directly contributed the key facts of the answer.",
+      "verdict": 1
+     }
+    ]
+   },
+   "faithfulness": {
+    "score": 1.0,
+    "details": [
+     {
+      "statements": [
+       "Документы говорят, что Льюис Хэмилтон финишировал восьмым в гонке в Сингапуре в 2025 году.",
+       "Документы говорят, что Льюис Хэмилтон финишировал восьмым после позднего тормозного сбоя и штрафа в пять секунд.",
+       "В отчёте о гонке [2025-singapore-race-report] содержится цитата: \"Lewis Hamilton eighth after a late brake problem and a five-second penalty\".",
+       "В документах не сказано, что именно поздний тормозной сбой и штраф в пять секунд стали причиной потери Льюисом Хэмилтоном позиции в конце гонки в Сингапуре в 2025 году.",
+       "В документах не указано, какое место занимал Льюис Хэмилтон до потери позиции в конце гонки в Сингапуре в 2025 году."
+      ]
+     },
+     {
+      "statements": [
+       {
+        "statement": "Документы говорят, что Льюис Хэмилтон финишировал восьмым в гонке в Сингапуре в 2025 году.",
+        "reason": "The report on the 2025 Singapore Grand Prix lists Lewis Hamilton as eighth.",
+        "verdict": 1
+       },
+       {
+        "statement": "Документы говорят, что Льюис Хэмилтон финишировал восьмым после позднего тормозного сбоя и штрафа в пять секунд.",
+        "reason": "The context states that Hamilton was eighth \"after a late brake problem and a five-second penalty\".",
+        "verdict": 1
+       },
+       {
+        "statement": "В отчёте о гонке [2025-singapore-race-report] содержится цитата: \"Lewis Hamilton eighth after a late brake problem and a five-second penalty\".",
+        "reason": "This exact wording appears in the document with id 2025-singapore-race-report.",
+        "verdict": 1
+       },
+       {
+        "statement": "В документах не сказано, что именно поздний тормозной сбой и штраф в пять секунд стали причиной потери Льюисом Хэмилтоном позиции в конце гонки в Сингапуре в 2025 году.",
+        "reason": "The document only says Hamilton was eighth after a late brake problem and a penalty. It does not explicitly say that he lost a position late in the race or that these caused such a loss.",
+        "verdict": 1
+       },
+       {
+        "statement": "В документах не указано, какое место занимал Льюис Хэмилтон до потери позиции в конце гонки в Сингапуре в 2025 году.",
+        "reason": "The context gives only Hamilton's eighth place and no earlier running position.",
+        "verdict": 1
+       }
+      ]
+     }
+    ]
+   },
+   "judge": {
+    "reasoning": "The app mentions the late brake problem, the five-second penalty and the eighth-place finish. It does not say that Hamilton went off the track and gained an advantage, so that key fact is missing entirely. It also does not say that he dropped from 7th, and states that the documents give no previous position. Its hedge that the documents don't explicitly link these causes to the lost place is overly cautious, but it introduces no false fact about the race.",
+    "score": 3
+   }
+  }
+ },
+ {
+  "id": "hamilton-first-ferrari-season",
+  "answer": "В первом сезоне за Ferrari Хэмилтон выиграл спринт в Китае, но ни одного подиума в Гран-при не имел: \"he won the China sprint but had no Grand Prix podiums\" [2025-driver-profile-lewis-hamilton]. По итогам чемпионата пилотов 2025 года он занял 6-е место: \"finished the 2025 Drivers' Championship in 6th place with 156 points\" [2025-driver-profile-lewis-hamilton].",
+  "found": true,
+  "filter": "seasons=2025, doc_type=driver_profile, drivers=Lewis Hamilton, teams=Ferrari",
+  "second_try": false,
+  "doc_ids": [
+   "2025-driver-profile-lewis-hamilton"
+  ],
+  "contexts": [
+   "<document id=\"2025-driver-profile-lewis-hamilton\">\nLewis Hamilton driver profile for the 2025 Formula 1 season. Lewis Hamilton is a British racing driver, born in 1985 in Stevenage, England. He made his Formula 1 debut in 2007 with McLaren. He is a seven-time world champion (2008, 2014, 2015, 2017, 2018, 2019, 2020) and holds the record for the most Grand Prix wins and pole positions. In the 2025 season Lewis Hamilton drove for Ferrari alongside Charles Leclerc. In his first Ferrari season he won the China sprint but had no Grand Prix podiums. Lewis Hamilton finished the 2025 Drivers' Championship in 6th place with 156 points. The 2025 season came 18 years after Lewis Hamilton's Formula 1 debut. Driving style: Lewis Hamilton is known for smooth, precise inputs, outstanding tyre preservation and wet-weather skill, combined with strong racecraft in the closing laps.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2025-driver-profile-lewis-hamilton": 1
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": 1.0,
+    "details": [
+     {
+      "classifications": [
+       {
+        "statement": "In 2025, his first Ferrari season, he won the China sprint.",
+        "reason": "The context states that Lewis Hamilton drove for Ferrari in the 2025 season, and that in his first Ferrari season he won the China sprint.",
+        "attributed": 1
+       },
+       {
+        "statement": "In his first Ferrari season he had no Grand Prix podiums.",
+        "reason": "The context explicitly states that in his first Ferrari season he \"had no Grand Prix podiums\".",
+        "attributed": 1
+       }
+      ]
+     }
+    ]
+   },
+   "context_precision": {
+    "score": 1.0,
+    "details": [
+     {
+      "reason": "The context was directly useful in arriving at the answer. It states that in the 2025 season Lewis Hamilton drove for Ferrari alongside Charles Leclerc, and that in his first Ferrari season he won the China sprint but had no Grand Prix podiums, which the answer reproduces. The context also notes that he finished 6th in the Drivers' Championship with 156 points. This is relevant to the question about how his first Ferrari season went, although the answer does not mention it.",
+      "verdict": 1
+     }
+    ]
+   },
+   "faithfulness": {
+    "score": 1.0,
+    "details": [
+     {
+      "statements": [
+       "В первом сезоне за Ferrari Льюис Хэмилтон выиграл спринт в Китае.",
+       "В первом сезоне за Ferrari Льюис Хэмилтон не имел ни одного подиума в Гран-при.",
+       "Льюис Хэмилтон занял 6-е место по итогам чемпионата пилотов 2025 года.",
+       "Льюис Хэмилтон завершил чемпионат пилотов 2025 года со 156 очками."
+      ]
+     },
+     {
+      "statements": [
+       {
+        "statement": "В первом сезоне за Ferrari Льюис Хэмилтон выиграл спринт в Китае.",
+        "reason": "The context states: \"In his first Ferrari season he won the China sprint\".",
+        "verdict": 1
+       },
+       {
+        "statement": "В первом сезоне за Ferrari Льюис Хэмилтон не имел ни одного подиума в Гран-при.",
+        "reason": "The context states that in his first Ferrari season he \"had no Grand Prix podiums\".",
+        "verdict": 1
+       },
+       {
+        "statement": "Льюис Хэмилтон занял 6-е место по итогам чемпионата пилотов 2025 года.",
+        "reason": "The context states that Hamilton finished the 2025 Drivers' Championship in 6th place.",
+        "verdict": 1
+       },
+       {
+        "statement": "Льюис Хэмилтон завершил чемпионат пилотов 2025 года со 156 очками.",
+        "reason": "The context states that Hamilton finished the 2025 Drivers' Championship with 156 points.",
+        "verdict": 1
+       }
+      ]
+     }
+    ]
+   },
+   "judge": {
+    "reasoning": "Both key facts are present: Hamilton won the China sprint and had no Grand Prix podiums in his first Ferrari season. The optional fact (6th place, 156 points) is also included and matches. Nothing is wrong or contradictory.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "points-gain-2023-2024-verstappen-norris",
+  "answer": "Norris's total increased more. Norris went from \"Lando Norris finished the 2023 Drivers' Championship in 6th place with 205 points.\" [2023-driver-profile-lando-norris] to \"Lando Norris finished the 2024 Drivers' Championship in 2nd place with 374 points.\" [2024-driver-profile-lando-norris], a rise of 169 points. Verstappen went from \"Max Verstappen finished the 2023 Drivers' Championship in 1st place with 575 points.\" [2023-driver-profile-max-verstappen] to \"Max Verstappen finished the 2024 Drivers' Championship in 1st place with 437 points.\" [2024-driver-profile-max-verstappen], a fall of 138 points.",
+  "found": true,
+  "filter": "seasons=2023/2024, doc_type=driver_profile, drivers=Max Verstappen/Lando Norris",
+  "second_try": false,
+  "doc_ids": [
+   "2024-driver-profile-max-verstappen",
+   "2023-driver-profile-lando-norris",
+   "2023-driver-profile-max-verstappen",
+   "2024-driver-profile-lando-norris"
+  ],
+  "contexts": [
+   "<document id=\"2024-driver-profile-max-verstappen\">\nMax Verstappen driver profile for the 2024 Formula 1 season. Max Verstappen is a Dutch racing driver, born in 1997 in Hasselt, Belgium. He made his Formula 1 debut in 2015 with Toro Rosso. He became the youngest Grand Prix winner in history at the 2016 Spanish Grand Prix and won world titles in 2021, 2022, 2023 and 2024. In the 2024 season Max Verstappen drove for Red Bull Racing alongside Sergio Pérez. He won his fourth consecutive title with nine wins. Max Verstappen finished the 2024 Drivers' Championship in 1st place with 437 points. The 2024 season came 9 years after Max Verstappen's Formula 1 debut. Driving style: Max Verstappen is known for very late braking, exceptional car control on corner entry, and an aggressive but calculated approach to wheel-to-wheel racing; he is especially strong in changing or wet conditions.\n</document>",
+   "<document id=\"2023-driver-profile-lando-norris\">\nLando Norris driver profile for the 2023 Formula 1 season. Lando Norris is a British racing driver, born in 1999 in Bristol, England. He made his Formula 1 debut in 2019 with McLaren. He has driven his whole Formula 1 career for McLaren, took his first win at the 2024 Miami Grand Prix and became world champion in 2025. In the 2023 season Lando Norris drove for McLaren alongside Oscar Piastri. He scored seven second places after McLaren's mid-season upgrade. Lando Norris finished the 2023 Drivers' Championship in 6th place with 205 points. The 2023 season came 4 years after Lando Norris's Formula 1 debut. Driving style: Lando Norris is known for very fast in high-speed corners, smooth on the brakes, and strong over a single lap.\n</document>",
+   "<document id=\"2023-driver-profile-max-verstappen\">\nMax Verstappen driver profile for the 2023 Formula 1 season. Max Verstappen is a Dutch racing driver, born in 1997 in Hasselt, Belgium. He made his Formula 1 debut in 2015 with Toro Rosso. He became the youngest Grand Prix winner in history at the 2016 Spanish Grand Prix and won world titles in 2021, 2022, 2023 and 2024. In the 2023 season Max Verstappen drove for Red Bull Racing alongside Sergio Pérez. He dominated the season, winning a record 19 of 22 races. Max Verstappen finished the 2023 Drivers' Championship in 1st place with 575 points. The 2023 season came 8 years after Max Verstappen's Formula 1 debut. Driving style: Max Verstappen is known for very late braking, exceptional car control on corner entry, and an aggressive but calculated approach to wheel-to-wheel racing; he is especially strong in changing or wet conditions.\n</document>",
+   "<document id=\"2024-driver-profile-lando-norris\">\nLando Norris driver profile for the 2024 Formula 1 season. Lando Norris is a British racing driver, born in 1999 in Bristol, England. He made his Formula 1 debut in 2019 with McLaren. He has driven his whole Formula 1 career for McLaren, took his first win at the 2024 Miami Grand Prix and became world champion in 2025. In the 2024 season Lando Norris drove for McLaren alongside Oscar Piastri. He won his first race in Miami and finished runner-up in the championship. Lando Norris finished the 2024 Drivers' Championship in 2nd place with 374 points. The 2024 season came 5 years after Lando Norris's Formula 1 debut. Driving style: Lando Norris is known for very fast in high-speed corners, smooth on the brakes, and strong over a single lap.\n</document>"
+  ],
+  "needed_docs": {
+   "ok": true,
+   "places": {
+    "2023-driver-profile-max-verstappen": 3,
+    "2024-driver-profile-max-verstappen": 1,
+    "2023-driver-profile-lando-norris": 2,
+    "2024-driver-profile-lando-norris": 4
+   }
+  },
+  "scores": {
+   "context_recall": {
+    "score": 1.0,
+    "details": [
+     {
+      "classifications": [
+       {
+        "statement": "Norris's points total increased more from 2023 to 2024 than Verstappen's.",
+        "reason": "The context shows that Norris went from 205 points in 2023 to 374 points in 2024, an increase. Verstappen went from 575 points to 437 points, a decrease. It follows that Norris's total increased more.",
+        "attributed": 1
+       },
+       {
+        "statement": "Norris went from 205 to 374 points (+169).",
+        "reason": "The 2023 profile states that Norris finished with 205 points, and the 2024 profile states that he finished with 374 points. The difference, 374 - 205 = 169, is correct.",
+        "attributed": 1
+       },
+       {
+        "statement": "Verstappen went from 575 to 437 points (-138).",
+        "reason": "The 2023 profile states that Verstappen finished with 575 points, and the 2024 profile states that he finished with 437 points. The difference, 437 - 575 = -138, is correct.",
+        "attributed": 1
+       }
+      ]
+     }
+    ]
+   },
+   "context_precision": {
+    "score": 1.0,
+    "details": [
+     {
+      "reason": "The context was useful because it gives Verstappen's 2024 total of 437 points, which the answer uses to work out his change from 2023 to 2024. It is only partially sufficient: it does not give Verstappen's 2023 total (575) or Norris's totals for either season (205 and 374). Those figures, which the comparison also depends on, would have to come from other sources.",
+      "verdict": 1
+     },
+     {
+      "reason": "The context was useful because it states that Lando Norris finished the 2023 Drivers' Championship with 205 points, which is the baseline for the answer's calculation of his increase to 374 points (+169). It does not provide Norris's 2024 total or Verstappen's totals for either season, so it is not sufficient on its own to make the full comparison. It still supplies a necessary part of the answer.",
+      "verdict": 1
+     },
+     {
+      "reason": "The context was useful in arriving at the answer. It states that Max Verstappen finished the 2023 Drivers' Championship with 575 points, which is the starting figure the answer uses to calculate his change from 2023 to 2024 (575 to 437, or -138). The context does not give Verstappen's 2024 total or either of Norris's totals, so it cannot support the full comparison on its own. It still supplies one of the figures needed for it.",
+      "verdict": 1
+     },
+     {
+      "reason": "The context was useful because it states that Lando Norris finished the 2024 Drivers' Championship with 374 points, which is the 2024 total used in the answer to calculate his gain. It does not give Norris's 2023 total (205) or Verstappen's totals for either year (575 and 437), so it cannot support the full comparison on its own. It does, however, supply one of the key figures needed to reach the answer.",
+      "verdict": 1
+     }
+    ]
+   },
+   "faithfulness": {
+    "score": 1.0,
+    "details": [
+     {
+      "statements": [
+       "Norris's points total increased more than Verstappen's points total from 2023 to 2024.",
+       "Lando Norris finished the 2023 Drivers' Championship in 6th place with 205 points, according to the source \"2023-driver-profile-lando-norris\".",
+       "Lando Norris finished the 2024 Drivers' Championship in 2nd place with 374 points, according to the source \"2024-driver-profile-lando-norris\".",
+       "Lando Norris's points total rose by 169 points from 2023 to 2024.",
+       "Max Verstappen finished the 2023 Drivers' Championship in 1st place with 575 points, according to the source \"2023-driver-profile-max-verstappen\".",
+       "Max Verstappen finished the 2024 Drivers' Championship in 1st place with 437 points, according to the source \"2024-driver-profile-max-verstappen\".",
+       "Max Verstappen's points total fell by 138 points from 2023 to 2024."
+      ]
+     },
+     {
+      "statements": [
+       {
+        "statement": "Norris's points total increased more than Verstappen's points total from 2023 to 2024.",
+        "reason": "Norris went from 205 to 374 points (+169), while Verstappen went from 575 to 437 points (-138). Norris's total therefore changed upward by more than Verstappen's, which actually fell.",
+        "verdict": 1
+       },
+       {
+        "statement": "Lando Norris finished the 2023 Drivers' Championship in 6th place with 205 points, according to the source \"2023-driver-profile-lando-norris\".",
+        "reason": "The document \"2023-driver-profile-lando-norris\" states that Norris finished 6th with 205 points in 2023.",
+        "verdict": 1
+       },
+       {
+        "statement": "Lando Norris finished the 2024 Drivers' Championship in 2nd place with 374 points, according to the source \"2024-driver-profile-lando-norris\".",
+        "reason": "The document \"2024-driver-profile-lando-norris\" states that Norris finished 2nd with 374 points in 2024.",
+        "verdict": 1
+       },
+       {
+        "statement": "Lando Norris's points total rose by 169 points from 2023 to 2024.",
+        "reason": "Norris scored 205 points in 2023 and 374 in 2024, and 374 - 205 = 169.",
+        "verdict": 1
+       },
+       {
+        "statement": "Max Verstappen finished the 2023 Drivers' Championship in 1st place with 575 points, according to the source \"2023-driver-profile-max-verstappen\".",
+        "reason": "The document \"2023-driver-profile-max-verstappen\" states that Verstappen finished 1st with 575 points in 2023.",
+        "verdict": 1
+       },
+       {
+        "statement": "Max Verstappen finished the 2024 Drivers' Championship in 1st place with 437 points, according to the source \"2024-driver-profile-max-verstappen\".",
+        "reason": "The document \"2024-driver-profile-max-verstappen\" states that Verstappen finished 1st with 437 points in 2024.",
+        "verdict": 1
+       },
+       {
+        "statement": "Max Verstappen's points total fell by 138 points from 2023 to 2024.",
+        "reason": "Verstappen scored 575 points in 2023 and 437 in 2024, and 575 - 437 = 138.",
+        "verdict": 1
+       }
+      ]
+     }
+    ]
+   },
+   "judge": {
+    "reasoning": "All key facts are present: the app says Norris's total increased more, gives Norris 205 to 374 points (a rise of 169), and Verstappen 575 to 437 points (a fall of 138). The extra details about championship positions and the quotes and document ids do not contradict the facts.",
+    "score": 5
+   }
+  }
+ },
+ {
+  "id": "monza-2024-pole-time",
+  "answer": "The documents do not contain the pole position time for the 2024 Italian Grand Prix in Monza. They only cover the 2024 Monaco Grand Prix, the 2023 Miami Grand Prix and the 2025 Singapore Grand Prix.",
+  "found": false,
+  "filter": "seasons=2024, doc_type=qualifying",
+  "second_try": true,
+  "doc_ids": [
+   "2024-monaco-qualifying",
+   "2024-monaco-race-report",
+   "2024-monaco-performance-analysis",
+   "2024-monaco-pit-stops",
+   "2024-monaco-weather",
+   "monaco-turn-14",
+   "monaco-turn-16",
+   "2023-miami-qualifying",
+   "monaco-turn-01",
+   "monaco-turn-13",
+   "2025-singapore-qualifying",
+   "monaco-turn-09",
+   "monaco-turn-10",
+   "monaco-turn-15",
+   "monaco-turn-07",
+   "monaco-turn-19",
+   "monaco-turn-02",
+   "monaco-turn-08",
+   "monaco-turn-03",
+   "monaco-turn-18",
+   "2024-monaco-tyre-strategy-max-verstappen",
+   "monaco-turn-12",
+   "2023-miami-pit-stops",
+   "2024-monaco-tyre-strategy-valtteri-bottas",
+   "monaco-turn-04",
+   "2025-singapore-pit-stops",
+   "monaco-turn-05",
+   "monaco-turn-11",
+   "circuit-monaco",
+   "monaco-turn-17",
+   "2024-monaco-standings",
+   "2024-monaco-tyre-strategy-kevin-magnussen",
+   "monaco-turn-06",
+   "2024-monaco-tyre-strategy-fernando-alonso",
+   "2024-monaco-tyre-strategy-pierre-gasly",
+   "2024-monaco-tyre-strategy-daniel-ricciardo",
+   "2024-monaco-tyre-strategy-lewis-hamilton",
+   "2024-monaco-tyre-strategy-lance-stroll",
+   "2024-monaco-tyre-strategy-charles-leclerc",
+   "2024-monaco-tyre-strategy-carlos-sainz"
+  ],
+  "contexts": [
+   "<document id=\"2024-monaco-qualifying\">\nQualifying for the 2024 Monaco Grand Prix. Pole position time: 1:10.270. Charles Leclerc took pole position for his home race with a lap of 1:10.270, 0.154 seconds ahead of Oscar Piastri and 0.248 ahead of Carlos Sainz. Max Verstappen only qualified sixth after brushing the wall at the Swimming Pool on his final lap. Both Haas drivers were disqualified from qualifying because their rear-wing DRS flaps did not meet the regulations, so they started from the back. Sergio Pérez was eliminated in Q1 and started 18th. Starting grid: 1. Charles Leclerc (Ferrari); 2. Oscar Piastri (McLaren); 3. Carlos Sainz (Ferrari); 4. Lando Norris (McLaren); 5. George Russell (Mercedes); 6. Max Verstappen (Red Bull Racing); 7. Lewis Hamilton (Mercedes); 8. Yuki Tsunoda (RB); 9. Alexander Albon (Williams); 10. Pierre Gasly (Alpine); 11. Esteban Ocon (Alpine); 12. Daniel Ricciardo (RB); 13. Fernando Alonso (Aston Martin); 14. Lance Stroll (Aston Martin); 15. Valtteri Bottas (Kick Sauber); 16. Logan Sargeant (Williams); 17. Zhou Guanyu (Kick Sauber); 18. Sergio Pérez (Red Bull Racing); 19. Nico Hülkenberg (Haas); 20. Kevin Magnussen (Haas).\n</document>",
+   "<document id=\"2024-monaco-race-report\">\nRace report: 2024 Monaco Grand Prix, round 8 of the 2024 season, held on 26 May 2024 at the Circuit de Monaco over 78 laps. Charles Leclerc won the 2024 Monaco Grand Prix from pole position, his first win at his home race and Ferrari's first Monaco win since 2017. Oscar Piastri finished second for McLaren and Carlos Sainz third, with Lando Norris fourth, George Russell fifth and Max Verstappen sixth. A big crash on the opening lap involving Sergio Pérez, Kevin Magnussen and Nico Hülkenberg brought out a red flag. Because teams were allowed to change tyres under the red flag, almost the whole field fitted Hard tyres and ran to the end without stopping. The top ten finished in the same order as they started, and the drivers managed their pace for most of the race. Despite finishing sixth, Max Verstappen kept the championship lead, and Red Bull Racing stayed ahead of Ferrari in the constructors' standings.\n</document>",
+   "<document id=\"2024-monaco-performance-analysis\">\nPerformance analysis of the 2024 Monaco Grand Prix: where drivers gained and lost time. At the 2024 Monaco Grand Prix, the fast Swimming Pool chicane (Turns 13 and 14) was the corner complex with the largest time differences between drivers in qualifying: confident drivers carried around 10 km/h more speed through it. In the race, the slow Grand Hotel Hairpin (Turn 6) and La Rascasse (Turn 18) cost the most time for cars lacking low-speed mechanical grip, such as the Red Bull RB20. Ferrari's SF-24 was strongest in the slow corners of sector 2, which helped Charles Leclerc to pole. Because drivers were managing their Hard tyres and pace from the restart, lap times in the race were often several seconds slower than the cars' potential.\n</document>",
+   "<document id=\"2024-monaco-pit-stops\">\nPit stops at the 2024 Monaco Grand Prix. The race was red-flagged on lap 1, and these drivers changed tyres in the pit lane during the stoppage, which did not count as timed pit stops: Charles Leclerc (Medium to Hard), Oscar Piastri (Medium to Hard), Carlos Sainz (Medium to Hard), Lando Norris (Medium to Hard), George Russell (Medium to Hard), Max Verstappen (Medium to Hard), Lewis Hamilton (Medium to Hard), Yuki Tsunoda (Medium to Hard), Alexander Albon (Medium to Hard), Pierre Gasly (Medium to Hard), Fernando Alonso (Hard to Medium), Daniel Ricciardo (Hard to Medium), Valtteri Bottas (Hard to Medium), Lance Stroll (Hard to Medium), Logan Sargeant (Hard to Medium), Zhou Guanyu (Hard to Medium). Timed pit stops during the race (4 in total): Lance Stroll (Aston Martin) lap 48, Medium to Hard, 3.0 s stationary; Lewis Hamilton (Mercedes) lap 50, Hard to Hard, 2.4 s stationary; Max Verstappen (Red Bull Racing) lap 52, Hard to Hard, 3.2 s stationary; Valtteri Bottas (Kick Sauber) lap 55, Medium to Hard, 2.7 s stationary.\n</document>",
+   "<document id=\"2024-monaco-weather\">\nWeather at the 2024 Monaco Grand Prix (26 May 2024). The 2024 Monaco Grand Prix took place in dry, partly cloudy conditions. During the race the air temperature was about 21 °C and the track temperature around 40 °C. Light rain had been forecast for the race but did not arrive. The mild temperatures and the very low tyre degradation of the Monaco street circuit meant drivers could run the Hard tyre for almost the entire race distance. The weather was stable across the weekend, with all sessions running in the dry. Wind was light throughout Sunday and had no noticeable effect on the cars.\n</document>",
+   "<document id=\"monaco-turn-14\">\nTurn 14 (Swimming Pool entry, second part) at the Circuit de Monaco, Monaco Grand Prix. It is a fast right-hand corner with an apex speed of about 190 km/h, taken in gear 5. It follows directly after Turn 13. Together with Turn 13 it forms a fast chicane where qualifying lap time is won or lost. It is corner 14 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-16\">\nTurn 16 (Swimming Pool exit, second part) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 110 km/h, taken in gear 3. It follows directly after Turn 15. A clean exit leads onto the short run towards La Rascasse. It is corner 16 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2023-miami-qualifying\">\nQualifying for the 2023 Miami Grand Prix. Pole position time: 1:26.841. Sergio Pérez took pole position for Red Bull Racing with a lap of 1:26.841, two tenths ahead of Fernando Alonso. Q3 ended early when Charles Leclerc crashed at Turn 7, bringing out a red flag. Max Verstappen had aborted his first Q3 lap after a mistake and could not improve, so he started ninth. Kevin Magnussen qualified a strong fourth for Haas. Lewis Hamilton was eliminated in Q2 in 13th, and both McLarens were knocked out in Q1. Starting grid: 1. Sergio Pérez (Red Bull Racing); 2. Fernando Alonso (Aston Martin); 3. Carlos Sainz (Ferrari); 4. Kevin Magnussen (Haas); 5. Pierre Gasly (Alpine); 6. George Russell (Mercedes); 7. Charles Leclerc (Ferrari); 8. Esteban Ocon (Alpine); 9. Max Verstappen (Red Bull Racing); 10. Valtteri Bottas (Alfa Romeo); 11. Alexander Albon (Williams); 12. Zhou Guanyu (Alfa Romeo); 13. Lewis Hamilton (Mercedes); 14. Nico Hülkenberg (Haas); 15. Yuki Tsunoda (AlphaTauri); 16. Logan Sargeant (Williams); 17. Lando Norris (McLaren); 18. Lance Stroll (Aston Martin); 19. Oscar Piastri (McLaren); 20. Nyck de Vries (AlphaTauri).\n</document>",
+   "<document id=\"monaco-turn-01\">\nTurn 1 (Sainte Dévote) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 100 km/h, taken in gear 2. Drivers brake from about 290 km/h. It is the first corner and a classic place for lap-one contact; the exit leads uphill to Beau Rivage. It is corner 1 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-13\">\nTurn 13 (Swimming Pool entry (Louis Chiron)) at the Circuit de Monaco, Monaco Grand Prix. It is a fast left-hand corner with an apex speed of about 220 km/h, taken in gear 6. Drivers make a small lift. It is the fastest corner of the lap; confidence and high-speed downforce gain a lot of time here. It is corner 13 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2025-singapore-qualifying\">\nQualifying for the 2025 Singapore Grand Prix. Pole position time: 1:29.158. George Russell took pole position for Mercedes with a lap of 1:29.158, 0.182 seconds ahead of Max Verstappen. Oscar Piastri was third and rookie Andrea Kimi Antonelli fourth, with Lando Norris only fifth after mistakes at Turn 14 on his final run. Both Ferraris locked out the fourth row behind them in sixth and seventh. Several drivers were caught out by the evening track evolution, and Pierre Gasly and Alexander Albon were eliminated in Q1. Starting grid: 1. George Russell (Mercedes); 2. Max Verstappen (Red Bull Racing); 3. Oscar Piastri (McLaren); 4. Andrea Kimi Antonelli (Mercedes); 5. Lando Norris (McLaren); 6. Lewis Hamilton (Ferrari); 7. Charles Leclerc (Ferrari); 8. Isack Hadjar (Racing Bulls); 9. Oliver Bearman (Haas); 10. Fernando Alonso (Aston Martin); 11. Carlos Sainz (Williams); 12. Nico Hülkenberg (Kick Sauber); 13. Liam Lawson (Racing Bulls); 14. Gabriel Bortoleto (Kick Sauber); 15. Yuki Tsunoda (Red Bull Racing); 16. Franco Colapinto (Alpine); 17. Esteban Ocon (Haas); 18. Lance Stroll (Aston Martin); 19. Alexander Albon (Williams); 20. Pierre Gasly (Alpine).\n</document>",
+   "<document id=\"monaco-turn-09\">\nTurn 9 (Tunnel) at the Circuit de Monaco, Monaco Grand Prix. It is a fast right-hand corner with an apex speed of about 260 km/h, taken in gear 7. It is taken flat out. It is a long right-hand curve in the tunnel where light conditions change suddenly. It is corner 9 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-10\">\nTurn 10 (Nouvelle Chicane) at the Circuit de Monaco, Monaco Grand Prix. It is a slow left-hand corner with an apex speed of about 90 km/h, taken in gear 2. Drivers brake from about 290 km/h coming out of the tunnel. It is the most realistic overtaking spot in Monaco and a common place for lock-ups. It is corner 10 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-15\">\nTurn 15 (Swimming Pool exit) at the Circuit de Monaco, Monaco Grand Prix. It is a slow left-hand corner with an apex speed of about 100 km/h, taken in gear 3. Drivers brake sharply. It is the slower second chicane by the swimming pool; kerb use is critical. It is corner 15 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-07\">\nTurn 7 (Mirabeau Bas) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 80 km/h, taken in gear 2. It is a short braking zone downhill. It is a tight right-hander leading to Portier. It is corner 7 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-19\">\nTurn 19 (Anthony Noghès) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 70 km/h, taken in gear 2. It is a short braking zone after Rascasse. It is the final corner; a clean exit matters for the start-finish straight and the DRS zone. It is corner 19 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-02\">\nTurn 2 (Beau Rivage) at the Circuit de Monaco, Monaco Grand Prix. It is a fast left-hand corner with an apex speed of about 230 km/h, taken in gear 7. It is a flat-out uphill kink. It is the fastest part of the first sector and narrow, with barriers on both sides. It is corner 2 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-08\">\nTurn 8 (Portier) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 85 km/h, taken in gear 2. It is a short braking zone. Exit speed here is critical because it leads into the tunnel and the fastest part of the lap. It is corner 8 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-03\">\nTurn 3 (Massenet) at the Circuit de Monaco, Monaco Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 130 km/h, taken in gear 3. Drivers brake lightly at the top of the hill. It is a long, blind left-hander leading directly into Casino Square. It is corner 3 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-18\">\nTurn 18 (La Rascasse) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 60 km/h, taken in gear 1. Drivers brake hard into a tight right-hander. It is a very slow corner around the restaurant of the same name; the pit entry is on the inside. It is corner 18 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-max-verstappen\">\nTyre strategy of Max Verstappen (Red Bull Racing) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Max Verstappen started from 6th on the Medium compound and finished 6th. Tyre compounds used by Max Verstappen: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 52 (51 laps); Hard tyres from lap 53 to lap 78 (26 laps). Unable to overtake, Red Bull Racing gave him a late free stop for fresh Hards without losing position.\n</document>",
+   "<document id=\"monaco-turn-12\">\nTurn 12 (Tabac) at the Circuit de Monaco, Monaco Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 170 km/h, taken in gear 4. Drivers brake briefly along the harbour. It is a fast, committed corner with the barrier very close on exit. It is corner 12 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2023-miami-pit-stops\">\nPit stops at the 2023 Miami Grand Prix. Timed pit stops during the race (20 in total): Logan Sargeant (Williams) lap 15, Medium to Hard, 2.7 s stationary; Nico Hülkenberg (Haas) lap 16, Medium to Hard, 2.8 s stationary; Valtteri Bottas (Alfa Romeo) lap 17, Medium to Hard, 3.1 s stationary; Kevin Magnussen (Haas) lap 18, Medium to Hard, 2.9 s stationary; Zhou Guanyu (Alfa Romeo) lap 18, Medium to Hard, 2.2 s stationary; Alexander Albon (Williams) lap 19, Medium to Hard, 2.8 s stationary; Pierre Gasly (Alpine) lap 19, Medium to Hard, 2.9 s stationary; Sergio Pérez (Red Bull Racing) lap 20, Medium to Hard, 2.5 s stationary; Esteban Ocon (Alpine) lap 21, Medium to Hard, 2.8 s stationary; Carlos Sainz (Ferrari) lap 22, Medium to Hard, 3.5 s stationary; George Russell (Mercedes) lap 22, Medium to Hard, 2.1 s stationary; Fernando Alonso (Aston Martin) lap 24, Medium to Hard, 3.3 s stationary; Charles Leclerc (Ferrari) lap 26, Medium to Hard, 2.2 s stationary; Nyck de Vries (AlphaTauri) lap 28, Hard to Medium, 2.6 s stationary; Yuki Tsunoda (AlphaTauri) lap 29, Hard to Medium, 2.3 s stationary; Lewis Hamilton (Mercedes) lap 31, Hard to Medium, 2.9 s stationary; Oscar Piastri (McLaren) lap 33, Hard to Medium, 3.2 s stationary; Lance Stroll (Aston Martin) lap 34, Hard to Medium, 2.7 s stationary; Lando Norris (McLaren) lap 35, Hard to Medium, 2.5 s stationary; Max Verstappen (Red Bull Racing) lap 45, Hard to Medium, 2.1 s stationary.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-valtteri-bottas\">\nTyre strategy of Valtteri Bottas (Kick Sauber) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Valtteri Bottas started from 15th on the Hard compound and finished 13th. Tyre compounds used by Valtteri Bottas: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 55 (54 laps); Hard tyres from lap 56 to lap 78 (23 laps).\n</document>",
+   "<document id=\"monaco-turn-04\">\nTurn 4 (Casino) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 110 km/h, taken in gear 3. It follows directly after Massenet. The bumpy, cambered surface makes the car twitchy; drivers often brush the barrier on exit. It is corner 4 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2025-singapore-pit-stops\">\nPit stops at the 2025 Singapore Grand Prix. Timed pit stops during the race (20 in total): Max Verstappen (Red Bull Racing) lap 18, Soft to Hard, 2.8 s stationary; Nico Hülkenberg (Kick Sauber) lap 20, Medium to Hard, 2.2 s stationary; Liam Lawson (Racing Bulls) lap 24, Medium to Hard, 2.5 s stationary; Isack Hadjar (Racing Bulls) lap 25, Medium to Hard, 2.9 s stationary; Lando Norris (McLaren) lap 28, Medium to Hard, 2.8 s stationary; Oliver Bearman (Haas) lap 28, Medium to Hard, 3.3 s stationary; Fernando Alonso (Aston Martin) lap 29, Medium to Hard, 3.0 s stationary; Franco Colapinto (Alpine) lap 30, Hard to Medium, 2.3 s stationary; Oscar Piastri (McLaren) lap 30, Medium to Hard, 3.4 s stationary; Charles Leclerc (Ferrari) lap 31, Medium to Hard, 2.2 s stationary; Andrea Kimi Antonelli (Mercedes) lap 33, Medium to Hard, 3.2 s stationary; Lewis Hamilton (Ferrari) lap 33, Medium to Hard, 2.4 s stationary; George Russell (Mercedes) lap 34, Medium to Hard, 3.2 s stationary; Esteban Ocon (Haas) lap 35, Hard to Medium, 2.3 s stationary; Carlos Sainz (Williams) lap 36, Hard to Medium, 2.4 s stationary; Pierre Gasly (Alpine) lap 37, Hard to Soft, 2.3 s stationary; Yuki Tsunoda (Red Bull Racing) lap 38, Hard to Medium, 3.0 s stationary; Gabriel Bortoleto (Kick Sauber) lap 39, Hard to Medium, 3.0 s stationary; Lance Stroll (Aston Martin) lap 40, Hard to Medium, 3.2 s stationary; Alexander Albon (Williams) lap 41, Hard to Medium, 3.4 s stationary.\n</document>",
+   "<document id=\"monaco-turn-05\">\nTurn 5 (Mirabeau Haute) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 70 km/h, taken in gear 2. Drivers brake hard downhill. It is a downhill braking zone where lock-ups are common. It is corner 5 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-11\">\nTurn 11 (Nouvelle Chicane exit) at the Circuit de Monaco, Monaco Grand Prix. It is a slow right-hand corner with an apex speed of about 100 km/h, taken in gear 2. It is the second part of the chicane. Cutting the chicane is penalised; the exit leads past the harbour to Tabac. It is corner 11 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"circuit-monaco\">\nCircuit de Monaco, home of the Monaco Grand Prix (Monaco). Lap length: 3.337 km. Race distance: 78 laps. Corners: 19. DRS zones: 1. The Circuit de Monaco runs through the streets of Monte Carlo and La Condamine and is the shortest and slowest circuit on the calendar. It includes famous corners such as Sainte Dévote, Casino, the Grand Hotel Hairpin (the slowest corner in Formula 1, about 50 km/h), the tunnel, the Nouvelle Chicane, Tabac, the Swimming Pool complex and La Rascasse. Barriers line the whole track, so there is no margin for error, and overtaking is almost impossible: qualifying position usually decides the race. The single DRS zone on the start-finish straight is rarely effective. Teams run maximum downforce, and tyre degradation is very low, so most races are one-stop races and strategy revolves around safety cars and red flags. Layout history: The layout has not changed in this period. The 2020 race was cancelled because of the COVID-19 pandemic. From 2025 a rule required at least two pit stops in the Monaco race. This description applies to the layout used from 2021 to 2026.\n</document>",
+   "<document id=\"monaco-turn-17\">\nTurn 17 (Rascasse approach) at the Circuit de Monaco, Monaco Grand Prix. It is a medium-speed left-hand corner with an apex speed of about 150 km/h, taken in gear 4. It is a gentle left-hand kink. It sets the car up for the tight La Rascasse right-hander. It is corner 17 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2024-monaco-standings\">\nChampionship standings after the 2024 Monaco Grand Prix (round 8 of 2024). Constructors' Championship (team standings) after round 8: 1. Red Bull Racing 276 points; 2. Ferrari 252 points; 3. McLaren 184 points; 4. Mercedes 96 points; 5. Aston Martin 44 points; 6. RB 24 points; 7. Haas 7 points; 8. Alpine 2 points; 9. Williams 2 points; 10. Kick Sauber 0 points. Red Bull Racing was leading the Constructors' Championship after the 2024 Monaco Grand Prix, 24 points ahead of Ferrari. Drivers' Championship top ten after round 8: 1. Max Verstappen (Red Bull Racing) 169 points; 2. Charles Leclerc (Ferrari) 138 points; 3. Lando Norris (McLaren) 113 points; 4. Carlos Sainz (Ferrari) 108 points; 5. Sergio Pérez (Red Bull Racing) 107 points; 6. Oscar Piastri (McLaren) 71 points; 7. George Russell (Mercedes) 54 points; 8. Lewis Hamilton (Mercedes) 42 points; 9. Fernando Alonso (Aston Martin) 33 points; 10. Yuki Tsunoda (RB) 19 points. Max Verstappen was leading the Drivers' Championship.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-kevin-magnussen\">\nTyre strategy of Kevin Magnussen (Haas) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Kevin Magnussen started from 20th on the Hard compound and retired on lap 1. Tyre compounds used by Kevin Magnussen: Hard. Stints: Hard tyres from lap 1 to lap 1 (1 laps).\n</document>",
+   "<document id=\"monaco-turn-06\">\nTurn 6 (Grand Hotel Hairpin) at the Circuit de Monaco, Monaco Grand Prix. It is a slow left-hand corner with an apex speed of about 50 km/h, taken in gear 1. It is the slowest corner in Formula 1. Drivers use full steering lock; cars with a short wheelbase and good mechanical grip gain time here. It is corner 6 of 19 on the Monaco lap. This corner description applies to the Monaco layout used from 2021 to 2026.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-fernando-alonso\">\nTyre strategy of Fernando Alonso (Aston Martin) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Fernando Alonso started from 13th on the Hard compound and finished 11th. Tyre compounds used by Fernando Alonso: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-pierre-gasly\">\nTyre strategy of Pierre Gasly (Alpine) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Pierre Gasly started from 10th on the Medium compound and finished 10th. Tyre compounds used by Pierre Gasly: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-daniel-ricciardo\">\nTyre strategy of Daniel Ricciardo (RB) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Daniel Ricciardo started from 12th on the Hard compound and finished 12th. Tyre compounds used by Daniel Ricciardo: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 78 (77 laps).\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-lewis-hamilton\">\nTyre strategy of Lewis Hamilton (Mercedes) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Lewis Hamilton started from 7th on the Medium compound and finished 7th. Tyre compounds used by Lewis Hamilton: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 50 (49 laps); Hard tyres from lap 51 to lap 78 (28 laps). His late stop for fresh Hards gave him the fastest lap of the race.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-lance-stroll\">\nTyre strategy of Lance Stroll (Aston Martin) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Lance Stroll started from 14th on the Hard compound and finished 14th. Tyre compounds used by Lance Stroll: Hard, Medium. Stints: Hard tyres from lap 1 to lap 1 (1 laps); Medium tyres from lap 2 to lap 48 (47 laps); Hard tyres from lap 49 to lap 78 (30 laps). He made an unplanned stop after a puncture from contact with the wall.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-charles-leclerc\">\nTyre strategy of Charles Leclerc (Ferrari) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Charles Leclerc started from 1st on the Medium compound and finished 1st. Tyre compounds used by Charles Leclerc: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps). The lap-one red flag allowed every driver to change tyres for free, so Leclerc switched from Mediums to Hards and managed them for 77 laps to the finish.\n</document>",
+   "<document id=\"2024-monaco-tyre-strategy-carlos-sainz\">\nTyre strategy of Carlos Sainz (Ferrari) at the 2024 Monaco Grand Prix. Pirelli brought the C3 (Hard), C4 (Medium) and C5 (Soft) compounds, the softest of the range. Carlos Sainz started from 3rd on the Medium compound and finished 3rd. Tyre compounds used by Carlos Sainz: Medium, Hard. Stints: Medium tyres from lap 1 to lap 1 (1 laps); Hard tyres from lap 2 to lap 78 (77 laps).\n</document>"
+  ],
+  "needed_docs": null,
+  "scores": {
+   "context_recall": {
+    "score": "n/a"
+   },
+   "context_precision": {
+    "score": "n/a"
+   },
+   "faithfulness": {
+    "score": "n/a"
+   },
+   "judge": {
+    "reasoning": "The app says the documents do not contain the pole position time for the 2024 Italian Grand Prix and gives no time, so both key facts are met. The extra note about which races are covered does not contradict anything. The question is not answerable, so an honest \"not found\" earns full marks.",
+    "score": 5
+   }
+  }
+ }
+]

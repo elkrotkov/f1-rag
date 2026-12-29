@@ -57,6 +57,11 @@ ANSWER_SCHEMA = {
 # Metadata fields we can filter on. "seasons" is a list on every document, circuits included.
 FILTER_FIELDS = ["seasons", "grand_prix", "doc_type", "drivers", "teams"]
 
+# Document types that tell parts of the same story, so we always search them together. For example,
+# the incidents document says why a driver lost a place, the race report says where he finished.
+# To add another group, add a set.
+DOC_TYPES_TOGETHER = [{"race_report", "incidents"}]
+
 FILTER_PROMPT = """You turn a question about Formula 1 into search filters. Do not answer the question.
 
 Rules:
@@ -99,6 +104,15 @@ def as_list(value):
     return value if isinstance(value, list) else [value]
 
 
+def add_related_doc_types(filters):
+    """If the filter has one doc_type of a group in DOC_TYPES_TOGETHER, add the rest of the group."""
+    doc_types = list(filters["doc_type"])
+    for group in DOC_TYPES_TOGETHER:
+        if group & set(doc_types):
+            doc_types += sorted(group - set(doc_types))
+    return {**filters, "doc_type": doc_types}
+
+
 def extract_filters(question):
     """Ask the LLM which metadata values the question is about. Returns None if that fails."""
     # The allowed values are the ones that really occur in the documents.
@@ -127,7 +141,9 @@ def extract_filters(question):
         filters = json.loads("".join(b.text for b in response.content if b.type == "text"))
         # Check the result ourselves too: every field is there and every value is allowed.
         valid = all(v in allowed[field] for field in FILTER_FIELDS for v in filters[field])
-        return {field: filters[field] for field in FILTER_FIELDS} if valid else None
+        if not valid:
+            return None
+        return add_related_doc_types({field: filters[field] for field in FILTER_FIELDS})
     except anthropic.APIError as e:
         if isinstance(e, anthropic.AuthenticationError) or is_no_credit(e):
             raise  # the answer would fail too, so main() explains the problem
@@ -221,6 +237,40 @@ def cited_docs(answer, docs):
     return [d for d in docs if d["id"] in answer]
 
 
+def answer_question(question):
+    """Run the whole pipeline for one question. Returns the answer and how it was found."""
+    filters = extract_filters(question)
+    docs, fell_back = retrieve(question, filters)
+    found, answer = generate_answer(question, docs)
+    found_first = found
+
+    # The right document may be hidden by a wrong filter or missing from the candidates.
+    # If the answer was not found, rerank all documents once, without the filter, and let the
+    # LLM read more of them, if any of them are new to it.
+    widened = False
+    if not found:
+        all_docs, _ = retrieve(question, candidates=WIDE_CANDIDATES, top_k=WIDE_TOP_K)
+        if {d["id"] for d in all_docs} - {d["id"] for d in docs}:
+            docs, widened = all_docs, True
+            found, answer = generate_answer(question, docs)
+
+    # Every answer needs a source. If there is none, ask once more.
+    asked_again = found and not cited_docs(answer, docs)
+    if asked_again:
+        found, answer = generate_answer(question, docs)
+
+    return {
+        "answer": answer,
+        "found": found,
+        "found_first": found_first,  # what the LLM said on the first try
+        "filters": filters,
+        "docs": docs,  # the documents the LLM read for this answer
+        "fell_back": fell_back,
+        "widened": widened,
+        "asked_again": asked_again,
+    }
+
+
 def main():
     if len(sys.argv) != 2 or not sys.argv[1].strip():
         sys.exit('Usage: python ask.py "my question"')
@@ -231,24 +281,7 @@ def main():
         sys.exit("ANTHROPIC_API_KEY is missing. Add it to the .env file next to ask.py.")
 
     try:
-        filters = extract_filters(question)
-        docs, fell_back = retrieve(question, filters)
-        found, answer = generate_answer(question, docs)
-
-        # The right document may be hidden by a wrong filter or missing from the candidates.
-        # If the answer was not found, rerank all documents once, without the filter, and let the
-        # LLM read more of them, if any of them are new to it.
-        widened = False
-        if not found:
-            all_docs, _ = retrieve(question, candidates=WIDE_CANDIDATES, top_k=WIDE_TOP_K)
-            if {d["id"] for d in all_docs} - {d["id"] for d in docs}:
-                docs, widened = all_docs, True
-                found, answer = generate_answer(question, docs)
-
-        # Every answer needs a source. If there is none, ask once more.
-        asked_again = found and not cited_docs(answer, docs)
-        if asked_again:
-            found, answer = generate_answer(question, docs)
+        result = answer_question(question)
     except anthropic.AuthenticationError:
         sys.exit("The API key was rejected. Check ANTHROPIC_API_KEY in .env.")
     except anthropic.APIStatusError as e:
@@ -258,6 +291,7 @@ def main():
     except anthropic.APIConnectionError:
         sys.exit("Could not reach the Claude API. Check your internet connection.")
 
+    answer, docs = result["answer"], result["docs"]
     print(f"\n{answer}")
 
     cited = cited_docs(answer, docs)
@@ -265,15 +299,15 @@ def main():
         print("\nSources:")
         for d in cited:
             print(f"- {d['id']}: {DOC_URL.format(line=d['line'])}")
-    elif found:
+    elif result["found"]:
         print("\nNote: this answer names no source, so check it before you rely on it.")
 
-    print(f"\nFilter: {describe(filters)}")
-    if fell_back:
+    print(f"\nFilter: {describe(result['filters'])}")
+    if result["fell_back"]:
         print("No document fits this filter, so I searched all documents.")
-    if widened:
+    if result["widened"]:
         print("The first search did not find the answer, so I reranked all documents without the filter.")
-    if asked_again:
+    if result["asked_again"]:
         print("The first answer named no source, so I asked for it again.")
     print(f"\nThe LLM read {len(docs)} documents. The best {len(docs[:TOP_K])} after reranking, with scores:")
     for d in docs[:TOP_K]:

@@ -1,0 +1,2 @@
+# Extra packages for evals/. Install them on top of requirements.txt.
+ragas==0.4.4
