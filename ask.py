@@ -271,17 +271,14 @@ def answer_question(question):
     }
 
 
-def main():
-    if len(sys.argv) != 2 or not sys.argv[1].strip():
-        sys.exit('Usage: python ask.py "my question"')
-    question = sys.argv[1]
-
+def answer_or_exit(question):
+    """answer_question() with the API key loaded. Known problems stop with a short message."""
     load_dotenv(ROOT / ".env", override=True)  # puts ANTHROPIC_API_KEY into the environment
     if not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("ANTHROPIC_API_KEY is missing. Add it to the .env file next to ask.py.")
 
     try:
-        result = answer_question(question)
+        return answer_question(question)
     except anthropic.AuthenticationError:
         sys.exit("The API key was rejected. Check ANTHROPIC_API_KEY in .env.")
     except anthropic.APIStatusError as e:
@@ -290,6 +287,12 @@ def main():
         sys.exit(f"The Claude API returned an error ({e.status_code}). Try again later.")
     except anthropic.APIConnectionError:
         sys.exit("Could not reach the Claude API. Check your internet connection.")
+
+
+def main():
+    if len(sys.argv) != 2 or not sys.argv[1].strip():
+        sys.exit('Usage: python ask.py "my question"')
+    result = answer_or_exit(sys.argv[1])
 
     answer, docs = result["answer"], result["docs"]
     print(f"\n{answer}")
