@@ -432,6 +432,26 @@ python a2a_client.py "Who won in Monaco in 2024?"
 > ⚠️ **Don't open this server to the internet.** It has no login, and every question spends your API
 > credit. It listens only on `127.0.0.1`, so only programs on your own computer can reach it.
 
+### Test the app with a skill
+
+[`test-f1-app`](.claude/skills/test-f1-app/SKILL.md) is an Agent Skill: a file with instructions that
+Claude Code reads when it needs them. It runs up to 4 questions through the agents, compares the answers
+with facts that were checked before, and reports pass or fail. It doesn't change any files.
+
+Open a new Claude Code session in the project's main folder and type:
+
+```
+/test-f1-app
+```
+
+You can also add your own question after the name. All 4 questions cost about $0.01 or less.
+
+| What was tested | Result |
+|---|---|
+| The skill's 4 questions, run by hand with the command from the file | ✅ 4 of 4 as expected |
+| A wrong expected fact (Norris as the Monaco 2024 winner) | ✅ reported as a fail |
+| A question about the code | ✅ the skill was not used |
+
 ### How this covers Homework 5
 
 | Point | Where |
@@ -444,6 +464,7 @@ python a2a_client.py "Who won in Monaco in 2024?"
 | No good answer: say so and ask the user to rephrase | the end of `validation()` |
 | LangGraph | `build_graph()` in `agents.py` |
 | A2A | `a2a_server.py` and `a2a_client.py` |
+| Agent Skill | `.claude/skills/test-f1-app/SKILL.md` |
 
 ### Tests and known limits
 
@@ -644,7 +665,9 @@ f1-rag/
 ├── a2a_client.py              # a small example of such another agent
 ├── .mcp.json                  # tells Claude Code how to start the server
 ├── .claude/
-│   └── settings.json          # blocks Claude Code's web tools in this project
+│   ├── settings.json          # blocks Claude Code's web tools in this project
+│   └── skills/test-f1-app/
+│       └── SKILL.md           # a skill for Claude Code that tests the app
 ├── requirements.txt           # Python dependencies
 ├── requirements-evals.txt     # extra packages for evals/
 ├── scripts/
