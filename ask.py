@@ -6,6 +6,7 @@ Run:  .venv/bin/python ask.py "my question"
 import json
 import os
 import sys
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
@@ -91,6 +92,34 @@ Standings exist only after three races: Miami 2023, Monaco 2024 and Singapore 20
 results. The final result of a season is in driver_profile for drivers and in team_profile for teams."""
 
 
+class AskError(Exception):
+    """A problem we can explain in one short message. Whoever called us decides what to do with it."""
+
+
+def load_key():
+    """Put ANTHROPIC_API_KEY from the .env file into the environment."""
+    load_dotenv(ROOT / ".env", override=True)
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise AskError("ANTHROPIC_API_KEY is missing. Add it to the .env file next to ask.py.")
+
+
+@contextmanager
+def clear_api_errors():
+    """Turn errors of the Claude API into an AskError. Use it as: with clear_api_errors(): ..."""
+    try:
+        yield  # the code inside the "with" block runs here
+    except anthropic.AuthenticationError as e:
+        raise AskError("The API key was rejected. Check ANTHROPIC_API_KEY in .env.") from e
+    except anthropic.APIStatusError as e:
+        if is_no_credit(e):
+            raise AskError(
+                "The Anthropic account has no credit. Add some in the Claude Console, under Billing."
+            ) from e
+        raise AskError(f"The Claude API returned an error ({e.status_code}). Try again later.") from e
+    except anthropic.APIConnectionError as e:
+        raise AskError("Could not reach the Claude API. Check your internet connection.") from e
+
+
 def load_docs():
     """Read the documents, in the same order as the vectors in the FAISS index."""
     with (INDEX_DIR / "docs.jsonl").open(encoding="utf-8") as f:
@@ -146,7 +175,7 @@ def extract_filters(question):
         return add_related_doc_types({field: filters[field] for field in FILTER_FIELDS})
     except anthropic.APIError as e:
         if isinstance(e, anthropic.AuthenticationError) or is_no_credit(e):
-            raise  # the answer would fail too, so main() explains the problem
+            raise  # the answer would fail too, so clear_api_errors() explains the problem
         return None
     except (ValueError, KeyError, TypeError):  # not the JSON we asked for
         return None
@@ -216,18 +245,35 @@ def is_no_credit(error):
     return getattr(error, "status_code", None) == 402 or "credit balance" in str(error).lower()
 
 
-def generate_answer(question, docs):
-    """Ask the LLM to answer from the documents. Returns whether it found the answer, and the text."""
+def search_once(question, wide=False):
+    """One search round: get the filters, find the documents, rerank them. Never searches twice.
+
+    wide=True uses no filters, compares all documents and returns more of them.
+    Returns the filters, the best documents, and True if the search ignored the filters.
+    """
+    if wide:
+        docs, _ = retrieve(question, candidates=WIDE_CANDIDATES, top_k=WIDE_TOP_K)
+        return {}, docs, False
+    filters = extract_filters(question)
+    docs, fell_back = retrieve(question, filters)
+    return filters, docs, fell_back
+
+
+def generate_answer(question, docs, extra_rules=""):
+    """Ask the LLM once to answer from the documents. Never searches.
+
+    Returns whether it found the answer, and the text.
+    """
     context = "\n\n".join(f'<document id="{d["id"]}">\n{d["text"]}\n</document>' for d in docs)
     response = anthropic.Anthropic().messages.create(
         model=LLM_MODEL,
         max_tokens=8000,  # upper limit; includes the model's hidden thinking
-        system=SYSTEM_PROMPT,
+        system=SYSTEM_PROMPT + extra_rules,
         messages=[{"role": "user", "content": f"{context}\n\n<question>\n{question}\n</question>"}],
         output_config={"format": {"type": "json_schema", "schema": ANSWER_SCHEMA}},
     )
     if response.stop_reason != "end_turn":
-        sys.exit(f"The model did not finish its answer (reason: {response.stop_reason}).")
+        raise AskError(f"The model did not finish its answer (reason: {response.stop_reason}).")
     result = json.loads("".join(block.text for block in response.content if block.type == "text"))
     return result["found"], result["answer"]
 
@@ -238,9 +284,12 @@ def cited_docs(answer, docs):
 
 
 def answer_question(question):
-    """Run the whole pipeline for one question. Returns the answer and how it was found."""
-    filters = extract_filters(question)
-    docs, fell_back = retrieve(question, filters)
+    """Run the whole pipeline for one question. Returns the answer and how it was found.
+
+    This one may search twice. The agents (Homework 5) don't use it: they call search_once() and
+    generate_answer(), and the Validation agent decides whether to search again.
+    """
+    filters, docs, fell_back = search_once(question)
     found, answer = generate_answer(question, docs)
     found_first = found
 
@@ -271,28 +320,20 @@ def answer_question(question):
     }
 
 
-def answer_or_exit(question):
-    """answer_question() with the API key loaded. Known problems stop with a short message."""
-    load_dotenv(ROOT / ".env", override=True)  # puts ANTHROPIC_API_KEY into the environment
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        sys.exit("ANTHROPIC_API_KEY is missing. Add it to the .env file next to ask.py.")
-
-    try:
+def answer_or_error(question):
+    """answer_question() with the API key loaded. Known problems raise an AskError."""
+    load_key()
+    with clear_api_errors():
         return answer_question(question)
-    except anthropic.AuthenticationError:
-        sys.exit("The API key was rejected. Check ANTHROPIC_API_KEY in .env.")
-    except anthropic.APIStatusError as e:
-        if is_no_credit(e):
-            sys.exit("The Anthropic account has no credit. Add some in the Claude Console, under Billing.")
-        sys.exit(f"The Claude API returned an error ({e.status_code}). Try again later.")
-    except anthropic.APIConnectionError:
-        sys.exit("Could not reach the Claude API. Check your internet connection.")
 
 
 def main():
     if len(sys.argv) != 2 or not sys.argv[1].strip():
         sys.exit('Usage: python ask.py "my question"')
-    result = answer_or_exit(sys.argv[1])
+    try:
+        result = answer_or_error(sys.argv[1])
+    except AskError as e:
+        sys.exit(str(e))  # show only the short message and stop
 
     answer, docs = result["answer"], result["docs"]
     print(f"\n{answer}")
