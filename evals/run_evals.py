@@ -48,7 +48,10 @@ ESTIMATE = {"app": 0.001, "ragas": 0.035, "judge": 0.004}  # dollars per questio
 def run_app(item):
     """Ask the app one question. Keep everything the scores need."""
     costs.part.set("app")
-    result = ask.answer_question(item["question"])
+    try:
+        result = ask.answer_question(item["question"])
+    except ask.AskError as e:
+        sys.exit(str(e))
     return {
         "id": item["id"],
         "answer": result["answer"],

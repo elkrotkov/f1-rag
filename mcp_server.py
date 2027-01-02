@@ -150,8 +150,8 @@ def ask_f1(question: Annotated[str, Field(description="A full question, in any l
         for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"):
             os.environ.pop(name, None)
         try:
-            result = ask.answer_or_exit(question)
-        except SystemExit as e:  # sys.exit() would stop the server, so send its message to the host
+            result = ask.answer_or_error(question)
+        except ask.AskError as e:  # send the short message to the host
             raise ToolError(str(e)) from None
 
     cited = ask.cited_docs(result["answer"], result["docs"])
