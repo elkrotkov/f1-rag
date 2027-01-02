@@ -3,3 +3,4 @@ torch==2.15.0
 faiss-cpu==1.16.0
 anthropic==2.16.0
 python-dotenv==1.2.5
+mcp==2.4.1

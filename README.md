@@ -9,10 +9,11 @@ Example questions it should answer:
 - Which team was leading the constructors' standings at the 2024 Monaco GP?
 - At which corner do drivers lose the most time at the 2025 Singapore GP?
 
-> **Status:** stages 1 to 3 (Homework 1 to 3) are done: `ask.py` answers questions from the
+> **Status:** stages 1 to 4 (Homework 1 to 4) are done: `ask.py` answers questions from the
 > Phase A dataset (264 documents) in the language they are asked in (tested in English and Russian)
 > and shows its sources. Stage 2 added a metadata filter, a reranker and a second search. Stage 3
-> added an [evaluation](#evaluation) with 20 questions, RAGAS and an LLM judge. See
+> added an [evaluation](#evaluation) with 20 questions, RAGAS and an LLM judge. Stage 4 added an
+> [MCP server](#mcp-server), so Claude Code can use the app. See
 > [Test results](#test-results) for what works and what doesn't yet. Items marked
 > *planned* describe where the project is going, not what exists today.
 
@@ -27,7 +28,7 @@ Each stage lives on its own branch.
 | 1. Basic RAG | `hw1` | Synthetic F1 dataset → embeddings → FAISS → LLM answer | ✅ done |
 | 2. Better retrieval | `hw2-rerank-metadata` | Metadata filtering + reranker | ✅ done |
 | 3. Evaluation | `hw3-evals` | Golden set, RAGAS metrics, LLM-as-a-Judge | ✅ done |
-| 4. MCP server | `hw4-mcp-server` | Exposes the assistant as an MCP server | ⏳ planned |
+| 4. MCP server | `hw4-mcp-server` | MCP server with two tools: ask for an answer, or search the documents | ✅ done |
 | 5. Multi-agent | `hw5-agents` | Grounding → Search → REST API → Validation agents, A2A endpoint | ⏳ planned |
 
 ---
@@ -70,6 +71,7 @@ try 2, only if the answer wasn't found:
 | Vector store | FAISS (local) |
 | Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` via sentence-transformers (free, runs locally) |
 | LLM for filters and answers | Claude Haiku 5.5 (`claude-haiku-5-5`) via the Anthropic API (paid) |
+| MCP server | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) 2.4.1, stdio |
 | Evaluation | [RAGAS](https://docs.ragas.io/) 0.4.4 and an LLM judge, both with Claude Sonnet 5.6 (`claude-sonnet-5-6`, paid) |
 
 **Why this embedding model:** in a small test (10 questions per language), `bge-small-en-v1.5` put
@@ -138,7 +140,7 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key with some cre
 **1. Install**
 
 ```bash
-git clone -b hw3-evals https://github.com/elkrotkov/f1-rag.git
+git clone -b hw4-mcp-server https://github.com/elkrotkov/f1-rag.git
 cd f1-rag
 uv venv --python 3.13
 source .venv/bin/activate
@@ -165,6 +167,8 @@ paid Haiku calls, about $0.0005 in total, or $0.002 with a second try.
 ```bash
 python ask.py "What tyre compound did Max Verstappen use at the 2023 Miami GP?"
 ```
+
+To ask from Claude Code instead, see [MCP server](#mcp-server).
 
 ### Dataset scripts
 
@@ -219,6 +223,125 @@ To test the judge itself on hand-written answers:
 ```bash
 python evals/test_judge.py
 ```
+
+---
+
+## MCP server
+
+[`mcp_server.py`](mcp_server.py) lets a host (an AI app such as Claude Code) use this project through
+two tools:
+
+| | `ask_f1` | `search_f1` |
+|---|---|---|
+| What it does | Runs the whole app, like `ask.py` | Only searches: filter, FAISS and reranker |
+| Who writes the answer | Our generator (Claude Haiku) | The host's own model |
+| Who picks the filter | Haiku | The host: season, Grand Prix, driver |
+| Returns | Answer with quotes, sources with links, found or not, filter, second try or not | Up to 20 documents (5 by default) with id, full text, link and score |
+| Cost for this project's API key | About $0.0005 per question, or $0.002 with a second try | Nothing; it works without a key |
+| Best for | One factual question | Comparing, exploring, or when `ask_f1` found nothing |
+
+Both tools only read. A wrong value, such as an unknown race, gives an error that lists the allowed
+values, and the server keeps running.
+
+**Why MCP and not a plain REST API:** with REST, every AI app needs its own code to call the API. An MCP
+server describes its tools itself, so any MCP host can find them and its model can decide when to call
+them.
+
+**Transport:** this server uses **stdio**: the host starts it as a local process and talks to it through
+stdin and stdout. So the server must never print to stdout, because extra text there can break the
+messages; logs go to stderr. For a remote or shared server, MCP has **Streamable HTTP**. The older
+HTTP+SSE transport is deprecated.
+
+### Connect it
+
+First do steps 1 to 3 of [Getting started](#getting-started); `ask_f1` also needs the key in `.env`.
+
+**Claude Code:** open a session in the project's main folder and approve the `f1-rag` server when asked.
+The settings are in [`.mcp.json`](.mcp.json). Then ask a Formula 1 question.
+
+**Another MCP host:** add a stdio server with full paths:
+
+```json
+{
+  "mcpServers": {
+    "f1-rag": {
+      "command": "/path/to/f1-rag/.venv/bin/python",
+      "args": ["/path/to/f1-rag/mcp_server.py"]
+    }
+  }
+}
+```
+
+I only tested Claude Code and the MCP SDK's own client.
+
+### Speed
+
+Measured on a Mac with 8 GB of memory:
+
+| | Time |
+|---|---|
+| Server start | about 1 s |
+| First call, which loads the models | 17 to 30 s |
+| Later `search_f1` calls | 0.1 to 0.8 s |
+| Later `ask_f1` calls | 3 to 6 s |
+
+- **The models load at the first call, not at the start.** They need up to about 1 GB of memory, and
+  Claude Code starts the server in every session in this folder, even if nobody asks about Formula 1. It
+  also waits only 30 s for a server to start.
+- **One call at a time:** a second call waits for the first, so the models never load twice.
+
+### Only answers from our data
+
+In one test, Claude Code found the right document, saw that it differed from what it remembered, and
+searched the web. There are now two layers against this:
+
+1. **A rule asks:** the tool descriptions and the server instructions tell the model to answer only from
+   the tools, not from the web or memory, and to say so if there is no answer.
+2. **A permission enforces:** [`.claude/settings.json`](.claude/settings.json) makes Claude Code refuse
+   its `WebSearch` and `WebFetch` tools in this folder.
+
+**What this doesn't cover:**
+- The model can still answer from memory, read `data/f1_docs.jsonl` directly, or reach the web in
+  another way, such as `curl` or a browser tool.
+- The permission works only in Claude Code. Another host gets only the rule.
+- It also blocks web lookups for coding help in this folder.
+
+### Test the server
+
+```bash
+python scripts/check_mcp.py
+```
+
+This starts the server like a host does and tests search, filters, errors and parallel calls. It needs no
+API key and costs nothing. Add `--schemas` to see the tools exactly as the host gets them.
+
+**Which tool does the model choose?** I gave the real tool list to Claude Sonnet 5.6 through the API, 3
+times per question, first with one-line descriptions and then with longer ones:
+
+| Question | Short descriptions | Longer descriptions |
+|---|---|---|
+| Why did Hamilton lose a place at the end of the 2025 Singapore race? | `ask_f1` | `ask_f1` |
+| Какие шины использовал Ферстаппен в Майами 2023? | `ask_f1` | `ask_f1` |
+| Compare the tyre strategies of Verstappen and Pérez in Miami 2023. | ❌ `ask_f1` | ✅ `search_f1`, once per driver |
+| Show me what documents you have about the Monaco circuit. | `search_f1` | `search_f1` |
+| Who won the 2023 championship? | ❌ from memory | ✅ `ask_f1` |
+| Who won the 2015 Monaco Grand Prix? (not in the data) | from memory | `ask_f1` |
+| What's the capital of France? | no tool | no tool |
+
+After the "only our data" rule was added, I offered a web search tool too. The model never chose it in 6
+runs on three of these questions, and for the 2015 race it said that the documents don't cover it.
+
+**Known limits:**
+- **Tool choice was tested through the API, not in Claude Code.** With the short descriptions, Claude Code
+  chose `search_f1` for the Hamilton question, unlike this test.
+- **The server fails if you open the session in a subfolder,** such as `evals/`, because the paths in
+  `.mcp.json` start from the folder of the session. Open the main folder.
+- **`search_f1` has no document type filter,** so its results can be less exact than those of `ask_f1`.
+- **The data has a known mistake:** it says Hamilton's penalty in Singapore 2025 was for "leaving the
+  track and gaining an advantage". The
+  [FIA decision](https://www.fia.com/system/files/decision-document/2025_singapore_grand_prix_-_infringement_-_car_44_-_leaving_the_track_without_a_justifiable_reason_multiple_times.pdf)
+  says he left the track without a justifiable reason multiple times. The app repeats the mistake, and
+  the evaluation gives that answer 5, because it checks answers against our data, not against real life.
 
 ---
 
@@ -351,7 +474,7 @@ In the last test, all 44 runs of `ask.py` ended as expected: 38 correct answers,
 
 **Known limits:**
 - **Slow:** about 20 s per question, and 27 s with a second try, on a Mac with 8 GB of memory. Part of
-  this is loading the models on every run.
+  this is loading the models on every run. The [MCP server](#mcp-server) loads them only once.
 - **Off-topic questions always use both tries**, because the first one never finds an answer.
 - **"Кто был лучшим в сезоне 23 года?" only just fits:** its document is 38th of the 40.
 - **Side remarks can be wrong:** asked about the 2022 Monaco winner, it correctly said the answer
@@ -387,6 +510,10 @@ f1-rag/
 │   └── f1_docs.jsonl          # synthetic F1 documents (generated)
 ├── index.py                   # embeds the documents → FAISS index in index/
 ├── ask.py                     # question → filter → search → reranker → answer with sources
+├── mcp_server.py              # MCP server with the tools ask_f1 and search_f1
+├── .mcp.json                  # tells Claude Code how to start the server
+├── .claude/
+│   └── settings.json          # blocks Claude Code's web tools in this project
 ├── requirements.txt           # Python dependencies
 ├── requirements-evals.txt     # extra packages for evals/
 ├── scripts/
@@ -396,7 +523,8 @@ f1-rag/
 │   ├── facts_races.py         # the 3 Phase A races
 │   ├── build_dataset.py       # renders facts → f1_docs.jsonl
 │   ├── validate_dataset.py    # schema + naming + length + coverage checks
-│   └── check_retrieval.py     # where the right documents rank (makes paid Haiku calls)
+│   ├── check_retrieval.py     # where the right documents rank (makes paid Haiku calls)
+│   └── check_mcp.py           # tests the MCP server (free)
 ├── evals/
 │   ├── golden_set.jsonl       # 20 questions with expected answers and needed documents
 │   ├── run_evals.py           # runs the app on the golden set and scores it (paid)
