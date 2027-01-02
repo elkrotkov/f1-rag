@@ -9,13 +9,14 @@ Example questions it should answer:
 - Which team was leading the constructors' standings at the 2024 Monaco GP?
 - At which corner do drivers lose the most time at the 2025 Singapore GP?
 
-> **Status:** stages 1 to 4 (Homework 1 to 4) are done: `ask.py` answers questions from the
+> **Status:** all five stages (Homework 1 to 5) are done: `ask.py` answers questions from the
 > Phase A dataset (264 documents) in the language they are asked in (tested in English and Russian)
 > and shows its sources. Stage 2 added a metadata filter, a reranker and a second search. Stage 3
 > added an [evaluation](#evaluation) with 20 questions, RAGAS and an LLM judge. Stage 4 added an
-> [MCP server](#mcp-server), so Claude Code can use the app. See
-> [Test results](#test-results) for what works and what doesn't yet. Items marked
-> *planned* describe where the project is going, not what exists today.
+> [MCP server](#mcp-server), so Claude Code can use the app. Stage 5 added
+> [four agents](#agents) that also use live data from two F1 websites and check their own answers, and
+> an A2A server, so other agents can ask them. See [Test results](#test-results) for what works and
+> what doesn't yet.
 
 ---
 
@@ -29,7 +30,7 @@ Each stage lives on its own branch.
 | 2. Better retrieval | `hw2-rerank-metadata` | Metadata filtering + reranker | ✅ done |
 | 3. Evaluation | `hw3-evals` | Golden set, RAGAS metrics, LLM-as-a-Judge | ✅ done |
 | 4. MCP server | `hw4-mcp-server` | MCP server with two tools: ask for an answer, or search the documents | ✅ done |
-| 5. Multi-agent | `hw5-agents` | Grounding → Search → REST API → Validation agents, A2A endpoint | ⏳ planned |
+| 5. Multi-agent | `hw5-agents` | Grounding → Search → REST API → Validation agents, A2A server | ✅ done |
 
 ---
 
@@ -72,6 +73,9 @@ try 2, only if the answer wasn't found:
 | Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` via sentence-transformers (free, runs locally) |
 | LLM for filters and answers | Claude Haiku 5.5 (`claude-haiku-5-5`) via the Anthropic API (paid) |
 | MCP server | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) 2.4.1, stdio |
+| Agents | [LangGraph](https://github.com/langchain-ai/langgraph) 1.3.6 |
+| Live F1 data | [Jolpica-F1](https://github.com/jolpica/jolpica-f1) and [OpenF1](https://openf1.org/) APIs (free, no key) |
+| Agent-to-agent server | [A2A Python SDK](https://github.com/a2aproject/a2a-python) 1.4.1, JSON-RPC over HTTP |
 | Evaluation | [RAGAS](https://docs.ragas.io/) 0.4.4 and an LLM judge, both with Claude Sonnet 5.6 (`claude-sonnet-5-6`, paid) |
 
 **Why this embedding model:** in a small test (10 questions per language), `bge-small-en-v1.5` put
@@ -128,8 +132,9 @@ stopped. Its quality on these questions is unknown.
 
 > ⚠️ **The data is synthetic.** It's generated with an LLM (Claude Code): real, well-known facts
 > where possible, plausible invented details otherwise. Every doc is marked
-> `"source": "synthetic"`. Don't use it as a reference for real F1 results. Real data from the
-> Jolpica-F1 and OpenF1 APIs will be added in stage 5.
+> `"source": "synthetic"`. Don't use it as a reference for real F1 results. The
+> [agents](#agents) also get real data from the Jolpica-F1 and OpenF1 APIs while they answer; it isn't
+> added to the dataset.
 
 ---
 
@@ -140,7 +145,7 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key with some cre
 **1. Install**
 
 ```bash
-git clone -b hw4-mcp-server https://github.com/elkrotkov/f1-rag.git
+git clone -b hw5-agents https://github.com/elkrotkov/f1-rag.git
 cd f1-rag
 uv venv --python 3.13
 source .venv/bin/activate
@@ -168,7 +173,8 @@ paid Haiku calls, about $0.0005 in total, or $0.002 with a second try.
 python ask.py "What tyre compound did Max Verstappen use at the 2023 Miami GP?"
 ```
 
-To ask from Claude Code instead, see [MCP server](#mcp-server).
+To ask from Claude Code instead, see [MCP server](#mcp-server). To ask the four agents, see
+[Agents](#agents).
 
 ### Dataset scripts
 
@@ -345,6 +351,127 @@ runs on three of these questions, and for the 2015 race it said that the documen
 
 ---
 
+## Agents
+
+[`agents.py`](agents.py) answers a question with four agents. Each has one job, and they share their
+results in one state. LangGraph runs them in this order:
+
+```
+question → Grounding → not about F1 → polite refusal
+                     → about F1 → Search → REST API → Validation → good → answer + sources
+                                    ↑                     ↓
+                                    └─ rewritten question ┘  not good, 3 rounds at most
+                                                          ↓
+                                       still not good → "not enough data, please rephrase"
+```
+
+| Agent | What it does | LLM calls |
+|---|---|---|
+| Grounding | Decides whether the question is about Formula 1. If not, it refuses politely and nothing else runs | 1 |
+| Search | Finds documents in our data with the filter, FAISS and the reranker. Later rounds look at all documents | 1 in round 1, then 0 |
+| REST API | Gets facts from Jolpica-F1 (results, standings, calendar) and OpenF1 (tyres, pit stops, race control; 2023 and later) | 1 |
+| Validation | Writes the answer, then checks it in a separate call | 2 |
+
+- **What Validation checks:** the answer must match the user's original question, and the sources must
+  support every fact in it. The code also rejects an answer that names no source or an invented one. An
+  answer that fails is never shown.
+- **The loop:** if the answer isn't good, Validation rewrites the question and Search starts again. The
+  code counts the rounds, not the LLM. It stops early if there is no new question to try.
+- **Which source wins:** if our documents and the websites disagree on a fact, the answer uses the
+  website and says that our documents differ, because our data is synthetic. Explanations come from our
+  documents.
+- **The LLM never writes a URL.** It picks a kind of request, a season, a race and a driver. The code
+  checks these values and builds the URL. If a website is down, the agents continue with the documents.
+
+### Ask the agents
+
+First do steps 1 to 3 of [Getting started](#getting-started).
+
+```bash
+python agents.py "Which tyres did Hamilton use in Singapore in 2025?"
+```
+
+This prints the answer, its sources and one line per round. To see all documents and facts too:
+
+```bash
+python agents.py --full "Lando top man?"
+```
+
+In my tests, a question with one round cost about $0.001 to $0.002, and one with three rounds about
+$0.006. The agents need about 6 to 21 s per question, and up to 23 s with three rounds. From the command
+line it can take about 30 s, because the program and the search models load every time.
+
+### Ask them from another agent (A2A)
+
+A2A (Agent2Agent) is a protocol for agents that talk to each other over HTTP. With MCP, a model uses our
+app as a tool. With A2A, another agent gives ours a whole task and gets the result back.
+
+Start the server in one terminal and wait until it says that it is ready:
+
+```bash
+python a2a_server.py
+```
+
+Ask a question in a second terminal:
+
+```bash
+python a2a_client.py "Who won in Monaco in 2024?"
+```
+
+- **Agent Card:** the server describes itself at `http://127.0.0.1:9999/.well-known/agent-card.json`: its
+  name, its skill and where to send questions. The client reads this first.
+- **The client** stands in for another agent. It doesn't import our agents, so everything it gets comes
+  over the protocol.
+- **Result of a task:** an answer, a refusal and "not enough data" are all `COMPLETED`. An empty question
+  or one over 2,000 characters is `REJECTED` before any LLM call. A real problem, such as no credit, is
+  `FAILED` with a short message.
+- **No memory:** every question is separate.
+- **One question at a time:** a second one waits for the first. There is no streaming, and a running
+  question can't be cancelled.
+
+> ⚠️ **Don't open this server to the internet.** It has no login, and every question spends your API
+> credit. It listens only on `127.0.0.1`, so only programs on your own computer can reach it.
+
+### How this covers Homework 5
+
+| Point | Where |
+|---|---|
+| Grounding agent: F1 or not, polite refusal | `grounding()` in `agents.py` |
+| Search agent: finds documents by embeddings | `search()` in `agents.py`, which uses the search from `ask.py` |
+| REST API agent | `rest_api()` in `agents.py`, requests in `f1_api.py` |
+| Validation agent: does the answer fit the question? | `validation()` in `agents.py` |
+| If not, search again with a rewritten question, 3 rounds at most | `after_validation()` and `MAX_ROUNDS` in `agents.py` |
+| No good answer: say so and ask the user to rephrase | the end of `validation()` |
+| LangGraph | `build_graph()` in `agents.py` |
+| A2A | `a2a_server.py` and `a2a_client.py` |
+
+### Tests and known limits
+
+I tested the agents with 8 real questions and compared each answer with its sources. In the last run of
+each, I found no wrong facts.
+
+| Question | Result | Rounds |
+|---|---|---|
+| Who won in Monaco in 2024? | ✅ Leclerc | 1 |
+| Which tyres did Hamilton use in Singapore in 2025? | ✅ Medium, Hard, Soft, from OpenF1; our document wrongly says Medium, Hard | 1 |
+| Who was the champion in 2021? | ✅ Verstappen | 1 |
+| Lando top man? | ✅ 1st in 2025, 4th in 2026. An earlier run called a race late in the season "Mid-2025" | 1 |
+| Почему Пиастри потерял место в Сингапуре в 2025 году? | ✅ Norris passed him at Turn 3 | 1 |
+| Which tyres are used in long wet races? | ✅ "not enough data", which is true | 3 |
+| Какие шины используют в долгих дождевых гонках? | ✅ the same, in Russian | 3 |
+| How do I bake bread? | ✅ polite refusal | 0 |
+
+- **The checker is an LLM too, so it can miss mistakes.** It accepted "Mid-2025", and once a
+  quote that was cut so that its meaning changed. The prompts now forbid such quotes, but it can happen again.
+- **Questions we can't answer are the slowest and most expensive,** because all 3 rounds run.
+- **Our data is synthetic.** If the websites have no fact to compare, a mistake in our documents can still
+  end up in the answer.
+- **The full evaluation was not run on the agents.** The [evaluation results](#evaluation) below are for
+  `ask.py`. 8 questions are few.
+- **A2A was tested only with `a2a_client.py`,** which uses the same SDK as the server.
+
+---
+
 ## Evaluation
 
 ### Golden set
@@ -511,6 +638,10 @@ f1-rag/
 ├── index.py                   # embeds the documents → FAISS index in index/
 ├── ask.py                     # question → filter → search → reranker → answer with sources
 ├── mcp_server.py              # MCP server with the tools ask_f1 and search_f1
+├── agents.py                  # the four agents and their route (LangGraph)
+├── f1_api.py                  # gets facts from the Jolpica-F1 and OpenF1 websites
+├── a2a_server.py              # lets other agents ask our agents over A2A
+├── a2a_client.py              # a small example of such another agent
 ├── .mcp.json                  # tells Claude Code how to start the server
 ├── .claude/
 │   └── settings.json          # blocks Claude Code's web tools in this project

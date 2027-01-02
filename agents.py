@@ -320,6 +320,14 @@ def build_graph():
     return graph.compile()
 
 
+def format_answer(state: State) -> str:
+    """The final answer with links to its sources, for the command line and for A2A."""
+    lines = [state["answer"]]
+    if state.get("sources"):  # a refusal has none
+        lines += ["", "Sources:"] + [f"- {s['id']}: {s['url']}" for s in state["sources"]]
+    return "\n".join(lines)
+
+
 def main():
     full = "--full" in sys.argv
     args = [a for a in sys.argv[1:] if a != "--full"]
@@ -329,13 +337,9 @@ def main():
         state = build_graph().invoke({"question": args[0]})
     except ask.AskError as e:
         sys.exit(str(e))
-    print(f"\n{state['answer']}")
+    print(f"\n{format_answer(state)}")
     if not state["is_f1"]:
         return
-    if state["sources"]:
-        print("\nSources:")
-    for source in state["sources"]:
-        print(f"- {source['id']}: {source['url']}")
     print("\nRounds:")
     for number, h in enumerate(state["history"], start=1):
         print(f"{number}. {h['searched']} -> {'good' if h['good'] else 'not good: ' + h['why']}")
